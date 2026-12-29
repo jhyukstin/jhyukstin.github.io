@@ -370,7 +370,9 @@
 
   function finish() {
     var time = world.time;
-    var record = time > best;
+    // A run with changed settings (see SURVIVE.rules) doesn't count as a best.
+    var tuned = Boolean(window.SURVIVE.tuned);
+    var record = time > best && !tuned;
     leave();
     if (record) {
       best = time;
@@ -389,6 +391,7 @@
       : record
         ? 'That is your best so far.'
         : 'Your best is ' + seconds(best) + ' seconds.';
+    if (tuned) resultBest.textContent = 'You changed the settings, so this run isn\u2019t saved.';
     if (skin.result) skin.result({ won: world.won, time: time, best: best, record: record, title: resultTitle, note: resultBest });
     result.hidden = false;
     var hidden = behind(result);
@@ -412,7 +415,7 @@
     if (play) play.focus({ preventScroll: true });
   }
 
-  window.SURVIVE = { start: start, quit: quit, redraw: draw };
+  window.SURVIVE = { start: start, quit: quit, redraw: draw, rules: RULES, tuned: false };
 
   /* ---------------------------------------------------------- controls -- */
 

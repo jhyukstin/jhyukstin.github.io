@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>THANG! by Jaehyuk Choi</title>
   <meta name="description" content="Freeze your friends solid, carry them to the oven, and bake them into popsicle weapons — a chaotic free-for-all party shooter set in a frozen town at the edge of the world.">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="canonical" href="https://jhyukstin.github.io/projects/thang.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="THANG! by Jaehyuk Choi">
@@ -12,25 +13,38 @@
   <meta property="og:url" content="https://jhyukstin.github.io/projects/thang.html">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/thang-poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#9adcf7">
+  <meta name="theme-color" content="#2a2d35">
   <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
 </head>
-<body style="--field:#9adcf7;--on:#17131c">
+<body class="inner" style="--field:#9adcf7;--on:#17131c">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="../index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="../projects.html">Work</a>
-      <a href="../about.html">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
+<header class="tools">
+  <a class="tools__name" href="../index.html">Jaehyuk Choi</a>
+  <a class="run" href="../index.html"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg><span>Survive 20s</span></a>
+  <nav aria-label="Main"><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main">
-<div class="game">
+<div class="page editor-page">
+  <aside class="panel page__tree" aria-label="All pages"><p class="tab">Hierarchy</p><ul class="tree">
+    <li><a class="tree__item" style="--depth:0" data-select="me" href="../about.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2.5 14c.6-3 2.7-4.5 5.5-4.500s4.9 1.5 5.5 4.5"/></svg><span>Jaehyuk Choi</span></a></li>
+    <li><a class="tree__item" style="--depth:0" data-select="survive" href="../index.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 2.500v11L13 8z"/></svg><span>Survive 20s</span></a></li>
+    <li><span class="tree__group"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5zM2 5l6 3.5L14 5M8 8.5v6"/></svg><span>Work</span></span><ul>
+      <li><a class="tree__item" style="--depth:1" data-select="overdawn" href="../projects/overdawn.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5 13.5 4.700v6.600L8 14.5 2.5 11.300V4.700z"/></svg><span>Overdawn</span></a></li>
+      <li><a class="tree__item" style="--depth:1" data-select="thang" href="../projects/thang.html" aria-current="page"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5 13.5 4.700v6.600L8 14.5 2.5 11.300V4.700z"/></svg><span>THANG!</span></a></li>
+      <li><a class="tree__item" style="--depth:1" data-select="100-day-siege" href="../projects/100-day-siege.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5 13.5 4.700v6.600L8 14.5 2.5 11.300V4.700z"/></svg><span>100 Day Siege</span></a></li>
+      <li><a class="tree__item" style="--depth:1" data-select="7th-patient" href="../projects/7th-patient.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5 13.5 4.700v6.600L8 14.5 2.5 11.300V4.700z"/></svg><span>The 7th Patient</span></a></li>
+      <li><a class="tree__item" style="--depth:1" data-select="move-move-melon" href="../projects/move-move-melon.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5 13.5 4.700v6.600L8 14.5 2.5 11.300V4.700z"/></svg><span>Move Move Melon!</span></a></li>
+      <li><a class="tree__item" style="--depth:1" data-select="vessel" href="../projects/vessel.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5 13.5 4.700v6.600L8 14.5 2.5 11.300V4.700z"/></svg><span>Vessel</span></a></li>
+      <li><a class="tree__item" style="--depth:1" data-select="duoq" href="../projects/duoq.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5 13.5 4.700v6.600L8 14.5 2.5 11.300V4.700z"/></svg><span>DuoQ</span></a></li>
+      <li><a class="tree__item" style="--depth:1" data-select="aria" href="../projects/aria.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5 13.5 4.700v6.600L8 14.5 2.5 11.300V4.700z"/></svg><span>Aria</span></a></li>
+      <li><a class="tree__item" style="--depth:1" data-select="soft-things-hit-hard" href="../projects/soft-things-hit-hard.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5 13.5 4.700v6.600L8 14.5 2.5 11.300V4.700z"/></svg><span>Soft Things Hit Hard</span></a></li>
+    </ul></li>
+    <li><a class="tree__item" style="--depth:0" data-select="awards" href="../about.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 2h7v4a3.5 3.5 0 0 1-7 0zM8 9.500V13M5 14h6"/></svg><span>Awards</span></a></li>
+    <li><a class="tree__item" style="--depth:0" data-select="mail" href="#contact"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.5 3.500h13v9h-13zM1.5 4 8 9l6.5-5"/></svg><span>Contact</span></a></li>
+  </ul></aside>
+  <div class="panel page__doc" style="--field:#9adcf7;--on:#17131c"><p class="tab">THANG!</p><div class="doc"><div class="game">
   <div class="wrap">
     <h1>THANG!</h1>
     <p class="game__line">Freeze your friends solid, carry them to the oven, and bake them into popsicle weapons — a chaotic free-for-all party shooter set in a frozen town at the edge of the world.</p>
@@ -189,19 +203,15 @@
 <nav class="pager" aria-label="More projects">
   <a href="../projects/overdawn.html" style="--field:#c8102e;--on:#ffffff"><span>Previous game</span><strong>Overdawn</strong></a>
   <a href="../projects/100-day-siege.html" style="--field:#174a63;--on:#ffffff"><span>Next game</span><strong>100 Day Siege</strong></a>
-</nav>
+</nav></div></div>
+</div>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
-  <div class="wrap">
-    <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
-    <ul class="contact__links">
-      <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-    <p class="contact__legal">© 2026 Jaehyuk Choi</p>
-  </div>
-</footer>
+<footer class="foot" id="contact"><div class="foot__in">
+  <p class="foot__say">Have something in mind? Let’s talk.</p>
+  <p><a class="foot__mail" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></p>
+  <p class="contact__links"><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></p>
+</div></footer>
 <script>
 document.addEventListener('click', function (event) {
   var link = event.target.closest('.video__play');
@@ -215,5 +225,7 @@ document.addEventListener('click', function (event) {
   link.replaceWith(frame);
 });
 </script>
+<script src="../assets/js/skin.js" defer></script>
+<script src="../assets/js/editor.js" defer></script>
 </body>
 </html>
