@@ -174,7 +174,7 @@ export function layout({ profile, base, current, title, description, path, main,
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="${esc(color || '#ffffff')}">
   <link rel="preload" href="${escUrl(base + 'assets/fonts/anybody.woff2')}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${escUrl(base + 'assets/fonts/instrument-sans.woff2')}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${escUrl(base + 'assets/fonts/geist.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${escUrl(base + 'assets/css/site.css')}">
 </head>
 <body${home ? ' class="home"' : ''}${color ? ` ${field(color)}` : ''}>
@@ -289,39 +289,42 @@ function arena(profile) {
 </section>`;
 }
 
-/** Awards, my own rank and the visitor's best run, in one table. */
+/** The dot beside a result takes the colour of the medal, when there is one. */
+const MEDALS = [
+  [/gold|winner|champion/i, '#d9a400'],
+  [/silver|runner/i, '#9aa3b2'],
+  [/bronze/i, '#b8713a'],
+];
+const medal = (text) => MEDALS.find(([word]) => word.test(text))?.[1] || '#17131c';
+
+/** One slim line under the first screen: awards, Overwatch, the visitor's best run. */
 function scoreboard(profile, base) {
   const awards = (profile.awards || []).map((a) => ({
-    what: [a.name, a.year].filter(Boolean).join(' '),
-    score: [a.distinction, a.category].filter(Boolean).join(', '),
-    where: a.project,
-    href: a.projectSlug ? `${base}projects/${a.projectSlug}.html` : null,
+    where: [a.name, a.year].filter(Boolean).join(' '),
+    result: [a.distinction, a.category].filter(Boolean).join(', '),
+    more: a.projectSlug
+      ? `<a href="${escUrl(`${base}projects/${a.projectSlug}.html`)}">${esc(a.project)}</a>`
+      : esc(a.project),
+    dot: medal(a.distinction || ''),
   }));
   const ow = profile.overwatch;
-  const rank = ow
+  const rank = ow && [ow.rank, ow.role].filter(Boolean).join(' ');
+  const overwatch = ow
     ? [
         {
-          what: 'Overwatch',
-          score: [ow.rank, ow.role].filter(Boolean).join(' ') || ow.note,
-          where: ow.linkLabel || (ow.rank ? ow.note : ''),
-          note: ow.rank ? [ow.note, ow.updated && `Checked ${ow.updated}`].filter(Boolean).join('. ') : '',
-          href: ow.href ? base + ow.href : null,
+          where: ow.updated && rank ? `Overwatch, ${ow.updated}` : 'Overwatch',
+          result: rank || ow.note,
+          more: esc((rank ? [ow.note, ow.hours] : [ow.hours]).filter(Boolean).join(', ')),
+          dot: '#f58a07',
         },
       ]
     : [];
   return `<section class="scores" aria-labelledby="scores-heading">
-  <div class="wrap">
-    <h2 id="scores-heading">Scoreboard</h2>
-    <table>
-      <thead class="visually-hidden"><tr><th scope="col">Where</th><th scope="col">Result</th><th scope="col">More</th></tr></thead>
-      <tbody>
-${list([...awards, ...rank], (r) => `        <tr><th scope="row">${esc(r.what)}</th><td class="scores__score">${esc(r.score)}${
-    r.note ? `<small>${esc(r.note)}</small>` : ''
-  }</td><td>${r.href ? `<a href="${escUrl(r.href)}">${esc(r.where)}</a>` : esc(r.where || '')}</td></tr>`)}
-        <tr class="js-only"><th scope="row">Survive 20 seconds</th><td class="scores__score" data-best>Your turn</td><td>You</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <h2 class="visually-hidden" id="scores-heading">Scoreboard</h2>
+  <ul class="wrap">
+${list([...awards, ...overwatch], (r) => `    <li style="--dot:${r.dot}"><p class="scores__where">${esc(r.where)}</p><p class="scores__result">${esc(r.result)}</p><p class="scores__more">${r.more}</p></li>`)}
+    <li class="js-only" style="--dot:${HOUSE}"><p class="scores__where">Survive 20s</p><p class="scores__result" data-best>Your turn</p><p class="scores__more">Your best run</p></li>
+  </ul>
 </section>`;
 }
 

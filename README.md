@@ -50,10 +50,11 @@ In **`content/profile.mjs`**, fill in `overwatch`:
 
 ```js
 overwatch: {
-  rank: 'Grandmaster 3',      // leave '' to show only the note
+  rank: 'Grandmaster 3',      // leave '' to show the note and hours only
   role: 'Support',
   updated: 'January 2027',
-  note: 'Retired esports player, 4,500+ hours',
+  note: 'Retired esports player',
+  hours: '4,500+ hours',
 },
 ```
 
@@ -547,8 +548,8 @@ otherwise the published HTML won't match your content files.
   `build/render.mjs`, which paints the first screen and the contact band.
 - **Each game's colour** is `color` in its content file. The build picks black or
   white lettering for it and warns you if neither is easy to read.
-- **Fonts** are served from `assets/fonts/`: Anybody for headings, Instrument Sans
-  for text. Both are open source (licence in `assets/fonts/OFL.txt`).
+- **Fonts** are served from `assets/fonts/`: Geist for everything
+  you read, Anybody for the big name and the clock in the game. Both are open source (licence in `assets/fonts/OFL.txt`).
 
 ## Repository layout
 

@@ -93,14 +93,15 @@ export default {
   /**
    * OVERWATCH
    * The Overwatch line on the homepage scoreboard. While `rank` is empty the
-   * line shows `note` on its own. Example: rank: 'Grandmaster 3', role: 'Support',
+   * line shows `note` and `hours`. Example: rank: 'Grandmaster 3', role: 'Support',
    * updated: 'January 2027'. Remove the whole block to take the line away.
    */
   overwatch: {
     rank: '',
     role: '',
     updated: '',
-    note: 'Retired esports player, 4,500+ hours',
+    note: 'Retired esports player',
+    hours: '4,500+ hours',
     // Optional link, e.g. href: 'projects/overwatch-hero-design.html', linkLabel: 'My hero design'
   },
 
