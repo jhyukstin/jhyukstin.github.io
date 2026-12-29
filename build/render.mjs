@@ -272,16 +272,13 @@ function arena(profile) {
     <p class="arena__say">${esc(profile.heroLine || profile.intro)}</p>
     <div class="actions">
       <button class="button button--small js-only" type="button" data-play>${SMALL_PLAY}Survive 20s</button>
-      <a class="quiet" href="#work">See my work</a>
     </div>
-    <p class="arena__how js-only"><span class="for-mouse">Move with the mouse. Hold the mouse button to slow time.</span><span class="for-touch">Drag to move. Hold “Slow time” when it gets tight.</span></p>
   </div>
   <div class="wrap arena__panel" data-result hidden>
     <p class="arena__title" data-result-title tabindex="-1" aria-live="polite"></p>
     <p class="arena__say" data-result-best></p>
     <div class="actions">
       <button class="button button--small" type="button" data-play>${SMALL_PLAY}Play again</button>
-      <a class="quiet" href="#work">See my work</a>
     </div>
     <p class="arena__how">Slowing time is borrowed from <a href="projects/overdawn.html">Overdawn</a>, our bullet-hell shooter.</p>
   </div>

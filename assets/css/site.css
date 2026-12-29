@@ -142,7 +142,6 @@ a:hover { text-decoration-thickness: 2px; }
 .arena__say { margin-top: 0.5rem; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.4; }
 .arena__how { margin-top: 0.5rem; font-size: 0.875rem; }
 .arena .actions { margin-top: 1.25rem; }
-.for-touch { display: none; }
 
 .arena__clock, .arena__bar, .arena__slow, .arena__quit { position: absolute; z-index: 2; visibility: hidden; }
 .arena__clock {
@@ -168,8 +167,6 @@ a:hover { text-decoration-thickness: 2px; }
 .arena.is-ready ~ * tr.js-only { display: table-row; }
 
 @media (pointer: coarse) {
-  .for-mouse { display: none; }
-  .for-touch { display: inline; }
   .arena__slow { display: block; }
 }
 
