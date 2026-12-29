@@ -283,7 +283,7 @@
     ctx.arc(me.x, me.y, r + 9, 0, 6.2832);
     ctx.stroke();
     if (!world) {
-      ctx.font = '500 16px Geist, system-ui, sans-serif';
+      ctx.font = '400 16px Geist, system-ui, sans-serif';
       ctx.fillStyle = WHITE;
       ctx.fillText('You', me.x + r + 18, me.y + 5);
     }

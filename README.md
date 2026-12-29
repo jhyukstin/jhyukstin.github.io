@@ -548,8 +548,9 @@ otherwise the published HTML won't match your content files.
   `build/render.mjs`, which paints the first screen and the contact band.
 - **Each game's colour** is `color` in its content file. The build picks black or
   white lettering for it and warns you if neither is easy to read.
-- **Fonts** are served from `assets/fonts/`: Geist for everything
-  you read, Anybody for the big name and the clock in the game. Both are open source (licence in `assets/fonts/OFL.txt`).
+- **Type** is one font, Geist, served from `assets/fonts/` (open source, licence in
+  `OFL.txt`). There are six sizes, `--small` to `--hero`, at the top of
+  `site.css`. Reuse them instead of adding a new size.
 
 ## Repository layout
 
@@ -566,7 +567,7 @@ assets/
   images/                   all screenshots and key art (originals)
   images/web/               light copies made by `npm run images`
   js/survive.js             the 20-second game
-  fonts/                    the two typefaces
+  fonts/                    the typeface
   resume/                   put your resume PDF here
 
 build/                    ← the generator; you rarely need to touch it

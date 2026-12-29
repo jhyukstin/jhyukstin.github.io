@@ -173,7 +173,6 @@ export function layout({ profile, base, current, title, description, path, main,
   ${og ? `<meta property="og:image" content="${escUrl(`${site}/${og}`)}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="${esc(color || '#ffffff')}">
-  <link rel="preload" href="${escUrl(base + 'assets/fonts/anybody.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${escUrl(base + 'assets/fonts/geist.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${escUrl(base + 'assets/css/site.css')}">
 </head>
