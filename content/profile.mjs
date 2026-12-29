@@ -108,23 +108,21 @@ export default {
   // Grouped interests shown on the About page.
   interests: [
     { label: 'Game Design', detail: 'Gameplay Design and Level Design' },
-    { label: 'XR Development', detail: 'HCI research and UI & UX' },
-    { label: 'AI Applications', detail: 'Computer Vision and HCI' },
+    { label: 'AI Applications', detail: 'Simulation & HCI' },
   ],
 
   // Shown as one compact line under Interests on the About page. These are
   // hobbies — the professional `interests` list above is separate.
-  personalInterests: ['Running', 'Watching sports', 'Playing music (drums, guitar, bass, and keyboard)'],
+  personalInterests: ['Running & Playing Instruments'],
 
   // Tools and languages.
-  skills: ['Unity', 'Unreal Engine 5', 'Maya', 'C#', 'C++', 'Python', 'Figma'],
+  skills: ['Unity', 'Unreal Engine 5', 'Maya', 'C#', 'C++', 'Python', 'XR Development'],
 
   // Professional experience. Newest first.
   experience: [
     { org: 'Overdawn Studio', role: 'Co-Founder, Lead Designer, Lead Usability' },
     { org: 'Foundry Six', role: 'VR Game Development Intern' },
     { org: 'USC Institute of Creative Technologies', role: 'Researcher, Game Developer' },
-    { org: 'USC Games', role: 'Student Assistant' },
     { org: 'USC Esports', role: 'Content Lead, Overwatch Team' },
   ],
 
