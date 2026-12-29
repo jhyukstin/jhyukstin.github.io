@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jaehyuk Choi, AI Game Developer</title>
   <meta name="description" content="AI game developer and USC graduate. I build games with AI, and AI into games: a bullet-time shooter on Steam, VR defense levels, and a game that teaches probability and AI.">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="canonical" href="https://jhyukstin.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jaehyuk Choi, AI Game Developer">
@@ -12,210 +13,484 @@
   <meta property="og:url" content="https://jhyukstin.github.io/">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/social-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#e5233f">
-  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css">
+  <meta name="theme-color" content="#17161d">
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body class="home" style="--field:#e5233f;--on:#ffffff">
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="projects.html">Work</a>
-      <a href="about.html">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
+<header class="bar">
+  <a class="bar__name" href="index.html">Jaehyuk Choi</a>
+  <nav aria-label="Main"><a href="projects.html">work</a><a href="about.html">about</a><a href="#contact">contact</a></nav>
 </header>
 <main id="main">
-<section class="arena" data-arena aria-label="Introduction and mini-game">
-  <h1 class="arena__name"><span>Jaehyuk</span> <span>Choi</span></h1>
-  <canvas tabindex="-1" role="img" aria-label="Survive 20 seconds. Move with the mouse or arrow keys. Hold the mouse button or space to slow time. Press Escape to stop."></canvas>
-  <div class="wrap arena__panel" data-intro>
-    <p class="arena__title">AI Game Developer</p>
-    <p class="arena__say">I build games with AI, and AI into games.</p>
-    <div class="actions">
-      <button class="button button--small js-only" type="button" data-play><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg>Survive 20s</button>
+<div class="wrap first">
+  <section class="out" aria-label="Introduction">
+    <p class="cmd">whoami</p>
+    <h1><span>Jaehyuk</span> <span>Choi</span></h1>
+    <p class="big">AI Game Developer</p>
+    <p>I build games with AI, and AI into games.</p>
+    <div class="scores" id="scores"><h2 class="cmd">scores</h2>
+      <ul>
+        <li style="--dot:#b8713a"><span>Game Without Borders 2025</span><strong>Tencent Games Student Bronze</strong><span class="scores__more"><a href="projects/overdawn.html">Overdawn</a></span></li>
+        <li style="--dot:#ded9cf"><span>GDWC 2025</span><strong>Finalist, Best Student Game</strong><span class="scores__more"><a href="projects/overdawn.html">Overdawn</a></span></li>
+        <li style="--dot:#9aa3b2"><span>SAGE</span><strong>Runner Up, Design</strong><span class="scores__more"><a href="projects/overdawn.html">Overdawn</a></span></li>
+        <li style="--dot:#f58a07"><span>Overwatch</span><strong>Retired esports player</strong><span class="scores__more">4,500+ hours</span></li>
+        <li class="js-only" style="--dot:#e5233f"><span>Survive 20s</span><strong data-best>Your turn</strong><span class="scores__more">Your best run</span></li>
+      </ul></div>
+  </section>
+  <section class="out" id="play" aria-label="Mini-game">
+    <p class="cmd">play --survive 20s</p>
+    <div class="arena" data-arena>
+      <canvas tabindex="-1" role="img" aria-label="Survive 20 seconds. Move with the mouse or arrow keys. Hold the mouse button or space to slow time. Press Escape to stop."></canvas>
+      <div class="arena__panel" data-intro><button class="button js-only" type="button" data-play>Survive 20s</button></div>
+      <div class="arena__panel" data-result hidden><p class="big" data-result-title tabindex="-1" aria-live="polite"></p><p data-result-best></p><button class="button" type="button" data-play>Run again</button></div>
+      <p class="arena__clock" data-clock aria-hidden="true">20.0</p><div class="gauge" aria-hidden="true"><span data-bar></span></div>
+      <button class="button" type="button" data-slow>Slow time</button><button class="button" type="button" data-quit>Quit</button>
     </div>
-  </div>
-  <div class="wrap arena__panel" data-result hidden>
-    <p class="arena__title" data-result-title tabindex="-1" aria-live="polite"></p>
-    <p class="arena__say" data-result-best></p>
-    <div class="actions">
-      <button class="button button--small" type="button" data-play><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg>Play again</button>
-    </div>
-    <p class="arena__how">Slowing time is borrowed from <a href="projects/overdawn.html">Overdawn</a>, our bullet-hell shooter.</p>
-  </div>
-  <p class="arena__clock" data-clock aria-hidden="true">20.0</p>
-  <div class="arena__bar" aria-hidden="true"><span data-bar></span></div>
-  <button class="arena__slow" type="button" data-slow>Slow time</button>
-  <button class="arena__quit" type="button" data-quit>Quit</button>
-</section>
-<section class="scores" aria-labelledby="scores-heading">
-  <h2 class="visually-hidden" id="scores-heading">Scoreboard</h2>
-  <ul class="wrap">
-    <li style="--dot:#b8713a"><p class="scores__where">Game Without Borders 2025</p><p class="scores__result">Tencent Games Student Bronze</p><p class="scores__more"><a href="projects/overdawn.html">Overdawn</a></p></li>
-    <li style="--dot:#17131c"><p class="scores__where">GDWC 2025</p><p class="scores__result">Finalist, Best Student Game</p><p class="scores__more"><a href="projects/overdawn.html">Overdawn</a></p></li>
-    <li style="--dot:#9aa3b2"><p class="scores__where">SAGE</p><p class="scores__result">Runner Up, Design</p><p class="scores__more"><a href="projects/overdawn.html">Overdawn</a></p></li>
-    <li style="--dot:#f58a07"><p class="scores__where">Overwatch</p><p class="scores__result">Retired esports player</p><p class="scores__more">4,500+ hours</p></li>
-    <li class="js-only" style="--dot:#e5233f"><p class="scores__where">Survive 20s</p><p class="scores__result" data-best>Your turn</p><p class="scores__more">Your best run</p></li>
+  </section>
+</div>
+<section class="wrap out" id="work" aria-labelledby="work-h">
+  <h2 class="cmd" id="work-h">work</h2>
+  <ul class="dir">
+    <li><a href="projects/overdawn.html"><span class="ascii"><img src="assets/images/web/Overdawn-cover-project-png-1280.webp" srcset="assets/images/web/Overdawn-cover-project-png-640.webp 640w, assets/images/web/Overdawn-cover-project-png-1280.webp 1280w, assets/images/web/Overdawn-cover-project-png-1920.webp 1920w" sizes="(min-width: 1000px) 400px, 94vw" alt="Overdawn cover art" width="1920" height="1080" loading="lazy" decoding="async"><pre aria-hidden="true" style="background-image:url('assets/images/web/Overdawn-cover-project-png-640.webp')">                                                         ...........,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.....,,.......                  
+                                                        ..........,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.,,,......     .             
+                                                      .........,,,,,:,:,,::::,,,,,,,,,::::::,,,,,,,,,,,,::,,,......                 
+                                                ..  .........,,,,,,,:::::::::,,,,:::::::::::::::,,,,,,,::,,,,,........  .           
+                                                 ...........,,,,,,,::::::::::,:::::::::::::::::::::,,,:::::,,,...........           
+                                     ..          .. ........,,,,,,::::::::::::::::::::::::::::::::::::;;:::,,,,,,......,..          
+                                      .... .,   .  ........,,,,,:::::::::::::::::::::::::;:::::::::::;;::::,,,,,,,,,..,.... .    .  
+                                    .    .,:::. ..........,,,,,,:::::::::::::::::::::::;:::ii:;;::::;i:::::::::,,,,,........, .     
+                                    . ...  .::;,    .....,,,,,,::::::::::::::::::::;;;;:;+oxx+:;;;;:i;:::::::::,,,,,...,........... 
+                                         .   .,.,..,....,,,,,,,:::::::::,:;;+c+c+++:;;;i+c+;;ci;;;;ii::::::::::,,:,,,,,......... .. 
+                  .,.    ;&amp;&amp;% .%&amp;#i#x#&amp;&amp;xx&amp;&amp;&amp;&amp;&amp;%i.:,,,.:i:,,,,:::::::::.;c%ocxcoxxxoc;:+++++iii:;;;i::;:::::::::::,:,,,..........   
+                  .:i++i ;@&amp;# .@@@c@@&amp;&amp;%c#@&amp;#x%@@; ,,,,,:,:,,:::::::::,icc+ooxxcoxoooc;,cocxxooc+;;;:ii;ii+;:::::,,,,,,.......      
+                      ,coo@@# .@@&amp;+@@#   #@i. .i#o ,,,,,,,,,:::::::::,:oc#&amp;%+oooocoxoxc.+c+i;ii+ccii;;++&amp;xi+;::::,:,:,,,.......     
+                        ,%@@# .@@@c@@% .,&amp;%i:.. c+ ,,,,,,,,::::::::::,++x&amp;#&amp;#+o%xcc%ccx:;oo;+cc:;ic+;;;+c#%i+;::::,,,,,,........  . 
+                          #@# .@@i.o@@&amp;@;#@@x,cx, ,,,,,,,,,:::;::::::;+oc#oixxi%x++xcc:;icci+;%i;;;+;::;++%#+i::,,::,,,,......... . 
+                          ;@# ,@#  +@&amp;oo,#@@#+@@&amp;:.,,,,::;;;;;::,,:;,+co##&amp;%xxcooi+cci,i:cci+:x+:i+i++i+++ix#+c:i::,,,,,,........ ..
+                          ,@# ,#&amp;&amp;+@@%   #@@x x@@c ;;:::::,,,..,,,:;,;oc%&amp;&amp;#&amp;xooic%+:;i;;o+;;;c:;xo+ooxoco+:c%%ixii;;:::::,........ 
+                          ;@# .#&amp;&amp;c@@# , #@@x x@@c,:,,.,....,,,,,:::::cii##%ooo+i%+,.::+;+;;;i+i;iooxocooc+o++o#x+xoi;;;i:,,........
+        .                 c#% :@@@c@@%   #@@o x@@c ..,,,.,.,,,,,,,:::,+;:i;:;o;i%xi.:, ,:;:;;:;ii+oxo+xooooc%c,xx+;+cc+xc:...,,.....
+        :+              .;#&amp;@#&amp;@@oi@@&amp;x%c#@@o x@@c . ,,,.,,,,,,,:;;;i::+;;;;i:;,, :i; .:, :,.i:i:+;i+;ooco+;xi;;i;;ii,:i;;::.,,.....
+         ixi          .+x@xi#@@%: ,#%%#%co##i ix#o,::, ,,,,,,,,;+:+oo%+;;ici:::,.::::;ii:;i;.,;+i;:;::;+i+;ii::;:;;i,,ii;;;;,,......
+          :x#%ci;:;icx#%::c&amp;@@@@&amp;x+ox+ +o%,:#&amp;+.#@@@@&amp;%:,,:,,,i+;;+o+i#x;iii;,.,:i;;;;;ii;;,::;;+o+x,coiiix+;::;;;;;i,;;,:;,,,:,,...
+            :c#&amp;@@@&amp;&amp;#%%&amp;+@@&amp;xx#@@c@@# #@@;i@@xx@@%i%@@x ::::,i+i+;x%i#@::ic+;ii. :;++i;;;ii:,;+;x+x;&amp;#c%#@%%,:;;;i;i;:;oo+i;:,:,,,.
+                i&amp;#&amp;@@@@@o@%;  ,:oo@@% #@@:;@@xx@@+ +@@% :::;:;i;:;:+ioii:,c,iicc,  ,:;ii+;,.:;;;+;+,+#&amp;&amp;&amp;%xi.,;i;;i;;;io%%coi,,,,,.
+               :+&amp;@@&amp;x&amp;@&amp;c@c.,,,.co@@# #@@:;@@xx@@+ c@@% :::,:::;:;:;;,,,;io:;;c++;,..,:i:,. ;,+:c:;i,+ox%c: :,.::;i;+++:+cocc:,,,,.
+                .@@&amp;  #&amp;@+@&amp;#x###&amp;c@@# #@@:;@@%x@@+ c@#%.:::,:;;:;;+i:i,,;o:i:io+:i,..::,.. ;;;x;;;;c+:ci,i:;,;:i;+c&amp;#%#xc;;:,,::,,.
+                ,@@&amp;  &amp;@@c@@@c;@@@c@@# #@@:;@@%x@@+ +@@+.:::::::::;+;:+;;ci:i,;ii::..,.:: .;;++o+::+:xc:;i;:::;i:;icxxoci:::::,,,,,,
+                ,@@&amp;. #@@c@@#. &amp;@@c@@# #@@:;@@%x@@+ +@@:,:::::::::;;;:i;:::.;;:ic;;:,;,:,: ,icc,:.,,.;#+,;;i;i,i++;;i+iiii;;;:;:,,,,
+                ,@@&amp;  #@@c@@# .&amp;@@o@@% #@@:;@@xx@@+ +@@;.::::::::::;;;:;;;;::;;;+i;: .i,.,:++cc:,:,:;,ox,;::,+::+c;,iiiiiii;;;;;;,,,
+                ,@@&amp;  &amp;@@c@@&amp; .@@@o@@# #@@:;@@%x@@c c@&amp;;,:::::::::::;;;;;;;,,+;i+i;,..;i;+x.o+:;:i,+i;i%;:;+x+:i,,;;;;;;;;;;;;;;;;::
+                ,@@@&amp;@@@%i@xi  c%@;@@@&amp;@@@&amp;@@@cx#c:.:+o;,:;::::::::::;;;;;;,:i;;+;:.. :+%x,:x;i:;;++,i;oo,c+:,:+:,;;+i;;;;;;;;;;;;;:
+                .xxx%xo+ .,      ;.:x%#x;c%#%+ :. .,,.,:,:::::::::::::::;:;:;.::;;i. :;cx:,++::,,;++;+,:x,;;;ox;,:;;i;+:;;;::,::;;::
+                                              . .,,,,:,,::::::::::::::::;,+i;,;,;i: .:;i+.i::::::ii;++,.;::++i,,i::;;:+;:::,,,..,::,
+                                         ..........,,,,:,:::,::::::::::::;c+.;::++..,.,;:;:,;;,:,x+;i:;::;,:,.;:+:i;;:;:::,,,,,,....
+                                             ......,,,,,::::,:::::::,:::;o,i;i::i;, , i; i,+;;,.:+;;;:;;i:.:,+%c;;:;i;;::,,,,,,,....
+                                              .....,,,,,:::::::,::::i:::ci.ii+c:;;... ;x .ii:i:::+;ii;;ii:i+.o&amp;c.;:::;;;;,,,,,,.....
+                                              ....,,.,,,,::,,,,,,:.c+ ;;+i::+;;::,     i; +i,i:;:i:;;::;i:;o++#o;:;::,::;i:,.,......
+                                             . .....,.,,,,:,,,,,:,;x :;;+:.;ii;   .  .,..,.ii,:,+o: ,iii:ii,ociiii,;::,,,:ii,.......
+                                            .. ........,,.,,,,,:;,x:.i;;;:.+;,.. .  ,:,.   ;i,;%#%: ::cxoi;;,;+i,i:.:::,,.:c,.......
+                                             .. .......,,,,:,:,;;+i  . ,;:%#x+: ..,::,    :;,ix#c+;:;c+ixo;;, ,:,,;,,;::,,.i:,......
+                                              ........,...,,;+;::i: ,,.;,+@%&amp;#o .,:, .   :,:,+xcx+:i.;oo+oc;;,:,..;i;::,::.:;:......
+                                            . .......  ,,;:+;,,:i+ :i :;.;&amp;###+  ,..  ..;,,,:c++; ;c.,:cxi+:ii,.,;:c;+;:.,:;i:..... 
+                                        . .. .... ..,;i+i;::,,ci;, +:,;: +x++i,:,...,,,;; ; :+;,:+@o,i;:,,ci,+ :;;,cc:+i;,,:;c,...,.
+                                       .     . .....c;;,,,::::,;: :i ;:,.i;;;:.,,::..::i:;:. :i:+xo,;i;;,.c#:,.,:i,cc+;+ii.,:i,.....</pre></span><span class="dir__name">Overdawn</span></a>
+      <p>A 2.5D bullet-time, bullet-hell shooter set in the dying city of Andrean.</p>
+      <p class="dir__role">Lead Designer, Co-Founder, Lead Usability</p></li>
+    <li><a href="projects/thang.html"><span class="ascii"><img src="assets/images/web/thang-poster-jpg-1280.webp" srcset="assets/images/web/thang-poster-jpg-640.webp 640w, assets/images/web/thang-poster-jpg-1280.webp 1280w, assets/images/web/thang-poster-jpg-1290.webp 1290w" sizes="(min-width: 1000px) 400px, 94vw" alt="THANG! poster — a polar bear in a red coat carrying a frozen cub across an icy town while blue freeze rays streak past a smoking central oven" width="1290" height="728" loading="lazy" decoding="async"><pre aria-hidden="true" style="background-image:url('assets/images/web/thang-poster-jpg-640.webp')">ooooooooooooooooooocooooooooooccccccccccccccccccccccccccccccccccccccccccccccco%cccoxxxxxxxxxxxxxxox####%%%xx%%%%%%%#%######%%%%#&amp;&amp;#%
+xxxxxxxxxoxxoooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccc+occoxxxxxxxxxxxxxxxo%&amp;&amp;##%%xxxxxxx%%%x#########&amp;&amp;@&amp;#%%%
+%%xxxxxx%ii%xoooooooc%%ooooc%#coxococcccccccccccccccccccoccccccccoccooocccccooox%%%xx%x%%%xxxxxxx&amp;%x%%%xxxxxxxxx%#&amp;######&amp;@@&amp;#%xxx%%
++o%%%#x%o:;i%xoxxxc+%@&amp;ixxoo%xcooooccocoxoooocccc+o+coccocccccooooooooooooxxxx%%%%%%%%%%%%%xxxxx%#%%%%xxxxxx%%%%#c+&amp;#&amp;&amp;@@&amp;#%xxx%%%%%
+i;;+x%##;ii:i#%x+ic&amp;&amp;#&amp;x;cxxxxxxxxx#&amp;xoc+++++cooi%o+ooooooooooooooxoooxx%xox&amp;%%%%%%%%%%%%%%%%%%x%%%%%xx%xx%%%%%%%%@@@&amp;&amp;##%%%%xxx%x%%
+iii;:;cc:i;c;iii%#&amp;&amp;###&amp;#ciii+++++++;+i,x%###&amp;%i&amp;x;%xocooxoxxxo%xxxxxxxxox#&amp;#%%%%%%##%%%%%%%%%%#############&amp;&amp;&amp;@@@%x#%xxxx%%xxxxxx%%
+iiii+;icc;:c@+;c+#&amp;#####&amp;&amp;#%xoooooxx&amp;xi#&amp;&amp;&amp;#&amp;#.&amp;@:+o+cxc:;%x%%%%%%%%%%%%#&amp;#%%%%%%#########%##&amp;&amp;@@@@&amp;&amp;&amp;&amp;&amp;&amp;#&amp;&amp;@@@&amp;#@x%%%%%x%xxxxxxxxxx
+ii;;+;ic;i;i@&amp;c#x,x@#####%##&amp;&amp;@@@&amp;&amp;@o+&amp;&amp;#%%%x;x@##xx&amp;&amp;xcox%#########&amp;##%%%%%%%%%##########&amp;@&amp;&amp;########&amp;&amp;&amp;@@@&amp;#%x&amp;&amp;o#x%%xxxxxxxxxxxxx
+i;c&amp;ii%@x:i+@&amp;&amp;o@#.#&amp;#%%#%#####%xxoc+@##x%xi+##xx&amp;@&amp;cio%%%#&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#%xx%%%%%%%######&amp;&amp;&amp;@@xxx%%##&amp;&amp;@@@@@&amp;##%%##o,,:#%%%xxxxxxx%%x%%
+i+#;o@&amp;@xcc,&amp;&amp;&amp;##&amp;%:&amp;%%%#%#####%%%####%%&amp;x+%&amp;#%%#&amp;x:c##%#@@&amp;#@@@@@@@@@%%##%%%%####&amp;&amp;&amp;@@@@@@#&amp;&amp;&amp;@&amp;@@@&amp;&amp;@&amp;&amp;&amp;##%%%#xoxoo%%%%%%%%%%%%%##
+ci,%@&amp;#@%,i:++&amp;&amp;&amp;##,%#x%#%###%xxxxxx#%%%c+#%%%##&amp;+;##%##xc++i;cx#@@@@#%%%#######&amp;&amp;&amp;@@@@@@@@@@@@@@&amp;&amp;@%%@&amp;&amp;&amp;##@&amp;#x::;,o#%%%%%%%%%xxx%%
+i:#@#&amp;&amp;@x;;o&amp;#%&amp;#%#ic#x&amp;&amp;%x+;i+++cx:c#xxo%%%cc:x+c#&amp;%%#&amp;:+o+c;;::;c@###%######&amp;&amp;&amp;@@@@@@@@@@&amp;@&amp;&amp;&amp;&amp;&amp;&amp;&amp;@#&amp;##%#x+%@xx%%c+%%%%%%%%%%%%x%#
+:%@&amp;@&amp;&amp;@i:i@##%%%%@ci&amp;%oi::;i+&amp;&amp;&amp;&amp;xixxxxxxx;x&amp;c+%#%%%%%@i++i;:;;i.c@#######&amp;&amp;&amp;@@@@@@@@@@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;##c;%#%%%#o%@@@@@@#&amp;#%%%%#%%%%%%xi
+#@@@#&amp;@o:;&amp;&amp;##%%xo%iix:;+xox#oi%oiixx%iox#;x&amp;%##%%%%%%%&amp;i.i;;,,,: %@#####&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;@@@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;##&amp;##x:##%%##@@@@@@@@@@@@@##%coox%xc;i
+%#%+:++i:%&amp;##%#%xx%c,ioocx%c+#x, c%oxcc%coi%#%%%%%%%%%%&amp;+.::,.... #&amp;##&amp;&amp;&amp;#%%%#&amp;&amp;@@&amp;&amp;&amp;&amp;&amp;&amp;#######%%%#+ic%#%%@@@@@@@@@@@@@@@xoxccc++i++
+i;;i+++;c@####%%%xxxxxc++ix#%%#%+ii%coo;c%&amp;#%######%%%%&amp;c :::.    &amp;#&amp;&amp;&amp;&amp;#%%#&amp;@@&amp;&amp;#########%%%%%%%%%x:x#x%&amp;@@@@@@@@@@@@@@@x:xxcoccc++
+ii+oi+ii@&amp;####%%%x%x+i+ccio%xxocic;,x+:x%#####&amp;##&amp;#####&amp;o ,:     :@&amp;&amp;&amp;@&amp;#&amp;@@&amp;&amp;###%#%%%%%#%%%%%%%#&amp;#+co+x#@i,o@@@@@@@@@@@@@x%oxocc+++
+%@@@+i;#&amp;#####%%#%+;+oocc+%x%ci++:xo::&amp;%o#@@cx&amp;&amp;&amp;%&amp;&amp;###&amp;x ,:     i@&amp;&amp;&amp;&amp;&amp;&amp;&amp;#%%%%%%%%%%%%%%%%%%%%%##%ccxcx@@%c#&amp;@@@&amp;++%&amp;@@@@%oxxocc+++
+c%x+i;x@########c;+xxocc+o%xxciicoo@ioc&amp;%o@#c+ic%c#&amp;&amp;##&amp;% ::    :%@&amp;&amp;&amp;&amp;#%x%%%%%%%%%%%x%%x%%%%####%#&amp;xoox@@@&amp;@o:c@&amp;i+&amp;&amp;@@&amp;@%xxxoccc++
++::+i+@######&amp;o:+%%xxooco%##%io%##+%#%;x@&amp;#occ+;+#&amp;&amp;###&amp;# .,,icx%&amp;&amp;&amp;@+&amp;&amp;&amp;&amp;#%%%%%%%%xx%x%%%x###%x%%%&amp;xo%%x&amp;@..;+o#&amp;@@@@&amp;&amp;@@%xxxococ++
+#&amp;x:;#&amp;####&amp;#;;%#%xxxxoxxoxccioo%#%o#%%++x#xc+;:o@###&amp;##&amp;:+ccc+;,&amp;### %&amp;###x%%%%%x%#%x%ooococc%oxx#x%#xx+ox#c:,,.,&amp;@&amp;&amp;&amp;&amp;%c%%oxxxoc++
+#@@c%@&amp;&amp;&amp;&amp;&amp;c,o@#%%%%xci+i;;ii;;,;oo+oo&amp;x+ic+i+c%@&amp;&amp;@&amp;&amp;&amp;#%c;;,    +%&amp;o c@###x%xx%%%%oococccooox%xxxo%xiii;++c%%%%#&amp;#xxxo+c##xxooc+o++
+#@@%io&amp;@@@xc&amp;@o#&amp;#%c;:++i+iii;iio+::+#@&amp;o+;;:x@&amp;&amp;&amp;&amp;##xc++x;,.      ,,.;@##&amp;x%c#%xoo:coooox%ox&amp;&amp;x%%&amp;%#;++ii+i+ccx+&amp;%x#&amp;&amp;###x#ooocox+i
+#@@ox&amp;%&amp;#i%@x%%&amp;##c+++i;;::;c%&amp;@@o++&amp;#&amp;&amp;+cxc%@#&amp;@@&amp;&amp;x:+ccxoi,        ,.x@&amp;&amp;%%:xocco:+oooxxxxoxxx%&amp;@+cx;c++++ii+i:i@&amp;x@@#o#.xxxo%#c;i
+&amp;&amp;;ocx@c:#@i;ioi;+cccccccox@%x%cocxxococ:##,&amp;#&amp;#xxo%i +xcci:,    :.,c:  :&amp;@oo+cococ;ixoxo%#&amp;xx%%&amp;@@%ii;. :o+;::, .@&amp;%@x;&amp;@i;@###%x%x
+&amp;%o@%;c;##c+c#@ociiii+;i;xxoi+++cciiiii;coo+cioi+cx%o:+oxx:.++.  ... . . .+xi,+xox+i+xxx%&amp;@&amp;x#%%@@@@&amp;xo;;i: i#&amp;&amp;&amp;##%%x++++ ,#%%%%%##
+&amp;x&amp;@#%@%+c#&amp;@@%x%oic+iiiii;i+ii+ii+c+coxox+,;,,+x%xoooc%%#&amp;%cc%x.,,,::++,,.ii;;xxxii+%##@@@@#&amp;&amp;&amp;&amp;@@@@@@%:.:,o@&amp;@@@@;:ii+ooci+%xxxoxx
+&amp;+c@+#@@@cc;%@++ci+c+iiii;i+iiii+cccccici;i;;i+io&amp;%%xx###%+xxoo+. ... ,.,,i,cc+x#%ox&amp;@@@@@@&amp;@@@@&amp;@&amp;&amp;&amp;#&amp;&amp;&amp;@##%&amp;&amp;&amp;&amp;&amp;@&amp;ooxxx#%x%%xx%oxx
+&amp;c##xx#%xx#&amp;&amp;@@@#;iii++i;c#;ii;i%##x++ciii;:;iicxx#&amp;&amp;#&amp;&amp;@#cx&amp;xccoxxx%%%%#######&amp;@%##%#@#@@@&amp;@@&amp;c.i##@@@@@@#,::o@@@@@@@@@@###%xxxxxxx
+#@@i@@@&amp;&amp;@@@@@@&amp;;o%%xi+ix@%,i;c&amp;#%oc;+xiii+oxox%&amp;@@@@@@@@@@@&amp;##xocccoccc++i:+c+cxicc+c#%%@#x#x+cc x#x%#@@&amp;c ,. ,o@@@&amp;&amp;#&amp;%x#x%%%x%x%%
+#@@x%@@@@@@@@@@x%%oc+++ic@#,cx#@@&amp;xo++io+i++cx##%%%%@&amp;&amp;&amp;&amp;@&amp;%o::::::;;;ii+c+%%xxxoxox%%x%##xxxx%#&amp;%x%@#%x+, ,,,:, :c#&amp;&amp;&amp;&amp;&amp;#%#%%%%##&amp;#
+&amp;@@@@@@@@@@@@&amp;&amp;@@c+xi+ii.o@x%##&amp;&amp;&amp;&amp;%oooi;i%%+oxxx%%@@&amp;&amp;&amp;##ooc+ccooooooocc+c#ooxxx&amp;xx%%%%#xoxx%%%xxxo@@@&amp;#x+:.,,,:, .&amp;&amp;##&amp;%##%#&amp;@##&amp;&amp;
+o&amp;@@&amp;&amp;#@@@@@@%&amp;@@oi;&amp;@#xo+c&amp;&amp;@&amp;&amp;&amp;&amp;@%oocooc##x%%o%xx@xx%%%xooci+++ccccccc+o#xooox%xxxo%###ox##%%%###%#@@@@@@@&amp;x+i::+c#%x##%#&amp;@&amp;#i   ;
+,.io#&amp;&amp;@@@@@@@#%@xxx@&amp;@&amp;@&amp;c&amp;@@&amp;&amp;&amp;&amp;@@%%%ooooccci+xxxx+cccocccci+++++++++ic%o#x+xxooxooox%oco#%#####&amp;#&amp;@@@@@@@#&amp;#%%%x###%#%#@#+:  .,:,
+,ii .:i%@@@@@@@&amp;@xx#&amp;&amp;&amp;#%#&amp;&amp;@&amp;&amp;&amp;&amp;&amp;&amp;&amp;%&amp;&amp;%%%xxooo%%%x%#&amp;&amp;&amp;##%xxoooooooxxo%%%&amp;#&amp;&amp;ocooxooo++x%c#&amp;#&amp;&amp;&amp;&amp;&amp;&amp;@&amp;@@@@@@#%#&amp;%%#&amp;#%%%&amp;&amp;c. ,:,.,:,
+.,..,, ;@@@@@&amp;@&amp;&amp;@@@@@@@@@@&amp;&amp;#%%#%##%%&amp;###%#xxx#xx%##&amp;&amp;@##%%xxxxxxxxxx%%%%##%##&amp;#&amp;&amp;##&amp;%#&amp;&amp;&amp;#&amp;&amp;&amp;&amp;&amp;&amp;#&amp;#&amp;&amp;@@@@@##@%%&amp;&amp;&amp;&amp;##&amp;x: ,,,,,,..,
+. .,., ,@@@@@@@@&amp;&amp;&amp;&amp;&amp;@@&amp;&amp;&amp;&amp;&amp;@@&amp;#%%####%#&amp;&amp;&amp;&amp;#%%#xx%%##&amp;@#%%%xooooxxxxxxx%x%#####%######&amp;&amp;&amp;&amp;&amp;#&amp;&amp;###%%##&amp;@@@@@&amp;&amp;@@&amp;##&amp;##&amp;% ,,,,...,,.,
+, ..... &amp;@@@@@&amp;&amp;&amp;@@@@@@&amp;&amp;&amp;&amp;&amp;&amp;#%%%%%####%%#&amp;@@@&amp;&amp;&amp;#&amp;&amp;@@@@&amp;##%xxxooxxxxxxxxx%###%%%%%%###&amp;&amp;&amp;&amp;@&amp;#######&amp;##&amp;@@@&amp;&amp;&amp;&amp;&amp;&amp;#####@c :.......,.,
+, ..... x@&amp;@@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;@@&amp;&amp;&amp;&amp;&amp;&amp;#%%%%%###%%%%%#&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;@@@@&amp;#%%xxxxxxxxxxxx%%xxxxxx%%%##&amp;&amp;&amp;&amp;#####&amp;##&amp;####&amp;&amp;&amp;&amp;&amp;&amp;@@&amp;&amp;@@&amp;#@: .,,:,....,:
+......, +@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;###&amp;&amp;@&amp;&amp;&amp;&amp;&amp;#%%%%%###%xxxxxx%#&amp;&amp;&amp;&amp;&amp;@&amp;&amp;&amp;&amp;&amp;&amp;&amp;##%xoooooooooo%%%%x%%%%%%##&amp;&amp;&amp;&amp;#####&amp;&amp;&amp;&amp;####&amp;&amp;&amp;&amp;@&amp;c+:,;i:.,...,,.,.,....
+.....,, i@&amp;&amp;&amp;#&amp;&amp;#&amp;&amp;####&amp;&amp;&amp;&amp;&amp;&amp;#%%#%%###&amp;%%xxx%x%&amp;#&amp;&amp;&amp;&amp;&amp;&amp;@@@&amp;&amp;&amp;&amp;&amp;&amp;###%%xxxxx###%%%#####&amp;&amp;&amp;&amp;&amp;&amp;###########&amp;&amp;&amp;&amp;&amp;@x,   .  ...........,...,
+....... ,%#@&amp;&amp;&amp;&amp;#&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;##%#&amp;###&amp;&amp;%%%%%%%%###&amp;@@@@@@@@@@@@@&amp;&amp;&amp;&amp;&amp;&amp;###%###########&amp;&amp;&amp;&amp;&amp;&amp;###&amp;#&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;@x  ,,..,,...........,...,
+. ....... .c&amp;@&amp;@@@@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;###########%%%####&amp;&amp;&amp;&amp;@@@@@@@@&amp;&amp;&amp;&amp;@@@@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#######&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;@%+, .:....,........,,...; .
+.        .  ,i,:ico#&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;###&amp;#############&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;@@&amp;&amp;&amp;&amp;&amp;&amp;&amp;###%%%##&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;%+                   .      .</pre></span><span class="dir__name">THANG!</span></a>
+      <p>Freeze your friends solid, carry them to the oven, and bake them into popsicle weapons — a chaotic free-for-all party shooter set in a frozen town at the edge of the world.</p>
+      <p class="dir__role">Creative Director &amp; Lead Designer <span class="flag">in development</span></p></li>
+    <li><a href="projects/100-day-siege.html"><span class="ascii"><img src="assets/images/web/100DS-cover-project-png-1102.webp" srcset="assets/images/web/100DS-cover-project-png-640.webp 640w, assets/images/web/100DS-cover-project-png-1102.webp 1102w" sizes="(min-width: 1000px) 400px, 94vw" alt="100 Day Siege cover art" width="1102" height="544" style="object-position:left center" loading="lazy" decoding="async"><pre aria-hidden="true" style="background-image:url('assets/images/web/100DS-cover-project-png-640.webp');background-position:left center">############################&amp;%oxxxoxxxxxxxxxxxxxooooooxoooooox##xxooox%+ i;,,i+;:;;;;;;:i,.,:,   ,i;:;++ccci;i;o&amp;@@#%%%+#&amp;xi+oo+++i+
+###########################@#cxxooxxxooxxxxxxxoooooooooooooxx%%%xoox%xx#..;:,,;:,;;;;;;;:;;:::c#: i;;i++++iiiio@@@xco%&amp;##c+o#o;ooc;i
+########################&amp;@&amp;%coxxxxooxxoooxxxxxoooooooooooxxx%xoxxxoxxx%oc;.:,:,i+i;i;;;;:,::,io+ :i;ii+++c;.iixoiii%@@@#x####c;ii++;
+#######################&amp;&amp;%xooxooxxxxxxooooxxxooooooooox%ooxxocoxxox%%ooo#+  ::,,:;;;;;;;::,::..:;;;;;i+++++i+#xcx&amp;@@@@&amp;&amp;%cx&amp;%i++ii+i
+####################&amp;&amp;&amp;xocooxxxxxx%xooooxxxx%ooooooooxxxooccooxxx%xooxxo+ox+,.,:::::;;;::,,,++:;;;:iiii+++++ox#&amp;&amp;#&amp;@&amp;%#x; .%iic++iii
+#################&amp;#%xxooooooxxxxxxooooooxxooocooooxxooccccx%xo%%xoo%xocoxoo#o+i.,,,:;:::,:i+ii;::;::iiii+++cx&amp;&amp;@ccx%%c+oic:;;icc+++i
+#################xcccoxooox#%%xoxocoooooxocooxxooxxoc++coxxoo%xooxxooxxxooxox+ ,,:,,:;::,ic:::i+::;:ii++++ic@##@o :%ci;::i oo.c+ii+;
+################ccoxooxoo%%xooocooooooooxccxoxoxxocc+cx#o+o%%%xxxcox%%oxxx%xxc:,:,,,.,,::.;;;++c+:;;i+++cii%@&amp;@@&amp;:::i.i:::.c+ c+ci,:
+############%#@xcxooxxxx%%ocooooxxooxxoc%ooxo%xocc++ox#co&amp;oco&amp;%ccooxxxooxxc++xc,::,,...,::.i+;,;+i:ii;c++cc&amp;#ci.,c+i;i: :; i,:i;.,i;
+%%%%######%#&amp;&amp;xoxox%%x%%ooooooxoxxxxooo%%oxoxocoocox#oi%#cc@xco#%xo+cx%xc++cccoc::,:,....::.ici++cii+:+++i#c: ,:,;i,+.:;:::. :;:;i;;
+%%%%%%##%##&amp;xooxxx%%xooooooxooxooxxoxox#%xxooccoo&amp;%ooo%c+ox%xxocoo#xxxoi+ccccc+ci;:,,.....,:,;oc+oo++c+++oo&amp;i+;ii;: i;,:,::;::;:;i+i
+%%%%%%%%#&amp;%ooxox%%xoooooooooxoxxxoo#&amp;%coxx%occcx#o+occ&amp;xc#xi+oc+o%#oi+#x++c+++++;++,,,,...,,:,;cccxi+ccooi,::;+i,:;, ;i;:,,.:i,,::: 
+%%%%%%#&amp;#ooooox#%oooooooooooxxoooo%&amp;%ooooox%ccx%cic%xc+xxo%#xocx#o;i+++%x++c+iii+oiii,.,.,,,,,,:+c+o#++i;o%+i+i+:i; ::::,:iii,....,.
+%%%%###xooooo%%xooooooxooooooooo%#&amp;%xooooc+x%xocoxoxxoox&amp;#%+ox&amp;%ii++++++%xciiiccci+o+i,.,:,,:::,,;x#i,ci&amp;@c,c@%;ix%;,+xiiocxx;;i:. .
+%%#&amp;#xooxoo%#xcxooooooooooooco%##%xcoooccc+%o++o##%o+oo:;c%x%&amp;x;+c++++++cx+i+oo++ci::o,,,::::::,:+o;.cic@+:c@&amp;@x:ix%;;xc;ic+oi;:.. .
+&amp;@#xooxoox%xco%xoooooooxooocx##%xcccccccx++xco%%xc+cco+o+io#%&amp;+i++++++++icxciii+i.;+oc .:,::::;:+oo;,i,,+i;#@%&amp;&amp;+ii+ii;;,:;i;::,.,,.
+#xoccooxooccx#xcooccocoxocx%xo+++cccc+++c;+xoccico%#o;+%%#xcocc:i+i;iii;++cooxciico+i+,..,,,:ii:occ,+:,;.:.##c%@xi+:;;:i,.i+xci,.;:,
+occ%#xo+o%x#&amp;c+oco#%%#o+o%%#%x%%%+;ii+;c#%c++ox%x%%x@&amp;oo%+c%%%#%;;%#cio###%#o+c&amp;#%x%xi:o&amp;%xx%+;;++;ii.:+i:,...:;+;:;i+ico..,iciic:,:
+oo+&amp;o;+x@co;#@c+o@o+io@%oxi&amp;xiiio@x:xi,@#@x;i;i#@xc&amp;#;xoii@%: :+; @x,,+&amp;,::;:o&amp;x;,.:i; c&amp;   ,;i;++c;: .+;ii;;i+cc+i;;+;;i+;: .io;   
+xx+@xio@c+oi%@@;@#:xc+@@o+i@oii;.%@x;,%# &amp;@i:+;+#&amp;%%:cxxo%c#&amp;#xi+,xx;;i#o+cc+;@;.io++c,+&amp;++oc;iiii+ii:%%i##x+;,,;+x+ .;iiiiiccc;c+c+
+xoi@ci#@c+o+##%+@oc%%c#%o+;&amp;xi;o;##c.;@,:o@@:;c;:xx:ooo%xo;;ic%&amp;x %o;:+%ixoc ;@: .i##;,+x;++;;iii+iiiixic%#&amp;@@%ci, .. ,cocoo::ocx+o%
+ooc@c:c#&amp;%oo@;ic%cxo+o#.++:x+;+++#;;,@;;ocox+cx+o@:o&amp;#x+xocc+:cco:&amp;c:,o#,%+  :&amp;x;  oc,.%# ::;iiiiiii;oc%%#%#&amp;%x&amp;xcci:,,.,:;;,.++,:xi
+o%o#ccxo+%xxi+%%oio%oo;i+;ix+oxoo;i;xx;i:,+%occxi&amp;;;&amp;&amp;%##%c+xxo;i+#+;c#x;##oo :o&amp;++#c;.#o;xxxc;+iiiii+%%+o&amp;&amp;%&amp;i.  .,,,,,.:;::::..:  
+xcc++xxxci+ix#%xccii+;iii;ii+::;;i;+i:++iic;:+i;+::&amp;&amp;%%xx%o+;iiiixo+x%%i+cii:.. ,;: :+i+:;:;:;iiiiiiic#%#+&amp;+%@x ,,,. .,,, ,,  .,.:  
++ooxxoccco%&amp;%oc+++c+iii;;;o%i;+iiii;;i;;i;;iiiiiiio%xxx%xoooc+cx+ ix%%o++o++:.:,,,.:ci;;+i:+++iiiii;i%xcx#i,+x%i: .,,, .;:      .io;
+xoo++cco%#%oc++++ciii;:icc+:;i;;;;;;;;;;;;iiiiiiicooxxoxxc++cxoxo:  ,o%%c;+++i.,,,:.,+;i+;;i;;;iii:+&amp;#%c%#&amp;@@@@# %o ....,::     .,%+
+xccoxx%%xocccc+++ii::icci;;;;;;;;;;;;;;;;;iiiiiii;oxxxoxx#co#xocc%c:  x#&amp;o+cc&amp;:,:,, +@@@@#o;icixo..&amp;@###%x@@%#@@+&amp;@io;:,..,,,.,.. xo
+xx%%xxxoccc++iiii;:ioc;:;;;;;;;;;;;;;;;;;;iiiiii;o%xxxxx#oix&amp;oooxxx&amp;@.   ;c+x@ ,:: ;@&amp;#o+x%,c@:c+ ;ox%&amp;&amp;xxx+##o:#&amp;@#xi;ii:.,,:;;:.+i
+x%xxxocc+cc+i;,:;icoi;ii:;::,;::::::;;;;;iiiiii;c#xxxx%%%%#%x#%%xooc% .#c,ii,&amp;i.::.iocococ.,,+ ;;,c;+@@#x###&amp;@&amp;i&amp;&amp;&amp;%+++++i;.,,:;;:++
+x%xxocc+++ii;i;i,,,++;i:,;:;+:,::::;;;;;i;iii;;o#x%ox#&amp;&amp;#%%%%x%x+:+%@#,;%#.,.:+.,,:,;iox; i:ii:+;:iii&amp;#%#&amp;&amp;&amp;&amp;@@@o%@oi++++++;,..,:,;i
+%occc+++ii;;;;;i;,,, .,,, +#i.,:::;;;;;;ii;;;;o#%%x#%%++#x%%%xoccx&amp;&amp;#xoooc+.:++.:::;:;;:,;c;++i:;,+ic@##@&amp;#%#&amp;&amp;&amp;%&amp;@ii++++c+;,,,.. :c
+occc+iiii;;;iii;;i;: ... :i. ::::;;;;;;;;;;;io%%c:+o++:c#x%xxxx%#%@x+x#c+x%:,c::,:::: ix#;:+i;+:,:+i;+c;%##&amp;&amp;##%&amp;@iic+++++;:c;i.;+++
+c++iiii;;;;ii;;;:::;:,:.,.  ,:::;;;;;;;;:;+cxx%xcx+&amp;@%,x#%xx#%x%%#%+x%+iooc%+,;i::::,,@&amp;+ :;i:;::ic+;ii,,xo%@#&amp;#@x+c++++c+,+&amp;i  +oii
++iiii;;;;i;;;:::::::::;.   .,,:;;;;;;;:;+ii@#x%x&amp;x#@#ix#%xx%+coco##coci+i+++#:;;:::::.oi :ii:i;,c;;ii+c++#co;+#%iio++cccci;@@: ,+o%+
+ii;;:;;i;;;::::::::::;;:...,,:;;;;;;::iiii c@co@x..:o%xoooc;ic++o@xix%%ocoocx;,i,::::,i+ic:;:;;:i+;+icoxooc;;i#%   +c+++c,x@:,:+c;c 
+:i+++;;;::,:,:,::::::i;,:,,:;;;;::::;i+++i.+#;%x;;o#%;,icxic%:,,xo:;ixxcxxooo#:,;:::::,:;;;i;;;.;oc;c#%&amp;ooio##@xx%o;+ii+c,c@i :cc;;:
+: :;,.,:, :xo,,,::::;i::::;;::;:;c;ic+c%%+%++xcx#&amp;o:.:;;:..%@@%xc;ii%x;iicoxooc.:::::::i;;i;::;:+ii;+co%+oi++&amp;#c@#:;iii;:++%&amp;:,cci+:
+;;:  .,,  co:.,,:::;i::;;;:::;::i:co++oxxxc:++#xx##+::::,i:i%ccx:oo+o;i+ii+xocxx,::::::;;:;iii:+;:i++:i%cocoxx#@&amp;,:iiii:::+o%oo&amp;x;,.
+::;,..  ,,.  :,:::;;;:ii:::::::iiox+%##%o++cx&amp;#x;ic;;;i;+#x+icco%xx+;iiii+o+oxoo,::::::,ic;;;;++;ii+cci+c:;#%#&amp;@c,iii;;,ic#&amp;#%o&amp;%oi,
+:::::i,    .,,::::::;i;:;::::;i:x%x@&amp;%xoxxxx@#o: ,::::;o#+o@@c%&amp;##o+++iiico+c+ci,;:,:.;c+i,;i,:i:iooxo@@+cx#&amp;&amp;@c:;i;;i;;###%@@@%+%o:
+;:,:::.    .,:::::;i;;:::;::iiio#%##%x%%%x%@@co#xi:;iix#;. ;i,i,+#o:+oii+c+icoo+,:ii i+coo,::ii+o&amp;#coco#x&amp;&amp;#%@x;;iiiii,x@#####@x;+i,
+::,,,::....,:::::;;::::::::iic%%%#%xx%%%&amp;#&amp;@#x+o%%oooxo.,i+o+:ii::++c+;+oooooc+ii,+x:ooi+;.,;x%%oc+o#oo+&amp;%####,,;;;ii:;@x&amp;@##@#+++c:
+;:,,,;,.,,,::::;;;:::::::;;+c%x%#%%xx%###&amp;@##&amp;#x&amp;oo%oic:;ii+iii;:;c+;;+oo+cc+ii;+;ix+oxciiccoxoox;i;i%oc@cc&amp;&amp;+ii;;i;: ##o;%&amp;&amp;&amp;c;+i+,
+:.,,:,,,,,:::,;i::::::::;;i+%%%#%%xx%%##&amp;&amp;####&amp;@&amp;x%xic%;::;;;;::icc+;+ccc+ii++i;+cc+iiii+;i;coox+;i+;x%x@o;xo,iii++i,x&amp;xoi%x#%iooci:</pre></span><span class="dir__name">100 Day Siege</span></a>
+      <p>A VR medieval fantasy defense game — hold the castle for 100 days.</p>
+      <p class="dir__role">Game Developer, Level Design, 3D Art</p></li>
+    <li><a href="projects/7th-patient.html"><span class="ascii"><img src="assets/images/web/7th-patient-project-cover-png-1280.webp" srcset="assets/images/web/7th-patient-project-cover-png-640.webp 640w, assets/images/web/7th-patient-project-cover-png-1280.webp 1280w, assets/images/web/7th-patient-project-cover-png-1920.webp 1920w, assets/images/web/7th-patient-project-cover-png-2162.webp 2162w" sizes="(min-width: 1000px) 400px, 94vw" alt="The 7th Patient cover art" width="2162" height="1210" loading="lazy" decoding="async"><pre aria-hidden="true" style="background-image:url('assets/images/web/7th-patient-project-cover-png-640.webp')"> ..   .......:,..,,,,,.    ...,,,,,,,,,,   .,,,,,.  .,...,...,,..:,,,,..,,..,,,,,,,,,....,.,,.,,,,...,,.,,..,.,.,,,...::,,,,..,. ,::
+,... ...... .,........    ..,,,,,,,,,,,   .,,,,,  .,:,..,,,,,,,,.:,..,..,......         ...,.........,,,,,,,,,,::::::,:,.,,..,. ,:::
+,,,,,,,,.........,...   ...,,,,,,,,,,.   .,.,,.   .,..........,,.,,,,,,,,,,,,,,:::::::::::;;;;;;;;;;;;;;;;;;;;;;;::..,:,,,..,, ,:::c
+. .,,:::.,,..... ii: ...,,,,,,,,:::,.  .,,::,::;;;;;;;;;iii;ii;;;;;;;;;;;:,ii:,;;;;;;:::::::::,::,,,..,,,,.,,:: ::,..,:.,,.,, ,:::,,
+::,:::::     ... ;+i.,::iiiii;:::,,. ..,,,:,,::::::::,,,,,,:,,,..,.....: .:;,,,:......,.       ,, .,  .. ...,;:.::,..::.,,,, .::,...
+::::::::.    ... ;++++++cc++i++++i,,.,,,,,..,,,,...........:,.,  .. ..,;..:;,:::,,,,,.,,.......:,... .....,.....,,,..:,.,,,. ::,:i;i
+::::::::,    ....;c+cccco+iiii+ccc;;;:.,:. .,::..,,........;,........ ,: .:;.,::,,,,,,:, ... ..;, ... .    .......,.,,,,,,, .::,;iii
+:::::::::.   ....;ocoooxc+ccccc+coccc;:,;:,:,::,.,,,.......;,.... ...  +; ,::,.:.,,,,.:     . .: ... i,:cii ....,.. ..,,,,, :,::,...
+:::::::::,   ..,,:++cooxcooxxxxocoooo+::;++;.::,,:::,,,::::;::::::::,.x&amp;&amp;&amp;%i;+c;,::::::oxxx+ ,:i+ .. ;x@o:## ,., :.+.,.,,, . :,:,,ii
+:::::::::,   ..,,:;i+ccoox%%%%%xxoooo+;;;++ ,::;;;;;;;;i;ii;;i;;;;;;:o+%cccc o@ ;,::,:.@&amp;x@i+%.@% ,..  @#+x@ ,: xc.c  :.:,. %+,:,:+i
+ ::::::::.   ..,,:xxx%%#xx%####%%xxocci;;;:.,::::::::;;;;;;;;;;;;;;:: @#+c+@ci@#%+&amp;% ,.. .+ %@,&amp;%@+ ., @%io,.c@,@#:@,%&amp;;@+@,@#::,ic+
+ .:::::::.   ..,,:oxx%##%x@%#&amp;##%%%%xoiii++,::;;;;;;;iiiiiiiii+ii;;;i,@#i#o@@i@%o#@;,,,, #. x&amp; &amp;o@i .. @+:: xo@:&amp;+ @ @c.@:@,@+,;:ccc
+  .::::::,    .,,:ox%x&amp;@%x@##@##%%%%xx+ii++,:;;;;;iiii++i+++++++iiii+i;&amp;c+c&amp; o@%#x&amp;..,: &amp;x  %&amp; @x@c ..o@&amp;:c:x%&amp;;@+ @,@+ @i@;@+:;;oc+
+.  .:::::,    ..,,cxx%%#%x%##&amp;##%%%%xx+ii++::;iiiii+++cc+++++ccc+++cc+i;+ic,.:;ci : ,:.+@:  ., ,,o,..,. ,;i; ,..::.:,:;:;;;;ii;;io+c
+:.  .:::::    ..,,;ooxx+#xc%#x%%%xxxxo+i;++;:iii++cccoooooooooooooccc+++i;i;,,+,,:::::,+;.,,.   i .......  .,,,,,,:::;;;;i;i;ii;+ccc
+::.  .::::     ..,,cooxoxoco%x%xxooxooi;;++;;i++++ccoooxxxxxxxxxooocc++iiii;,:;::,,,,,,.,,,,,  . .. .....,,,,,:::::::;;;;iiiiiii+ccc
+:::.  ,:::.    ....+ccooxc+cocooc++occi;;+ci;+++cccooxxx%%%%%%%xxxxocc+++i+;::;:::,,,,,:,,,:.......,,,,,::::::;;;;;;;;;;iiiii+iic+cc
+::::   ,::,    ....;cccco+i+o+cc+iiccci:;ii;i+cccooxxxx%%##%%%%%%xxoooc++i+;:;;:::,,::;,::::...,,,,:::::::;;;;;;;;iiiiii+i++++++c+c+
+:::::.. ,;,    ... ,c++cci;;iiii;;;;;::::;i+i+cccox%##&amp;%&amp;&amp;&amp;&amp;##%%%%xxooc+++c;:;;,,,:::::,,:.,,,,:::::::;;;;;;;;iiiiiiiiii++++++ii++++
+::::::.. ::     ....+iiii:,;::::::;;;i;,:iciiccco%###@&amp;&amp;@@@@#####%%xxoccc+c;;;;,:,:::,,:::::::::::;;;;;;;;iiiiiiiiii+++i+iiiiii+ccco
+::::::: . :.    ......  ..::,,,,:,,i++i,:ii;c+coo%##&amp;@&amp;@@@@@@#&amp;##%%%xoocc+c;;;;;;;::::::;;;;;;;;;;;;;;iiiiiiiii+i+iiiiiiii+++++cccoo
+:::::::, ...    .....,:;;i,,,;..;i, ,ii,:;;i++coc%#&amp;&amp;@&amp;@@@@@@%###%%xxoocc+c;;;i;;:;;;;;;;;;;;;;;;;iiiiiiiiiiiiiiiiiiiii++++cc+++++++
+;;;;:::;, .     ... :+ii+, .;i  :+i;,,:,:;;i+co+ioox%@&amp;@&amp;@@@@&amp;&amp;##%xxoooc++c;;ii;;;;;;;;;;iii;;;iiiiiiiiiiiiii;i;ii+++++c+ccccxoxoooo
+,,,,,,,;:, .    .....iii. .;;+. :i::,,,::;iii+cic+;;c%#&amp;##@@@@@@#xxooocc++oiiiii;i+ii;;iiiiiiiiiiiiiiiii;;;iii+++++++++cccccc+++++++
+,,,,,,,:::,     .....ii  .;i;i. ...,::;;;;;;;;;i+++++cccoxoxxocicxxoooocc+oiii+iii+i;iiiiiiiiiiiiii;;;;ii++++++++++++++c++++++++++++
+,,,,,,,::::, .  .... ;  .::,:.....,;:::::::::::;;;;iiii+++ccci:;coooooocc+c+iiiiii;i;+++++c+ii;;;;iii++++++++++++++++++++++coooooooo
+,,,,,,,::::;.    ....  ...,,:::,,,,,,,,,,,,,,:::::;;;;;;ii+i::,:+occc++++ic;;ii;;i;i;+++iii;;;ii+++++++++++++c++++++++c++++oxxxx%%%%
+,,,,,,,,...,.    ........,::,,,,,,,,,,,,,,,,,:::::::::;;;;:::,,:i++++++iiic;i+iiiii;:iii;iii++++++++++++++++++++++++++c+cccxxxx%xxoc
+,,,,,,,........  ...,,,,,...,,,,::::,.,,,,,,,,,,,,,:::::::::,.:,iiiiii+iiici++ii;;::;i+++++++++++++++++++++c++++++++cccccccxxxoc++++
+,,,,,,,,,,,,,,,,...,,,,......,,:::;;,,,,,,,,,,,,,,,,,,:,,::,.::,i;+i+i++iii;;;;;;;;;++c++++++++++++++++++++++++++ccccccccc+oc+iiiiii
+....,,,,...,,,,.........,,:,.  :::,,,,,,,,,,,,,,,,,,,,,,::, :; +i;iiiiii;;;;;;;iii;;c+++++++++++++++++++++++ccccccc++c+++++iiiiii+co
+,,,,...,,,......,..:.,:::::;:,,....,,,,,,,,,,,,,,,,,,,,:,. ,;.:i::;;::;::::::;;;;;;i++++++++icccccccccooo+ccc++++++ii+iiiiiiii+ccooo
+............,,,,;;;i;,:,::;:....,,...............,,,,,:,. ,;.,::::;;;;i:,:::::;;;;:+++++++++++ccccccccccc+++++iiiiiiiiiiiiiiii++++++
+.......,,,,,,,,:i;;i;,:;;,......................,,,,,,,,.,:.,:::::::;:;:,iiiiii+i+:++++c+++++++++++++iiiiiiii;;iiiiii+iii+iiiiiiii++
+..,,,,,,,::::::,;;;i;::,......................,,,,,,,...::..::::::,:;;;;,;;;ii;;i+:++++c+cccccoooooccccc;;;;;iiiiiiii+ii++++++++++++
+:::::::::,,...  :i;;;:.......................,,,,,,....;:..::::::::;:;::,;:::;;;ii;++++c+++iic#icooocci%c;iiiiiiiiii++i+++++++++++++
+::::,,..       .::::;......................,,,,,,,...,;:..::::::::;:::;:,;::::;;ii;iii;;i;;;;iocccooooco+iiiiiiiiiii++++i++++++++++c
+,..              ::;: ....................,,,,,.....;;,..:,..,,,,,,,,,,,,:,:::::;;;::::::..,,::;:;;;;;i;i+i+++++i+ii++ii++++++++++cc
+             .....:::..........        .,,,,,.....,;:...:,.......................,,,,...,......::::;;;;iiiii++i++i++++++cccccccccccc
+           ...... ,::..  .           ..,,,.......:i,..,:,,,,,,,,,,,,............ ..        . ........,,:;:;;iii;;::;;;i+ii+++ccccccc
+        ....... .,,:::::.           .,,,.....,,,:;...,,,,,,,,,,:,,,,,,,,,.......,,......,....;:::.;;::;:;..,::::,,:::::;:.::::;;;iii
+     ......    .:,,,,,,;.         .,,,....,,,,,:: .., .,,,,,,.,:.,,,,,,,........:,......,:.......,.,,,,,,,,.,:::::::::::;;,;;;;:::;;
+   ...         ,;,::::,.        .,,.....,,,,,,:, ..,. ,,,,,,,,:,,,,,,,,,........:........:.......,,.,,,,::;;:ii;::::::::::;:;;;;;;;;
+..              .,...          ..,...,,,,,,,,,. .., ..,,..,,.:,.......,.........:........:........,..,,,,,,;,,;;;::::::::::;;;;;;;;;</pre></span><span class="dir__name">The 7th Patient</span></a>
+      <p>An educational game teaching high school students probability and AI through medical diagnosis.</p>
+      <p class="dir__role">Game Developer, Level Design, Gameplay Engineering</p></li>
+    <li><a href="projects/move-move-melon.html"><span class="ascii"><img src="assets/images/web/MMM-cover-project-png-1280.webp" srcset="assets/images/web/MMM-cover-project-png-640.webp 640w, assets/images/web/MMM-cover-project-png-1280.webp 1280w, assets/images/web/MMM-cover-project-png-1736.webp 1736w" sizes="(min-width: 1000px) 400px, 94vw" alt="Move Move Melon! cover art" width="1736" height="875" loading="lazy" decoding="async"><pre aria-hidden="true" style="background-image:url('assets/images/web/MMM-cover-project-png-640.webp')">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::::::::::::::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;,%@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;%%%%##%o+;;;;;;;;;;;
+;;;;;;;;:::::::::;;;;;;;;;;;;;;;;;;;;;;:::::::::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#%%%##x+;:;;;;;;;;;;;;
+;;;::;;i++ccoccc+i;::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;%%%##oi:;;;;;;;;;;;;;;;
+;;;+cocc+i+;iiii+cco+;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;,#@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#%%##o;:;;;;;;;;;;;;;;;;;
+;,:oi.;,;;,;;::;:::;+xc;:;;;;;;;;;;;;;;;:;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;,o@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;##%%##o;:;;;;;;;;;;ii;;;;;;;
+o+xoox%%x%oxx%i,;;;;::+xc:;;;;;;::::;iiiii+ii;;:::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;###%%%##x;:;i;;;;;;;;;;:;;;ii;;;
+%#xxx%xxxx%xx%ci+:;;;;:,ox:::::;+ccocc+cc+c+ccoccci;::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;i;+@&amp;&amp;&amp;&amp;&amp;&amp;&amp;#%%%%%%%#&amp;%i:;i;;;;;;;;;i%xoci;;;;;i
+%xxx%;;%x,ixxx%%%,::;:::,i%,+cccii;;::::::::::::iicoc+;::;;;;;;;;;;;;;;;;;;;;;;;;;iii;;;%@&amp;&amp;&amp;&amp;&amp;#%#######%c;;ii;;;;;;;;i:%&amp;####%oci;;
+i:;i;::;:;::;:+oi,ii.io+.,;:ii;,;:,:;:;;;;;;;;;;;:::;+coi:;;;;;;;;;;;;;;;;;;;;;iiiii;c%@&amp;&amp;&amp;&amp;&amp;&amp;#%##xoooci;;ii;;;;;;;;;i:c&amp;%%%%%%%##%o
+;;;;;;;;;;;;;;::,c%xcxx%ixx%cxxxxx+ooo;;;;;;;;;;;;;;;::;cx:;;;;;;;;;;;;;;;;;iiiii+;c#@@&amp;&amp;&amp;&amp;&amp;##&amp;&amp;x+;,,,;i+i;ii;;;;;;;;;;##%#%%%%##%%%
+;;;;;;;;;;;;;;;;:i%oxxxo#oxx%xxxxx%xx%+,;;;;;;;;;;;;;;;;:::;i;:;;;;;;;;;iiiiiii++ix@&amp;&amp;&amp;&amp;&amp;&amp;##&amp;&amp;o:,iccc+i;,;+;;+;;;;;ii,o&amp;%#%%###xc&amp;%%
+;;;;;;;;;;;;;;;;;:%x%cxxooxxo.o%c,xxx%ooo:;;;;;;;;;;i;i:+cc%xxo;iiiiiiiiiiii++++io@&amp;&amp;&amp;&amp;###&amp;&amp;c:i%@@@@@@@@#c.;; +;;i;;:+###%###x: .+#%
+;;;;;;;;;;;;;;;;;:+oi,;i:;ii:;:;:;:++c%%c:iiii;iiiii;;:c%%%xx%%;iiiiiiiii+++++++ix@&amp;&amp;####&amp;o:+&amp;@@@@@@@@@@@@%+i.+;i;iox&amp;####%%c,.%@;x#
+;;;;;;;;;;;;;;;;;;::;i;;;;;;;;;;;;;;;:i+;ii;;;ii;;i;+xooccooooi;;iiiiii+++++++++++&amp;&amp;##&amp;#xi;#@@@@@@@@@@@@@@##.ii;i:x&amp;#####x;:,+##+o@%
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;iii;;i;;co+;i+cc:ox%i;ccoi,icc+iico+i++++++++c++ooocc;:@@@@@@@@@@@@@@@@&amp;%&amp; ii;:#####%&amp;o  oo+;x%+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;iiiiiiox+c%x%;ox%xo+%xox%x%%+%xx%ci%xxcxo++++++++++++o+,@@@@@@@@@@@@@@@@@@x&amp;o ccx&amp;####%##xxc;,;i;+o
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;iiiiiiii%x%xxxxx%xxxxo%xxxxxxx%o%%xooxxcxx%++++++ccccco;.o+i++cx@%x+,#@@@@@&amp;x#x:+c@#####&amp;&amp;##x+i+ooxoc
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;iiiiiiiiii;o%xxx%x%oxxxxxox++xxx+ox%%xxo#+c%xc+c+c+o;:+cc.;ciiiiiii.+c:o,@@@@@#x@.xx:@%&amp;#xxo+%cioooccoox
+;;;;;;;;;;;;;;;;;;;;;;;;;iiiiiiiiiiiiii;%x%++ooi++++i++iii++i+c+cc+xocx%c+cccccc,ico:ic++++++++;c+#:x@@@@@x&amp;+i%%@#@%;:  :ico+ii++c%%
+;;;;;;;;;;;;;;;;;;;;;;iiiiiiiiiiiiiiii+i+c+i++++++++++++++++c+++++++++occccccccc;o;i+++++i++i+++i+%+@@@@@&amp;&amp;i,ccox#c.;+cc+i;:cxx%%ooo
+;;;;;;;;;;;;;;;;;;;;iiiiiiiiiiiiiiiiii+++i+++cc+cc++++++++++++c+cccccccccccccccco++ c+cii+i+c+++c.c@@@@@@#: :.,:;: co+iii++c%%xxx%%%
+;;;;;;;;;;;;;;;;;iiiiiiiiiiiiiii+++++++++++++ccccc++ccccccccccccccccccccccccccccccx o+ c+++c :cii #@@@@@x .:,,,,,;;i:i+ico%%xxxxxooo
+;;;;;;;;;;;;;iiiiiiiiiiiiiiiii+++++++++++++ccccccccccccccccccccccccoooocccc%#####%&amp;i.c ;c;c  +.  x@@@@#; ,:,,,:::::i+:+ocooooooooxxo
+;;;;;;;;;;iiiiiiiiiiiiiiiiiii++++++++++++ccccccccccccccccccccccccco+iccoo+x@&amp;&amp;&amp;&amp;@#%o  ci+i:+;   :%@@&amp;;..:,,::::;;;iiic.,%oooxxx%xc+;
+;;;;;;;;iiiiiiiiiiiiiiiiii++++++++++++++ccccccccccccccccccccccccco+,+:i+cx&amp;&amp;&amp;&amp;#&amp;xcx&amp;  +icccc;   c@&amp;c.,::::;;;icccci+++x o%xx%xo+i;ii
+;;;;iiiiiiiiiiiiiiiiiiiii++++++++++++++ccccccccccccccccccccccccco+,+;c+c%&amp;&amp;&amp;&amp;&amp;&amp;&amp;i%%%;o #x :@@%oo#oc i;;;;iii+ccccoc+++co &amp;xo+;;;;;;i
+iiiiiiiiiiiiiiiiiiiiiiiii++++++++++++++cccccccc%%xxxxxoooox%%%x%c;;ci++%&amp;&amp;&amp;&amp;&amp;#&amp;oc%%%:cci+  iooc+ c&amp; +ii;i++cccccoooc+++c::+::::;;iii
+iiiiiiiiiiiiiiiiiiiiiiii++++++++++++++ccccccc+x%%%%############@c i:ci#&amp;#&amp;#&amp;&amp;@xc%xx%#%#.@+;++ii+c;,i+i+cccoccooooooo++o.x.;:;;iiii++
+iiiiiiiiiiiiiiiiiiiii+++++++++cc++++ccccccccc+x%%%%%%%%#######%@o i,i#&amp;##&amp;&amp;#%#ox%%xxoxi;xic++ccc+ccccooooooooooooooxcco %;:iiiii+i: 
+iiiiiiiiiiiiiiiiii+++++++++++++++cccccccccccc+x%%%%%%%########&amp;&amp;; +,i#&amp;#&amp;&amp;oxooocoxooco;ix++cooooooooooooooooooooox%%c% cx+;ii++;. :+
++++++++++++++++++++++ii+cox%##%%o+cccccccc++ocx%%%%%%%%######&amp;%;,,ci;#&amp;#&amp;co%xx%%x+++oc:i%oooooooooooooooooooox%#&amp;&amp;&amp;@# i%ox+ci, ,icc+
++++++++++++++++++++i+o#&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;@o+ccccc+o%o;co%%%%%%%%%###%&amp;x::,+i+c@#&amp;&amp;+%xxxxx%ci#&amp;&amp;: xxooooocoxxxxxxxxxx%#&amp;@@&amp;@@x c#x%oi  ;ccc+++
+++++++++++++++++++io&amp;@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#&amp;x+ccco+x@&amp;@#++%%%%%%%%%%#%&amp;%;:,ciio@&amp;#%coxxxxxxci%@&amp;&amp;&amp; +cxoooo#&amp;########&amp;#&amp;@&amp;@@@%:,%#x%%i.;oc++++++
++++++++++++++++++i%@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;###xcccccci@&amp;&amp;&amp;&amp;&amp;&amp;%xox%%%%%%##&amp;i::++i+@#ox%+%xxxxcic%@#xo#x.xioxo&amp;@#########&amp;&amp;@@@#c::o&amp;%xx#%icc++++++++
++++++++++++++++c+x@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#%xc+cccco;#@&amp;@%xxc@&amp;&amp;o%%%%%%#ox;:,ciix&amp;o%#&amp;ccoo++o,;xcox%x%;i%++o#&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;@&amp;&amp;%o+;;c##%x%x#o+++++++++++c
+++++c++++ox%##&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;##xc+cccccoi%@&amp;&amp;@x&amp;%o@#@xx%%%%%cc%c;ii;i%+o&amp;%#occcx%#+;ox%%x%x&amp;c;#%occccccccciiiicx&amp;@@%x%x%#c:c++++++++cox
++cc+++o%&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;##%c+cccccccoic#%%&amp;@&amp;%@&amp;@#c#%%%%+oxxx%%%xxooix#%#%%%xc+o%%%xxxxxx#xio##&amp;@@&amp;#####&amp;@@@@@%xxx%#xiic+++++++cx%xo
++++c%&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;##%o+ccccccccccoi;+iic%&amp;&amp;@&amp;+%%%%%+oxxxxoxxoc++cx%%%%o+cx%%x%%xxx%xxx%%c+x%#&amp;@@@@@@@@@&amp;%xx%##x+;+c++++ccoxxocco
+cx#&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;##%o++ccccccccccccooccc+i++c+%%xx#ocxoxxxxxoc+++%%%%c+cx%xxx%#%%#%x%%xxx%xccox%##&amp;&amp;&amp;#%%%%##x+i;+++++coxxxxxcxx@%
+&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;###xc+cccccccccc+++cccoox%%%xx%%xx%%c+xxxooc+;;&amp;&amp;xoc+icx%%##&amp;#x,;++  i#%xxxxxxocxx%ox%%%#xoc;,iccccooxxxoooox+&amp;@#x
+&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#%%%o+ccccccccc++coxxxxxxxxxxxxxxxx%cxoio++i;+%%.;&amp;#oicx%xxx%#&amp;@o    .,i::%xxxxxxxxoxoooooocooxxxoooooooooooooo+c&amp;@%
+&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#%#x++cccc+++++ccxxxxxxxxxxxxxxxxxx%co#%ccxooccx##:,;+xxxxxxxxoo#; .ii+ii+  %oooc+oooooooooooooocooooooooocoooco+;%o 
+&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#%%#o++cccc+coxxxxxxxxxxxxxxxxxxxxxxx%i%%%%#%xxocx%%ci%%ooooooooooo%,++;i;;+i ;xco++cccccccccccccccccccccc+++ccccoc;+  
+&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#%%%%c+c+++c++xxxxxxxxxxxxxxxxxxxxxxoooxo;o%xxoxccxxc;cx..ooooooooococ:i;;i;;+:  xccccccccccccccccccccccccc+++++ccc+oi+ :</pre></span><span class="dir__name">Move Move Melon!</span></a>
+      <p>A whimsical 3D on-rails collection game starring a hamster on a toy ice cream maker.</p>
+      <p class="dir__role">Gameplay Design, Level Design</p></li>
+    <li><a href="projects/vessel.html"><span class="ascii"><img src="assets/images/web/Vessel-cover-project-jpg-600.webp" alt="Vessel cover art" width="600" height="337" loading="lazy" decoding="async"><pre aria-hidden="true" style="background-image:url('assets/images/web/Vessel-cover-project-jpg-600.webp')">... .,,,,,...,,.,,,,,,,,,:,,:::::::;,:,::+;;;:;;:,:;;;;;;:;i;;+;;;;;;;;:;;:;;;;::;:::,&amp;i :::,::::::,:,,,,,,,,..,,,,,,,,,,,,,,,,,,.,,
+,....,,,,,,,,,,,,,,,,.,,,:,::::::::;:::::c;;;;:ic:;;;;;;ii;:,,ii;::;i+:,cc;i::;::ii;:,&amp;i.:::,:::::::::,,,,,,,..,,,,,,,,,,,,,,,,.,.,,
+,,,,,,,,,...,,......,.,,::,::::::::;:::::c;:;;:co;;;;;;;i;+cii;;iiii;;:.ooii::;;;iii::#:,:::::::::::::,::,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,::.  .,,,,.,,,,,,,:,::::::::;:::::+ci:;;i;co:;;;;;;ioc+;:iiii;;;,occ%::;;:++i:;x,:::::::::::::::::,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,.,,,,,,.,,..:,::,::::::;:;:::::+ici;;;;ii;;;;ii:;: .,::;;;iiiii;o&amp;;:;:;ci+;;o::;::::;::::::::::,,,,.,,,,,,.,,,,..,,,,..,,,
+,,,,,,,,,,,,,,,,,,,,,,:,:::;::;;:;;;;::::+i+i;ii;;;;;;cxo:xo:;::;;;;;ii:occ&amp;;:;:i%i%c:c:;;:::;;;:::::::::,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,:,,:,,,::,,,,,,,,,,,,:,::::::;;:;;i;;:;:+c+;;;;;;;ii++;;+&amp;iio;;;;;;i;;,oo+&amp;:,;,ix+&amp;+,i;;;:;:;;;:;;::::::,:,,,,,,,,,,,,,:,,,,,:,,,,,
+,::::,,,::,,,,,,,,,,,,:,:::;;:;;;;;i;;:;;cc+ii+x;;;ccccxc;&amp;%c;:+;:iii::;%##&amp;x,:.x&amp;%&amp;#;:;;;;;;;;;;;;::;::::::,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,:::,,,,,,,,,,,:,:::;;:;;;;;;;;;;;+c;:;ici;;:i;coco+x%oixi;+ii;ii+xccox%%##%%##::;;;;;;;;;;;;;;::;::,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,::::::::::,,:,,,,,::;::;;;;;;;;i;;;;;+##:,;:;;:.%#+c+c. ++:+:,::;ii;::x+i;ooccccco;;;;;;;;;;;;;;;;::;::::,,,::,::,,,:,,::,,,,,,,
+,,,::,::::::::,,,,,,,:::;::;;;;;;;;ii;;;;i%&amp;%ci:::: %@c#&amp;+ :;;.%@#o::,;;,.@&amp;; :,,;:::;:;ii;;;;;;;;;;;;::;::,,,,,::,::,:,:,::,,,,,,,,
+,,,,:::::::,::,,,,:,,:::;::i;;i;;iiiii;i;ci+x#+i::: #@c#@+ ;++i,%@&amp;xxi;;,,@@i:++;+i:%@;;ii;;iiii;;i;;;::;:::,,,,::,,::,,,:::,,,,,,,,
+,,,::::,::::::::,:::,:::;::i;;ii;iiiii;iic+i+oixc:,.&amp;@+#@c ;+++: ooioiic%c&amp;@+:i+;+cico;;ii;iiiii;ii;;;;:;:::::,,::::::::,:,,,,,,,,,,
+:::::::,::::::::::::,:;:;:;i;;iiiiiiii;iic+++::x++; &amp;@+#@c ;++c;.,c+i,%@@c&amp;@+,;i:++iii;iiiiiiiiii;i;;;;:;:::,:,:::::::::::::::::::,,
+::::::::::::;:::,,::,:::i:;i;;ii;iiiii;iioi+oc+i.xi,@@c%@c :i;i,.ii+i,cx%c@&amp;iiccii+i+c;iii;iiiii;;i;;;;:;:::,:,:;:::::::::::::::::,:
+,,,,,,,:::,:::::,,,:,:::;:;i;;ii;iiiii;iici++#@x.; o@&amp;c%&amp;o +%%%+c+iiix%o%c@&amp;+x##o;+ii;iiiiiiiiii;;i;;i;:;:::::::::::::::::::::::,,,,
+,:,,::::,,,,::::,,:,,:::;:;i;;iiiiiiii;iicici i;;;. &amp;@c%@o +xxcx%;;;;o%cco@@+,:,:i+ii;iiiiiiiiii;;i;;i;:;;:::,,::::::::,:::,:::,::::
+,,,,,,,,,,,,::::,,:,,:::;:;i;;iiiiiiii;iic+++,,:;:.;@&amp;c%&amp;o ;;:,&amp;o;;::+@#xc@&amp;+.;:;iiii;iiiiiiiiii;;i;;i;:;;:::,,:;;;::::,:;::::,:;:,:
+:,,,,,,,::::::::,,,,,:::;:;i;;i;;iiiii;iici++ ix,. ;@&amp;c%&amp;o i+,.#+. . c@%%#@#coc::i;;;;;iii;;;;iii;i;;;;:;;::,:,::::::,::::,,,,,,,,,,
+,,.,.,..,,,,,,,,,,,.,::;;:;i;;iiiiiiii;iicii+;co;;;:@&amp;ox#c:%%oi%x+iiioo+i#@xx&amp;#+,:+ccc:;ii;::;iiiii;;;;:;;::,,,,,,,,.,,,,,....,..,,,
+,,.,,,,,,,,,,,,,,,,,,:,;;:;i;;ii;iiiii;iici;+&amp;&amp;@&amp;@@&amp;@&amp;xo; %@@@@@@@@@@@@@%x@x@@oicx&amp;@@#,;+:::,:++i;i;;;;:;;::,,,,,,,,,,:,,,,,,,,,,,,,
+,,,,,,,,,,:,,:::,,,,,::;;:ii;;iiiiiiii;iic;;i++#&amp;xcx&amp;#%c;i&amp;@&amp;&amp;#&amp;&amp;##&amp;&amp;@@@&amp;io@@&amp;oo%xoi#%,;ii:::,iii;i;;;;:;;:::,..,::,,,:::,,,:,,,,,,,
+,,,,:,,:,::::::,.,,,,::;;:;i;;ii;iiiiiiiic;;;#@@@&amp;oco+i.%@:+@@@@@@@@@o:x@&amp;c%@oc#@%,;xc:;i+;:;,;ii;i;;;;:;;:::,..,::::::,:,,,,,,,.,,,
+,,,,,..,,,,,,,,,.,,.,;:;;:;i;;iiiiiiiiiiic;;ix#ci@%xx+,.@@. ;++++i++i, x@@%,o@@@@&amp;:;ix:;ii;;;,iiiii;;;i::;:::,.,,,,:::,,,,,,,,,,.,,,
+,,,,,,,,,,,,,,,,:,,,,:,;;:ii;iii;iiiiiiiic;;i;i.:&amp;xo;:x+&amp;@#.  .,....  c@@&amp;&amp;o,x@@@#ii;i,;ii;:,.iii;i;:;i::;:::,,,,.,::::::,,,,,,,,,,,
+,,,,,,:::::::::::,,,,:,;;:ii;ii;;iiiiiiiic;:i%#%##oo%&amp;&amp;&amp;@#c .:::::::, o@@&amp;&amp;@x+@&amp;#x%##%,;i:::, iii;i;;;;::;:::,,. ,,::::::::,,,,,,,,,
+,,,,,,,,,,,:::::,,,,,:,;;:ii:iiiiiiiiiiiic;:;ooo++ii&amp;@@@%;; ::::::::, .#%&amp;&amp;&amp;%+c#&amp;o+cxc ;::;;, iii;i;:;;::;:::,. .,,:::::::,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,::,;::ii;iiiiiiiiiiii+::;##%xxx;&amp;@&amp;@+:.,:::::::::. +%@&amp;&amp;@x;i&amp;@@@@@.;;:;,,.iii;i;:;;::;:::,,..,,:::,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,:::;::i;;iiiiiiiiiiiic;;;x#xc+&amp;%&amp;@&amp;@+   ,:::::::,  +&amp;@&amp;&amp;&amp;&amp;x::c@@@x.ii;;:,.;ii;i;:;;::;:::,,:,..::,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,:::;::i;:iiiiiiiii;iio;,:icocoo;#@&amp;@@#+.  .,,,. .,o@@&amp;&amp;&amp;@@#c ;@@c. +;;:,:.:i;;;;;;;::;:::.,,:,.,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,.:::;::i;:iiiiiiiii;iic,  +c#&amp;x.,&amp;@@@@@@&amp;oi:.  :+c#@@@@&amp;&amp;&amp;@@#c#@@+,.i;i::, .::;;;:;;::::::..,..,,,,,,,,,,,,,,,,,,
+.,,,,,,,,,,,,,,,,,..:,:;::;;:;i;;i;;;;:;ioc,.iicc;;;+c++++cooi+c+oxi;cc+++iiii+i+ic+:,::,:;;,,,.,::::::::::,:..,. .,,,,,,,,,,,,,,,,,
+,..,,,,,,,,,,,.....,,,,:,:;:::::::;i;:,icco+,;,;;iii;;;;;;;:cci++ocii;;;;;;;;;:;;;,:,:,:,.,:::,.,,::,,:::::,,.... ....,,,,,..,,.....
+........,,,,,......,,,,::::::::ii:;;;;i;:i+cxc,:i;i;;;iiiiiiio+i;cciiiiiiii;;;ii;;i+.:i;,,.::::.   ,,,:::,,,,,  ..  ...,,,,,,.......
+   .................,,,,:::::::::.:.;oi:,ixo+i;ii;ii;::,,:::,;::,:::,:::;;;;;;;::ii; ,%i:: :::,++;;:,,::,,,,,.. ..  .,...........   
+              ,,,,,,,,:::::::::::::ic+ ., ;c+i;:i+ci;:i+++i+cc+iiiii+++ccccccoc;;;:. :,.   .co:++#+.,::,,,,,,,,,,,:  .......        
+       ....   ,,,,,,,,,,::::::::::::i,::;;i+c+oo:iiioo%xcxx%ocoxxxxxxxxxoooooxxx%o+: :: ,,:,,:. .: .,,,,,,,,,,,,,,,.    .....       
+ .   .....   .,...,..,,.........   ,++,i:;i:ico%+o%%%c+c%c++c%%xxxxxxxx%%%%%cxxxooxo+oo;:. . ,,,,..,,,,,,,,,,.....,.    ........    
+..    ......    ...     .....,;;;i+xo++c+cxoooc+xxc+++++c+++++i+iiii+ii+++++c+++++;++c+i,    .  .  ... .,,,,........................
+   ....           .,:;i++c+xo+;:::iocooo+i;,:;.,:::;;;;:,;;;:,ox%i:xox;,:::,.;:;;;;:;,,;ii;i:,.  ,   .,.  ..,,,,,..,...     .... ...
+...        ..,:i+ccoxxoccoc;,,,:;:.,ici;i;,,;cici+ccc++cc++ocx@%&amp;#%#;##cxxxccxo+ii+coc+cxxoooocc+;i+i::i+i,    .....,,,,....   .....
+     .,:;i+cccccccc+++++;,.:i+++ii;;i++++++cc++++cxooooxo:;+;,cx%+:o#%ccoooxxxxooocccc+i;i;;;;;iii:;i+i:,icoc;,.      ....,.........
+,;ii++ccc++++++++iii+;,.,;i+i;+;;iiiiiiiiiii++oxooocccccccoo;iii;;ii+++cc++ccccccccc++ccc+i;i+++i;;;;ii+i:.,ioxci;:::,.    .........
+iiii;;;;;;;;:;iiiii:..:iiiii:;i;::;i++ii;i+c+ccc+cccccccccccooocc+cccccccccc++++cccccc++cox++i+iiiiii;;;;++:. ;+c++++;::;,,.........</pre></span><span class="dir__name">Vessel</span></a>
+      <p>A multi-perspective puzzle game about swapping objects to carve a path forward.</p>
+      <p class="dir__role">Level Design, Game Design</p></li>
+    <li><a href="projects/duoq.html"><span class="ascii"><img src="assets/images/web/Duoq-cover-project-jpg-920.webp" srcset="assets/images/web/Duoq-cover-project-jpg-640.webp 640w, assets/images/web/Duoq-cover-project-jpg-920.webp 920w" sizes="(min-width: 1000px) 400px, 94vw" alt="DuoQ cover art" width="920" height="430" loading="lazy" decoding="async"><pre aria-hidden="true" style="background-image:url('assets/images/web/Duoq-cover-project-jpg-640.webp')">ooooiiooo%&amp;@@#xo+ci.o#%xx#&amp;###%%#%x%xxxxxxxxcxooxoooxocoooocoooccccccco#&amp;@%c#x;i%##%%xoi;:;i:i:,:;;::::;;i+cooooc+#&amp;o&amp;&amp;@&amp;@#%o+i++ccc
+ccc+c;;+ccoxxxocox++%&amp;#c%&amp;&amp;@&amp;####o%%xxxxxx%c+x%%%%xooocoooooooooooccccoox&amp;#:i%#co@@&amp;@@x;;iiiii;::i:::;::::::i+ooo%&amp;#+xoc+++i++ccccc+
+;+c++c;:i++++cccc+ic@@&amp;&amp;&amp;@@&amp;%#&amp;%o#%%x%xxxxxoooc++cooxoooooooooooooooooxx+c@c cc+;xxc;+:x:;iiiiiiii.,.;;,:::,...:ici;i;i+occoc++cc++;
+,;;:iii;;;++ccccc++:+&amp;@@&amp;@@@&amp;&amp;%o###%%xxxxoo&amp;+ :::;i+++xoooooooooooooooooxcxx;&amp;# ,ic+::cx;iii;iii++;;:::;++i;iiii++cocccoo+++iooo+;i;
+ii::,,,;;,:;;;ii++++:;#@@###%%%&amp;##&amp;&amp;#%%xoo#%.:;;i;i++;%xoxoooooooooxxxoxxxi;+;:ioo+;::i;,i+ii;i;i;,,,:;ii+ooooxoccocccxcco+ii;;;;iii
+o++oc;:+i;+,,:;;,,:ii,,x@@&amp;%%#&amp;##%%##%xoxx&amp;c,++i+i;;,;i%xxxxxxx%xooox%xx%xxxi:;;i,+x##%ooiii;iii;,,;:,:+oxoocoo+;iccccc:,:;::;iic+i:
+%ci+o:,++oxcii+ciiic;ix+%@@&amp;&amp;@#&amp;%xxxxx%x##%o,;:+i:;.o#co#xcxcccc++oxxoooxoi+.., ::x&amp;#%oo&amp;+;iii;;;i;,.ix%%xxooc+:i;:,,,,,;cxoooc+i::;
++++c#;.;c+c+;;:,:::;:ci;.x@%i&amp;@&amp;%ox%%#%%%#oc+:,x+ii o@x;x, ;ccc+oc;+o#%xx+c+;,.++.,i ;o:.iiii;;;i;:+%#xxoc+;;::;++;ii++oxxiic;+i;:;i
++i:+&amp;c.,:;;+;i:oi.;;+++ix+x%%##x#&amp;#%x%xx#x##x;o%%#%+ ::i+., :xci+&amp;i,;c%&amp;o,o@#:c#ccoo:;ii:i+iiiiicic%ci;;:;++coxoi+iox+;+xo,,i;;iiiii
+ocoxxi.:,;;i;i;xo+c:;ii:++xo+c%xx@@@#%xxxx%@:+%&amp;&amp;##xi;+i+;.,::.  %&amp;.,::+cxio#;:+o&amp;%ooc.o%:iiiiii;;i:iii+ooccco+::ii;c+c+co+::;iiiiii
+;ixco;,:i;i+.o#cic@; ,i,coi;x+ic+;;%&amp;%&amp;%+:c&amp;i.cc%&amp;o:oo;:;i+xxx+;cc+,:.. ;o, : .;#%%oocxc&amp;%,::::;,.;%#%xoc;:;;;:iiii;oxx+;;oi:;+++i+i
+ooccc.:,ioc+:x@@x &amp;%  i;;&amp;&amp;,i#,c+i:.;i;ii;:+%c;c%+.ii;;+oxxxcc%o;i; x%,+c;ci:c;.ic+xi;x;#&amp;++:::;:,,o&amp;#cii+++iii+i;;++cooc+ci;;iiiccc
+#xo&amp;i :,:ic+i;+::.x# ,;: ix .;cx,ic+;;;;ii, :xxxco%o:ixo+++i;;cc:+;c&amp;@%xxi,+i:o+.,:ci ::,x#ooc:ii;;;#&amp;&amp;xicc+ii+i:i%xxocc%x, ,:;;;;;c
+%xxc,,::,ii+i;i c#.,:+; +oii;.iiiii+i:i;;;i; .+%xx%iioi. . i,,+:iiic:cxcx&amp;#i;..,i;:;. xx:,cxx;;ii::+#%@#co+;+i+;c#oo%%%x##,,;;ii;i::
+%o; ,,,;:i+cii;:;c:;i.+x&amp;@@@@x:,:;::;o+ii:,.   c#+,:;...:; +x.;;,....,.,  ix.:o:.c++  :;: c@+:+ci.,;%xiiii+:;+;c#%%&amp;&amp;#%%##,::;i;;+,,
+%iioxx+:i;;iii;i;;ii;,:&amp;@&amp;&amp;&amp;#@&amp;x+c%&amp;@@@@@@&amp;%##o;;::..;:,.; :#o++i+coo+o+,:,,+:c:.i+%c  :,.##ciiiii++%+c++o++;ci%%#&amp;##&amp;##%#,:;;;;i+:,
+:,icoxxxc++i;:::,;i;;;:&amp;@&amp;&amp;##&amp;@@&amp;@@&amp;&amp;%#@@&amp;&amp;@@%:..i.:i;,:,,ixiiii++o:o&amp;:,i+;:i%#%:. ;xx.:i #occii++i+%o+oocco+:+%%#######&amp;&amp;i:;;;:;i:,
+;;iioiicicoiii:;;++;i;x&amp;@&amp;#####%x&amp;&amp;#%&amp;&amp;%%#&amp;&amp;+,ci,,iiii:,..i++##&amp;%&amp;@;o# .,,,, iooxxx;,xc:: ;ooc;iii;;+oo+c+ic%c%#xo%##&amp;&amp;&amp;&amp;&amp;c:;;;;;:::
+::i+xocc;+c+++occo++;,ox%###x%#%##&amp;@&amp;#%x%&amp;#::o@+ ;:,::,:.i;.:xoxcix.;x,o;.;;ii+;i:ii;,:o+,.xo+iiiciox,cci::%%%&amp;#xc%&amp;&amp;###x&amp;o:;;;ii;+;
+;:::;+cc;,:+c+cci+cc++xxox###&amp;xooox%x%%##o::&amp;i:, ,:ii;,:.,;:    ;+;i;i.;#+,:,i.i%ox%%xxi:++ioocccciio+&amp;@c,;@@oc%xc%#o####&amp;+ ;;;;,ic+
+;;;;::;;i;ii+i;+iici+cxx%%#&amp;&amp;&amp;%oxxxxxx%%#;;&amp;@&amp;:+x%#oi:,. .%#ccc;;+i,::,  ;. ;+;%oox;++ox+.c#c%i+cii+;;#xcxx;&amp;&amp;+oo%%+&amp;@@%o%o :i;;.o%i
+:;;;:;+i:ioc+icciicc++x%x%&amp;##%#occxx##%x#c.c#;c@#xi;:.;+cooi;c@@&amp;x;,. .,;..::.:@oco o#ixxo+#xxcc+c+i:;+xc@&amp;+#%ccx&amp;cx@@%;ooo+ii;;.xo+
+:i+ii+cc;;ioooooii++i+cxc%&amp;#%&amp;&amp;#xx%#%####&amp;%+,cx+;:,:;+cxxx++x&amp;@@@@#io+oc;::;: i@%xo i#.:,;;i%++co+ci:i;%x##o%xic%%#%&amp;#%#cx&amp;o+;;:,ooc
+:,::::,::.:coococicoc+i+x##&amp;&amp;&amp;&amp;&amp;&amp;&amp;xxcxo#@&amp;#&amp;xocc;o%%#%:ixoo#@@&amp;##&amp;@%x&amp;c,;&amp;o.i,;#%ocx.&amp;%ci,;;ix%xi.+cxc;%%xcc&amp;cxc;#@%xx%cox#;i+ii:+o+
+.,::;;;ii;++i+co++cooxoox&amp;##&amp;&amp;%c&amp;&amp;#x%%oooxcxo; +ci+;::;,coo%%%%%%%%##x;. , ,%xc++%#@o#&amp;&amp;@xx%+;i+%c;cx;+;;cccx;ix;#@;+%xx%o+i+cc+;:xx
+..:ii+++cooo+iio,+occ+x%#&amp;&amp;x%c;;##%##%oxox%+ ++::.:;iii+o#&amp;######%xx#@#+ic+oxxxoc@@@@###&amp;%cx#%xxco%o+;,,;;i+ix##cc@%%oococ;::++ii,+x
+o+;:;ic++xcxoocc:;c;:ix#xc+cccoi#&amp;#%%&amp;&amp;##&amp;&amp;c;o. ...,:,.#@&amp;&amp;&amp;%&amp;&amp;&amp;#&amp;#xx&amp;@xoxxccooxi::i;iox%x+ox%ox#x+oo%+,+;;,,.#@ci&amp;xoxxo%oci;;;;;.:c
+x%%oi:i++oxooox++ioi;i&amp;&amp;++cccoc+#&amp;%@###@&amp;@&amp;,i:.,,,::::.x@&amp;&amp;@####@&amp;#c:ic+co++c:;+cox%%xxxoxci++cocx###&amp;#%o:i#x%#oc%xo+coooxocc+;;i+c+
++co%%x++c+ccoooxxx+:ii&amp;&amp;i+ccoccc&amp;xx%occoxxi.;;:,:i;:,,,,&amp;@@&amp;#@@&amp;##+:ii:;:,;@@xcx%%%%###%%%%ocx@&amp;:#@%%%##+;:i%%;o###xoo%ooc+xcooc+oxc
+;cooox%xo+cxxcoooxo+:i&amp;&amp;ccc+oo+x%;%%x%%%%%xoci .:;:,,:,;x@&amp;oxxx; ;:;::;::, :#@@%oxxoc+coxxc%@@#:,#&amp;oo%i#cci:;:i%%#@#%#@&amp;&amp;xc&amp;occ+cxc+
+i;+cooox#%xoxxococ;+++##ccoooox%oi@@@@&amp;&amp;&amp;@@@@@%; :,:,:oc%#cooooc+;,iii::+:.%xo&amp;@@c.,:....o@@&amp;ooxi%&amp;%xoi&amp;x%o;::oox#&amp;&amp;&amp;####oo&amp;%%xoxxo#
+i+++++cc%%ocxxoooxc+ooo%oo+ioxoooc@@&amp;.;;:,,;%@@@; ,. ccio++;:i+ooi ,ii .;.%&amp;xxxc&amp;o ;c+,..c&amp;xcxx%oc@@&amp;@xix#+ic&amp;&amp;xox####%##&amp;#%&amp;#&amp;@&amp;&amp;@%
+i::c++i++;;xxocoooxxxoooxoooooo%i%@@% ++i;,,,&amp;@@# +oo;;o+:,i++i:. :+x%%x+:+%#&amp;+ .  ,: ,:. .,+#%xxc%c%#iix##c@@@&amp;ox%#&amp;##%#####%o##&amp;@i
+:i;i;;::;i+oooooooooxxxo+cx%x%#o,@@@+ ;:;i,+,x@@&amp; #@@o.oi  @@@i i#@@@#&amp;@@@o,#&amp; .:, #@#@&amp;.:;. x#x%oi+cccx#o%x%%x+ixxx%&amp;xx######%%%#&amp;;
+ ,,.,;;;ii+icxooccccoxxooxx%%%x:;@@@,,;;;,,i.%@@&amp; %@@i:+;.i@@&amp; o@@&amp;i   ,#@@x:@ .;i.,x@%,  ,: x#x%o+xxxcxooxccc++oxocixxo%&amp;#%%xxxxxxx
+..,:;::::;i+oocooooooo;,+oxxxci o@@# ,;::.:;.&amp;@@% @@&amp;,c%; %@@o;@@@: ,:: i@@@.&amp;+ ,... : .xx, ,#%x#+ix%x++i++i+coxxxxxxxxoo%##%xxxxxxx
+..,,:::::;:+oxxxxxxxoo;,;:i%xo:.&amp;@@c :;:,., o@@@:+@@c.x#,;@@@;x@@% ,::: i@@@.xxo@o ::,,;&amp;@&amp;+x#x%%;oxccii+occi,co+c+xxxxxoox%##%%%%%x
+..,,,:::::,+o+oxxxx%oc+:,;ixxo ;@@@: :. ,  o@@@o &amp;@@:+xci@@@@ %@@x ,;:  #@@x.%@@&amp;c  ..   i#&amp;%x%#:ixc+i++icx++ioc,:+xxoooxxxccoxooc+o
+..,:,:::,:;ix++ccoo%ci++;:+xoo.x@@&amp;,:,,:io&amp;@@&amp;+ ;@@@i::c@x@@# i@@@;   ,%@@#.#@@xoxxo+++ox; c###+ cxooooocoxi,;i++oooxxoococo++cc+i;+
+..,:,,::,,:.oc+++ccoo+iiiicxx;:@@@@@@@@@@@@%c. ..#@@@&amp;@@++@@#,:c&amp;@@&amp;#&amp;@@&amp;o.#@o+ox%%%#####&amp;%,:x&amp;&amp;xiooooooccoo+++cooxxoii;+c;ii;ii+cox
+..,:,,,,,,,.+c+c++cccci:;;;+; ;+++++++c+i,.. .::..cx%%c, ,ox+.i;;+o%#%o+i;:c+occcooxxxx%%%xi:,ioxo+coocc+icccc++oxci;,;:iii;;+cc+cci
+,..,,,,,,,,.ic+ccccoooci;:;:,:.         ,c+:,,,,:,,.,: .,.   ..,+;:+ii+ccic+co#@x%ococoi,.,:+iic++ooc+c++c++cc+ic+;;ii;;:;;:i++xo++,
+...,,,,,,,. iccocccccoc++i+:,:;:::;:,,io##% .,,,,,.;;,,,,,,:::, ,+coooxo+++co+x#%&amp;&amp;x%%xc++ii;ixoooc++i+ci++ii+ci,:;;:,:;:;:;c;ic+;+:
+...,,,,,,...++oc+c+iiicc+cc+i::;::;;io%%x%%....,,.,i,.,,,,,,::.:+i;+coccoccxc++ox%%xxo;;ic+i+oooc+++i:,;:::i+ii,.,,::,;:.,::;::+c,::</pre></span><span class="dir__name">DuoQ</span></a>
+      <p>An experimental e-dating sim played through a fictional FPS, with an LLM-driven companion.</p>
+      <p class="dir__role">Usability Staff</p></li>
+    <li><a href="projects/aria.html"><span class="ascii"><img src="assets/images/web/aria-spark-logo-jpg-300.webp" alt="Aria Spark logo" width="300" height="168" loading="lazy" decoding="async"><pre aria-hidden="true" style="background-image:url('assets/images/web/aria-spark-logo-jpg-300.webp')">o+;::::::::,,,,,,....,,,,,,,,:::::::::::;i++ccoocc+i;::::::::::,,:;+ox%#%o+:,,:::;;ii;::::::,::::,,:::::,,,,,,,,,,,,,...............
+;;::::::::,,,,,,.......,,,,,,,::::::::::;i++ccooc++i;:::::::::,,::i+ox##%o+:,,,:::;;;;::::::,:::,,,,,,,:,,,,,,,,,...,,,.,,,,,,,:::::
+::::::::,,,..............,,,,,,:::::::::;;i++cccc+i;::::::::,::,:;+cxx##%o+;,,,:::;;;;::::::::,,,,,,,,,,,,,,,,,,,,,,,,,,,,:::::::::;
+::::::,,,.................,..,,,:::::::::;:;ii++ii;;::::::::::,:;i+cx%##%xci:,,:::::::::::::::,,,,,.,,,,,,,,,,,,,,,,,,,,,,::::::::::
+:::,,,,........................,,,,:::::::::::;;;;;::::::::::,:;i+cox%%#%xc+;:,,::::::::::::::,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::::::;;:
+,,,,,,...........................,,,,::::::::::::::;:::::::;;;i++ccooxxxxxo+i;:,:::::::::::::::,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::::;;;
+....................,,,,,,,,,.........,::::::::::::::;;;;;iiii++ccccccoooooc+i::,,,:::::::::::::,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:::;:
+..............,,,,,,,,::::::::,,,,,.....,,,,::::::::::;;;i++++++++iiiiii++++++i;::::::::::::::::,,,,,,,,,,,,,,,,,,,,,,,,..,....,,:::
+.............,,,,,:::::::::::::::::,,:,,,,,,,,::::::::;;;ii+++ii;;;:::::;;;i+++++i;:,::::::,:::,,,,,,,,,,,,,,,,,,.,,............,,::
+............,,,,,,,::::,::::::::::::::::::::::::::::::::;;;;;;;;;:::::::::;ii++ccc+;:::::::,,,,,,,,,,,,,,,,,,,,,,.,,..,,,,,,,....,,,
+............,,,,,,::::::::::::::::::::::::::::::::::::::::::::::::::::::::;;i+ccooc+;:::::,,,,,,,,,,,,,,,,,,,.....,,,,,,,,,,,,...,,,
+...........,,,,,,,,,,,,,,,,,,,,,,,::,,,:::::::::::::::::::::::::::::::::::;ii+cooooci;:;::,...,,,,,,,,...,......,,,,,,,,,,,,,,,.,,,,
+...........,,,,,,,,,......  ..  ...,,,,::::::::::::::::::::::::::::::::;;;i++cooooci;:::;:,....................,,,,,::::,,,,,,,.,,,.
+............,,,,,,...                 ..,,,,,,,::::::::::::::::::::;;;ii++cccoocc+i:::::::..................,,,,,,,,::::,,,,,,,....,
+............,,..,..          ;x&amp;x;       ...,,,,,::::::::::::::::::;;;ii++c++++i;:::::::,..................,,,,,::::::::,,,,,,..,,,,
+..............,,,.    cxo+,c#@@@@@&amp;c,       ....,,,,,,::::::::::::::::;;;;;;;;::::::::,,...................,,,,:::::::::,,,,,,,,,,,,
+.................     &amp;@@@@@@@#o%@@@@%i         ......,,,::::;::::::::::::::::::::::,,...................,,,::::::::::::,,,,,,,,,,,,
+................     ,#@@@@&amp;x;   ;x@@@@&amp;o:                .....,::::::::::,,,.......   ..............     ,,:::::::::::,,,,,,,,,,,,,
+...............   .ix@@@@&amp;o,  :c:  ,c#@@@@%i.    ..          ::    ..,,,... .:::,                      ,+i .,,:::::::::,,,,,,,,,,,,,
+...............   x@@@@#+.  i%@@@%i   i%@@@@x   i@@#        ;&amp;%           ,%&amp;#&amp;&amp;&amp;;                     i@&amp;   .,,:::::::,,,,,,,,,,,,,
+,,,,,,,,,,,,,,..  o@@&amp;;  ,c&amp;@@@&amp;&amp;&amp;@#c,  ;#&amp;@c  .&amp;&amp;o@c  +#o#x,#o ;%%%#o.   +@#,,,  ,%%x%#%; o%%%%i c#x#x;@# +#o.,:::::::,,,,,,,,,,,,,
+.,::::::::::,,,.   i@%  c@@@%i,.,o&amp;&amp;@&amp;o  x@+   +@+.&amp;@, o@%i:;@# .i++&amp;@i   .x&amp;&amp;&amp;&amp;#;.@@:,c@o ;++o@&amp; o@#i:;@%x@o..,,::::::,,,,,,,,,,,,,
+,,::::;;;::::,,,.  ;@#  x@@+  ;o#&amp;#o%&amp;#  x@i  ,#%oxo&amp;o c@+  :@x x@+i%@;        +@x &amp;&amp;  ;@c.@#+c@# c@+  ;@%o@c .,,:::::::,,,,,,,,,,,,
+.,:;::::::::::,.   i@#  o@&amp;  ,x@#+, o&amp;%  x@i  c%:   c#:i&amp;i  :#o o#iix&amp;;   ,%xoo%%:.%%ccx#;.&amp;%++&amp;% +@+  ;@x c@o.,::::::::,,,,,,,,,,,,
+.,:;::::::::::,..  ;@&amp;  o@@+   .   ,%#%  x#:  ,.     ,. ,.  .,.  ,:,.,. ...::::,  .%x:::.  .,:,,. .:,...:,. :;,,::::::::::,,,,,,,,,,
+.,,:::::::::::,,..  :i  o&amp;#&amp;o:   :+%%xx  :,     ....     ....  ..   ...,,,,.......,++            ...,,,,,,,,,,:::::::::::::::::,,,,,
+..,::::;:::::::,,,,.    c@###%   x%xxx+    .................,,,,,,,,,,:::,::::,,,,,,,...........,,,:::::::::::::::::::::::::::::::::
+...,,:::::::::::::,,,,..,+x%%x.  cxc+,   .................,,,,,,,,,,:::::::::::::,,,,,,,.....,,,,::::::::::::::::::::::::::,,:::::::
+....,,::::::::::::::,,,,. .;cc.  +i,    ................,,,,,,,,,,,,:::::::::::::,,,,,,,....,,,,:::::::::::::::::::::::::::,,:::::::
+.....,,,,,:::::::::::::,,,,..,...,  ...................,,,,,,,,,,,,:::::::::::,,,,,,,......,,,,:::::::::::::::::::::::::::::::::::::
+,,,,,,,,,,,:::::::,,,,,,,,,,,,,,.......................,,,,,,,,,,::::,:::::,,,,,,,,..,,...,,,,::::::::::::::::::::::::::::::::::::::
+,,::::::::,,,,,,:,,,,,,,,,,,,,,,,,,,...................,,,,,,,,,,:::::::,,,,,,,,.........,,,,,::::::::::::::::::::::::::::::::::::::
+,:::::::::::::,,,,,....................................,,,,,,,,,,,,,,,,,,,,,......,,.,,,,,,,,,,:,,,,,,,:::::::::::::::::::::::::::::
+,::;:;;;:::::::,,,.......................................,,,,,,,,,,,,,,,,,,......,,,,,,,,:::,::,,,,,,,,:::::::::::::::::::::::::::::
+,:::::::::::::::::,,,....................................,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:,,::,,,,,,,,,,::::::::::::::::::::::::::::::
+.,::::::::::::;::::::,,,......,................,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:::::::::::,,,,,:::::::::::::::::::::::::::::::::::
+,:::::::::::::::::::::::,,,.................,..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::::::::::::::,,,,,,,,::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::;::::::,,.................,.,,,,,,,,,,:,,,::,:::::::::::::::::::::::,,,,,.,,,::::::::::::::::::::::::::::::::::
+:,,::::::::::::::::::::::;:::::,,,...     .......,,,,,,,,,,,::::::::::::::::::::::::::::::,,,,,,,,::::::::::,,,::::::::::::::::::::;
+,,,,,,,,,,,:,,::,::::::::;:::::::::,,,..............,,,,,,,,:::::::::::::::::::::::::::::::,,,,.,,,,,,,,,,,,,,,,,,,:::::::::::::::;;
+::,,,,....,,,....,,,::::::::::::::::::::::::,,,,,,,,...,,,,,,,,,,,:,:::,,,,,,,::::::::::::::,,,,..........,,...,,,,,:::::::::::::::;
+,,.,,..............,,,::::::::;;:::,,,,,,,::::::::::::,,..,,..,,,,,,,,,,,,,,,,,,::::::::::::,,,,,.............,,,,,,,,,,,,,:::::::;;
+.................,...,,::::::;i+cocc+ii;::,::::::::::::,,,,......,,,,,,,,,,,,,,,,,,::::::::::,,,,.............,,,,,,,,,,,,,.,:::::;i
+................,,,,,.,,:::,,icx%&amp;&amp;&amp;##%xoc+i;:::::::;;:::,,,.....,,,,,,,,,,,,,,,,,,,::::::::::,,,,............,,,,,,,,......,:::::;+</pre></span><span class="dir__name">Aria</span></a>
+      <p>An AR AI assistant for Meta Quest 3 that guides people through DIY projects in real time.</p>
+      <p class="dir__role">Gamification, UI &amp; UX Design</p></li>
+    <li><a href="projects/soft-things-hit-hard.html"><span class="ascii"><img src="assets/images/web/STHH-banner-png-672.webp" srcset="assets/images/web/STHH-banner-png-640.webp 640w, assets/images/web/STHH-banner-png-672.webp 672w" sizes="(min-width: 1000px) 400px, 94vw" alt="Soft Things Hit Hard logo: two Play-Doh creatures armed with a pencil and paper clips" width="672" height="502" loading="lazy" decoding="async"><pre aria-hidden="true" style="background-image:url('assets/images/web/STHH-banner-png-640.webp')">x%%%%xx%%%ocoooooox%##%%%%%%%%%%%%x%&amp;&amp;####%@#x%xxxxx@@ccc;:  +@#%%%%%%%%%%#######%%###############################################%%
+x%%%%xo%%%xooooccx%%%%%%xx%%%%%%%#&amp;&amp;#&amp;&amp;###%@@@@@@@@@@&amp;i;;:   #&amp;%%%%%%%%%%#%%%%#########################%#################%%%%%######
+xx%%%%%%%%xcccoox%%%%%%%%%%%%%%%%xoc+%@#####%%%xoc+;:  ;:  ,@@%%%%%%%%%%##ooxxxxxxx%%%%%%%%%%##########%%###############%xx%%%%#####
+x%%%%%%%%%xoooox%%%%%%%%%%%%%%%#%xco+#@####%xxxoocco+,;.  i@&amp;%%%%%%%%%%%#xxxxxx%xxoxxxxxx%%%%%%#########%%##############%xx%%%%%%###
+cxx%%%%%%%%%%%%%%%xx%%%%%%%%%###%xxco@&amp;########%%%#o,: ,,:%&amp;%%%%%%%%%%%#%x%xxxc##%#######################%##%###########%%xx%%%%%###
+cccox%%xxxxxooooxxxxxxx%x%%%%%##%xx+#@#####%%%%%x%c,, :@%cc%%xxxxxxxxxxxooxxxci######%###&amp;#&amp;&amp;&amp;############&amp;%x%%%%%%%%%%%%%xxx%%%%###
+occcx##%o++++++ccoxxx%%%%%###&amp;@&amp;%xx+x@####%%%%%%%c,   ;#%ox%%%%xxxoooooxocxoocc&amp;#xoox###%cxoo&amp;############&amp;#oxxx%%%%%xxxxoox%###%%##
+xoco%##%ci;i+coooccox%%%%##iicii++xxo@&amp;##%%%%%%xx&amp;c .+x&amp;########%%xxxxxxocoooc%&amp;oc#%x#%#%%@@x%&amp;###########&amp;&amp;oxx%#####%%%%xoox%##%%%#
+xoox%##%o+iii+cooooooxxx%#+++  +xi .,%@xx&amp;&amp;##%%o#c.x#x%#%%%%%%%%%xxxxxx%ocoooc#&amp;&amp;&amp;&amp;&amp;&amp;###&amp;#%#&amp;&amp;&amp;############@x%###&amp;&amp;#####%%xox%##%%##
+xxxoooxxxxxc+;icooxxxxxxx%io: i@&amp;.   &amp;@@+:cx#@#x+,c#x%%%%%%xxxxxxxxxxxx%ccoocc&amp;&amp;xoooo&amp;&amp;#ooxxoc%@###########&amp;#x###########%xox%#%%###
+xxooccccooxxx++coooxxxxxx%%&amp;i +%+ .. ,ic,    .:cc;cx#%%%%%%xxxxxxxxxxxxxccoo+%@;c@&amp;&amp;xc@:#@@&amp;&amp;@c%&amp;##########&amp;&amp;o%####%%%%xxxoox%%%####
+oxxxxxxoooox%ocoxooooooxxxx%#xx%o:,      ,::,  ,&amp;%++%#%%%%%xxxxxxxxxxx%o+cooi&amp;@  x@&amp;@+&amp;  o@&amp;#@%+@###########@ocx%%xxxooocccox%######
+xx%%###%xoooxxocoooooooxxxxxxxxx%%%xoci;,    . i#xci;o%%%xxxxxxxxxxxxx%ccoo++@@x  &amp;#oc@x  %@&amp;&amp;cx@###########@#+oooxxxoocccoox%######
+#######%xooox%o++c+coxxxxxxxoooxoxxx%%%%%xc+;, oxxx%xcoxxxxxxxxx%%%xx%o+ccc;%@&amp;@&amp;xxx%&amp;&amp;@#++xxox&amp;############&amp;@xcoxxxxxxxoooox%######
+#%xxx%##%%%%%xci++++ccoooocccoxxxxxxooooxx%%%%%#%&amp;####%xox%%%%%%%%%%%xx++c+i%%@@@&amp;&amp;&amp;#&amp;&amp;#&amp;@&amp;##&amp;&amp;##############%@xcxxx%###%xoox%######
+#x+icx%##%##%x+;+coxoooccccccoxxxxxxxxxxxxxxx%#&amp;&amp;#%%%%###%%%%%%%%%##xx#o,ii:,,:c&amp;@@#;;#&amp;##################&amp;#cx&amp;@ooxx%##%%xxox%######
+%o+icx%#%%%%%oi:;+ccccccoocoooxxxxxxxxxxooxxxx%##%%%%######%%%%%%%&amp;xcx%#c .;,+i, :o&amp;@&amp;@&amp;#################&amp;#co##&amp;&amp;oox%%%xoooox%######
+%xooox%%xxxxo+;::::o%#&amp;@@&amp;+cooxoooooxxxxxoooox%##%xxx%%%%%#####%%##ccoxx#oc:o@@@&amp;x+;io%&amp;@@@&amp;&amp;###########&amp;x+x####@%oxxxxxoooox%######
+x%%xxxxooocci;:;:. @@@@@#o+++oooxxxccoc%@@@&amp;&amp;&amp;&amp;##@@&amp;&amp;&amp;&amp;@&amp;x%########++cooxxxo##&amp;@@@@@&amp;xc+i+o%&amp;@@@&amp;&amp;##%###oix#####&amp;#xx%%xxxxoox%######
+ccoooooocii;:::;: ,@@@#::;i;x@@@@@@@#c+%@@@@@@@&amp;%&amp;&amp;@@@@&amp;&amp;x%%######&amp;o++ccoo:+#%xoox#&amp;@@@@&amp;%ci;;icx%&amp;&amp;%%x++%######&amp;#%%%%%%xxoox%######
+c+++coxo+;:::;::: o@@@i  ::i@@@@@@@@@%+%@@&amp;cox#%%%o&amp;@@%o%%%%%%%%####occc%+;i,+c+co%##%#&amp;@@@@@&amp;%o+io%xo+o#######&amp;&amp;####%%%xooox%######
+cccccoxo+;::;:::: c@@@@x:  ;@@@@@@@@@&amp;i%@@&amp;x%%x###%&amp;@@#x#%%%%%%%%####%oxxcc+iccoxx%%&amp;#%####&amp;&amp;@@@@@#%oio#######&amp;&amp;######%%xxoox%######
+cccccoxo+;,,:::::, ,%@@@@#; @@@@@@@@@@;%@@@@@#x###x&amp;@@&amp;o%%x%%%%%%##%##oxxxxoccooxx%#xicx%######&amp;&amp;@@@#c%######&amp;#########%%xxoo%######
+cccccooo+i;;iiii;;,  i@@@@i &amp;@@&amp;@@&amp;&amp;@@i%@@&amp;##x%###%&amp;@@&amp;oxxox%########cxc+xooxxxx%%xc++++++cx%###%%#%co%######&amp;x%%######%%xxoo%######
+cccccoooocccccco+c&amp;&amp;##@@@@:.#@@@@@@@@@+%@@%cx%%###%#@@#cxxx%%#%%%%##o%ocxx+ccccoccocoooxoc+++cox%#%+cx%%###&amp;@@&amp;#%########%xoo%######
+ccc+ccooooooooooc+%#&amp;@@&amp;%c;;+#@@@@@&amp;&amp;%+#@@%x%%%###%#@@%o%xxxxxxxx%#xx&amp;xoxccoccooooooooxxooxoccccccooox%%###&amp;&amp;@@@#########%xoo%######
+cccc++++++++++++i;::;++;::;;;:i++++++cxxxxxxx%###%xxxoxxxxxxxxxxx%#%%#oooxoccoooooxxxxxxxooxooccoooooxx%###%%%&amp;@########%xxoo%######
+ccccc++++++++++i+cooxocci;::+cii+ccccoxxxocco%###%xxxxxxxooooxxxx%%##%ooccxxoooooxxxxxxxxooooooxxxxxooxxx%###&amp;%oxxxxxxxxoocox%######
+cccc+ii;;;;;;i+i++coox%%x,o@@@ciccccooxxxc++cx%#%xxxxxxx%%#&amp;&amp;@%ox%#%%#xoxooox%xooooxxxxxxooxxxxxxxxxxxx%%###@#i+cccccccc++ccx%######
+ccc+i%#%xxxx%c:###xco&amp;@@@:+&amp;%x+;+ii+cooxxocccx&amp;&amp;@@xoxxoo@@@@@&amp;xox%#%%##oxxxoox%%ooxxxxxoox%#%xxxxx%%%%%%%##&amp;&amp;ccoooooooocc+cox%######
+ccc+i&amp;@@@@@@@%.@@@%+c%@@@iicii,i@@@#i+x&amp;&amp;%oo#@@@@@#cxxcx@@@#ccoxx%##%###ooxxxoox%%xooox%%#xoo%#%%%%%%%%%##&amp;&amp;ooxooooooooocccox%######
+ccc+++ic@@@;,i;&amp;@@x;ix@@@io@@@i;@@@@x:x@@%c#@@@&amp;%ocooo+&amp;@@@+ioxxxx%%%%%##xoxxxooox%%%x%%oo%%##%%%%%%%%%%#&amp;&amp;ooxxxxxxxxxxooccox%######
+cccc+ccx@@@+:+i&amp;@@@&amp;&amp;@@@@ic@@@;;@@@@@+c@@xo@@@#xxo+++++&amp;@@@&amp;x++coooooooooxooox%xcxxx%oxx%#%xooxxxxxoxx%#&amp;&amp;ooxxxxxxxxxxxxoccox%######
+c+c++ooo@@@+:i;#@@@&amp;&amp;#@@@ic@@@;;@@&amp;@@&amp;o@@xo@@&amp;c%#@&amp;&amp;xiiix@@@@@%++cccccccccocoox%#ooccox%xocoooooooocox%#@%cxxxxxxxxxxxxooccox%######
+++++cooo@@@c:+i#@@oico@@@;+@@@;;@@cc@@&amp;@@xo@@@xxx&amp;@@@+::.,x@@@@+icccccccc+ooooxx%%oxxxoccoooooooooocx%%#@ocooooooooooocc++cox%######
+ccc+cooc@@@cicc#@@o+co@@@:+@@@;:@@o x@@@@xc&amp;@@@#%x@@@;+%%o%@@@#:i+ccccccccxooxx%#@o+ccccoooooooocoxxx%#&amp;@&amp;iccccccccccccc++cox%######
+oxoccoo+@@@ccoo&amp;@@xoxx@@&amp;cx@@@++@@x:;#@@@%ox#@@@@@@@o.c&amp;@@@@@#ciccccccccccoccxx%##occooccccccccccooox%%##x+cccccccccccc+++cox%######
+ooccoxxcooccox%%%%%%%%%xx%%%%xooocii+cxx%xxxox%%%xcii+iii+cc+i+c+++iiiiii++cccc++++++++ccocccccccccc+c++++ccccccccccccc+i+cox%######
+ccccoxxoccccx%%xxx%xxxx%%xxxxxxo+;,:i+oxx#&amp;&amp;&amp;#x#%xi;ii++++++cc++ccoxx%%%xoci+cc++cccccocii+cccccccccccccccccccccccccccc++coox%######
+cccooooooooox%xooxxxxxxxxxxxxxxo+%&amp;&amp;#%cxx&amp;@@@&amp;o##oo&amp;&amp;&amp;@%;ccccc;%@@@@@@@@@@@#cii#@@@@@@@@&amp;%c+coooooooooooooooocoooxocccc++coox%######
+oooooooooooxxxxxxxxxoooxxxxxxxxo;%@@@&amp;+xx#@@@&amp;o#%o&amp;@@@@@o+oocc;x@@&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;@@@+:#@@@@@@@@@@@x+ccoooocccocccooocoxxxxooooooooox%##%%##
+ooooooooocox%%####%x%#%ooooooxxoix@@@#+xo#@@@&amp;o#%%@@&amp;&amp;@@@ooocc;x@@@@@@@@@@@@@%,#@@@@@@@@&amp;&amp;@@ccooooxxxxxxxxxxx%%%%%%%%%%%%%%%%%%xx%##
+oooooooccox#&amp;&amp;##&amp;@&amp;x@@#c%%xxx%xoix@@@#%%x#@@@&amp;x#%&amp;@@@@@@@&amp;oxxxc%@@@@@@@@@@@@@oc#@@@@@@@@@@@@%x###############################%xoo%##
+ooooocoox%%&amp;@@x%@@&amp;o%xoc@@@@@@xcix@@@@@@@@@@@&amp;x%%@@@@@@@@@#x##%#@@@@@@@@@@@@xx%&amp;@@@@@@@@@@@@%x###############################%%oox##</pre></span><span class="dir__name">Soft Things Hit Hard</span></a>
+      <p>A third-person party mini-royale where Play-Doh creatures scavenge junk and build their own weapons.</p>
+      <p class="dir__role">Gameplay &amp; Level Designer <span class="flag">in development</span></p></li>
   </ul>
 </section>
-<section id="work" aria-labelledby="work-heading">
-  <h2 class="visually-hidden" id="work-heading">Selected work</h2>
-  <div class="tiles">
-<article class="tile tile--wide" style="--field:#c8102e;--on:#ffffff">
-  <div class="tile__art"><img src="assets/images/web/Overdawn-cover-project-png-1280.webp" srcset="assets/images/web/Overdawn-cover-project-png-640.webp 640w, assets/images/web/Overdawn-cover-project-png-1280.webp 1280w, assets/images/web/Overdawn-cover-project-png-1920.webp 1920w" sizes="(min-width: 900px) 62vw, 100vw" alt="Overdawn cover art" width="1920" height="1080" fetchpriority="high" decoding="async"></div>
-  <div class="tile__text">
-    <h3><a href="projects/overdawn.html">Overdawn</a></h3>
-    
-    <p class="tile__line">A 2.5D bullet-time, bullet-hell shooter set in the dying city of Andrean.</p>
-    <dl class="tile__facts">
-      <div><dt>My role</dt><dd>Lead Designer, Co-Founder, Lead Usability</dd></div>
-      <div><dt>Made with</dt><dd>Unity, PC (Steam)</dd></div>
-    </dl>
-    <ul class="results">
-      <li>1.5k+ Steam Wishlists</li>
-    </ul>
-  </div>
-</article>
-<article class="tile tile--wide" style="--field:#9adcf7;--on:#17131c">
-  <div class="tile__art"><img src="assets/images/web/thang-poster-jpg-1280.webp" srcset="assets/images/web/thang-poster-jpg-640.webp 640w, assets/images/web/thang-poster-jpg-1280.webp 1280w, assets/images/web/thang-poster-jpg-1290.webp 1290w" sizes="(min-width: 900px) 62vw, 100vw" alt="THANG! poster — a polar bear in a red coat carrying a frozen cub across an icy town while blue freeze rays streak past a smoking central oven" width="1290" height="728" loading="lazy" decoding="async"></div>
-  <div class="tile__text">
-    <h3><a href="projects/thang.html">THANG!</a></h3>
-    <p class="tile__state">In development</p>
-    <p class="tile__line">Freeze your friends solid, carry them to the oven, and bake them into popsicle weapons — a chaotic free-for-all party shooter set in a frozen town at the edge of the world.</p>
-    <dl class="tile__facts">
-      <div><dt>My role</dt><dd>Creative Director &amp; Lead Designer</dd></div>
-      <div><dt>Made with</dt><dd>Unreal Engine 5, PC (Windows &amp; Mac)</dd></div>
-    </dl>
-    
-  </div>
-</article>
-<article class="tile" style="--field:#174a63;--on:#ffffff">
-  <div class="tile__art"><img src="assets/images/web/100DS-cover-project-png-1102.webp" srcset="assets/images/web/100DS-cover-project-png-640.webp 640w, assets/images/web/100DS-cover-project-png-1102.webp 1102w" sizes="(min-width: 900px) 50vw, 100vw" alt="100 Day Siege cover art" width="1102" height="544" style="object-position:left center" loading="lazy" decoding="async"></div>
-  <div class="tile__text">
-    <h3><a href="projects/100-day-siege.html">100 Day Siege</a></h3>
-    
-    <p class="tile__line">A VR medieval fantasy defense game — hold the castle for 100 days.</p>
-    <dl class="tile__facts">
-      <div><dt>My role</dt><dd>Game Developer, Level Design, 3D Art</dd></div>
-      <div><dt>Made with</dt><dd>Unity, VR (Meta Quest)</dd></div>
-    </dl>
-    <ul class="results">
-      <li>4.4/5 Stars on the Meta Store</li>
-    </ul>
-  </div>
-</article>
-<article class="tile" style="--field:#e2b04a;--on:#17131c">
-  <div class="tile__art"><img src="assets/images/web/7th-patient-project-cover-png-1280.webp" srcset="assets/images/web/7th-patient-project-cover-png-640.webp 640w, assets/images/web/7th-patient-project-cover-png-1280.webp 1280w, assets/images/web/7th-patient-project-cover-png-1920.webp 1920w, assets/images/web/7th-patient-project-cover-png-2162.webp 2162w" sizes="(min-width: 900px) 50vw, 100vw" alt="The 7th Patient cover art" width="2162" height="1210" loading="lazy" decoding="async"></div>
-  <div class="tile__text">
-    <h3><a href="projects/7th-patient.html">The 7th Patient</a></h3>
-    
-    <p class="tile__line">An educational game teaching high school students probability and AI through medical diagnosis.</p>
-    <dl class="tile__facts">
-      <div><dt>My role</dt><dd>Game Developer, Level Design, Gameplay Engineering</dd></div>
-      <div><dt>Made with</dt><dd>Unity, PC</dd></div>
-    </dl>
-    <ul class="results">
-      <li>Playtested by 1k+ High School Students</li>
-    </ul>
-  </div>
-</article>
-  </div>
+<section class="wrap out" id="about" aria-labelledby="about-h">
+  <h2 class="cmd" id="about-h">about</h2>
+  <div class="about"><div class="about__face"><img src="assets/images/web/logo-png-1024.webp" srcset="assets/images/web/logo-png-640.webp 640w, assets/images/web/logo-png-1024.webp 1024w" sizes="180px" alt="Portrait of Jaehyuk Choi" width="1024" height="1024" loading="lazy" decoding="async"></div><div><p>I’m an AI game developer who came up through gameplay and level design. I co-founded Overdawn Studio, where I lead design on Overdawn and direct THANG!, and I’ve built levels, combat and interfaces for VR, mobile and AR at FoundrySix, USC Games and Aria Spark.</p><p class="school"><strong>BFA, Interactive Media &amp; Game Design</strong><br>University of Southern California, School of Cinematic Arts</p><p><a href="about.html">Experience, skills and publications</a></p></div></div>
 </section>
-<section class="band band--last" aria-labelledby="more-heading">
-  <div class="wrap">
-    <h2 id="more-heading">More projects</h2>
-    <ul class="rows">
-<li class="row" style="--field:#ffd23f;--on:#17131c">
-  <div class="row__art"><img src="assets/images/web/MMM-cover-project-png-1280.webp" srcset="assets/images/web/MMM-cover-project-png-640.webp 640w, assets/images/web/MMM-cover-project-png-1280.webp 1280w, assets/images/web/MMM-cover-project-png-1736.webp 1736w" sizes="(min-width: 760px) 260px, 40vw" alt="Move Move Melon! cover art" width="1736" height="875" loading="lazy" decoding="async"></div>
-  <div class="row__text">
-    <h3><a href="projects/move-move-melon.html">Move Move Melon!</a></h3>
-    <p>A whimsical 3D on-rails collection game starring a hamster on a toy ice cream maker.</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>Gameplay Design, Level Design</dd></div>
-    <div><dt>Made with</dt><dd>Unity, Mobile</dd></div>
-    
-  </dl>
-</li>
-<li class="row" style="--field:#0f766e;--on:#ffffff">
-  <div class="row__art"><img src="assets/images/web/Vessel-cover-project-jpg-600.webp" alt="Vessel cover art" width="600" height="337" loading="lazy" decoding="async"></div>
-  <div class="row__text">
-    <h3><a href="projects/vessel.html">Vessel</a></h3>
-    <p>A multi-perspective puzzle game about swapping objects to carve a path forward.</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>Level Design, Game Design</dd></div>
-    <div><dt>Made with</dt><dd>Unreal Engine 5, PC (Steam)</dd></div>
-    
-  </dl>
-</li>
-<li class="row" style="--field:#5a3fc0;--on:#ffffff">
-  <div class="row__art"><img src="assets/images/web/Duoq-cover-project-jpg-920.webp" srcset="assets/images/web/Duoq-cover-project-jpg-640.webp 640w, assets/images/web/Duoq-cover-project-jpg-920.webp 920w" sizes="(min-width: 760px) 260px, 40vw" alt="DuoQ cover art" width="920" height="430" loading="lazy" decoding="async"></div>
-  <div class="row__text">
-    <h3><a href="projects/duoq.html">DuoQ</a></h3>
-    <p>An experimental e-dating sim played through a fictional FPS, with an LLM-driven companion.</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>Usability Staff</dd></div>
-    <div><dt>Made with</dt><dd>Unreal Engine 5, PC (Steam)</dd></div>
-    
-  </dl>
-</li>
-<li class="row" style="--field:#1556e0;--on:#ffffff">
-  <div class="row__art"><img src="assets/images/web/aria-spark-logo-jpg-300.webp" alt="Aria Spark logo" width="300" height="168" loading="lazy" decoding="async"></div>
-  <div class="row__text">
-    <h3><a href="projects/aria.html">Aria</a></h3>
-    <p>An AR AI assistant for Meta Quest 3 that guides people through DIY projects in real time.</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>Gamification, UI &amp; UX Design</dd></div>
-    <div><dt>Made with</dt><dd>Meta Quest 3</dd></div>
-    
-  </dl>
-</li>
-<li class="row" style="--field:#ff9d2e;--on:#17131c">
-  <div class="row__art row__art--whole"><img src="assets/images/web/STHH-banner-png-672.webp" srcset="assets/images/web/STHH-banner-png-640.webp 640w, assets/images/web/STHH-banner-png-672.webp 672w" sizes="(min-width: 760px) 260px, 40vw" alt="Soft Things Hit Hard logo: two Play-Doh creatures armed with a pencil and paper clips" width="672" height="502" loading="lazy" decoding="async"></div>
-  <div class="row__text">
-    <h3><a href="projects/soft-things-hit-hard.html">Soft Things Hit Hard</a></h3>
-    <p>A third-person party mini-royale where Play-Doh creatures scavenge junk and build their own weapons.</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>Gameplay &amp; Level Designer</dd></div>
-    
-    <div><dt>Status</dt><dd>In development</dd></div>
-  </dl>
-</li>
-    </ul>
-  </div>
-</section>
-<section class="band band--tint" aria-labelledby="about-heading">
-  <div class="wrap me">
-    <div class="me__photo"><img src="assets/images/web/logo-png-1024.webp" srcset="assets/images/web/logo-png-640.webp 640w, assets/images/web/logo-png-1024.webp 1024w" sizes="220px" alt="Portrait of Jaehyuk Choi" width="1024" height="1024" loading="lazy" decoding="async"></div>
-    <div class="me__text">
-      <h2 id="about-heading">About me</h2>
-      <p class="lead">I’m an AI game developer who came up through gameplay and level design. I co-founded Overdawn Studio, where I lead design on Overdawn and direct THANG!, and I’ve built levels, combat and interfaces for VR, mobile and AR at FoundrySix, USC Games and Aria Spark.</p>
-      <p class="school"><strong>BFA, Interactive Media &amp; Game Design</strong><br>University of Southern California, School of Cinematic Arts</p>
-      <p><a href="about.html">Experience, skills and publications</a></p>
-    </div>
-  </div>
-</section>
+<script type="application/json" data-projects>[["overdawn","Overdawn"],["thang","THANG!"],["100-day-siege","100 Day Siege"],["7th-patient","The 7th Patient"],["move-move-melon","Move Move Melon!"],["vessel","Vessel"],["duoq","DuoQ"],["aria","Aria"],["soft-things-hit-hard","Soft Things Hit Hard"]]</script>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
-  <div class="wrap">
-    <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
-    <ul class="contact__links">
-      <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-    <p class="contact__legal">© 2026 Jaehyuk Choi</p>
-  </div>
+<footer class="wrap out" id="contact">
+  <h2 class="cmd">contact</h2>
+  <p class="big">Have something in mind? Let’s talk.</p>
+  <dl class="kv"><div><dt>email</dt><dd><a href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></dd></div>
+  <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">linkedin.com/in/jaehyuk-choi-583a85289</a></dd></div>
+<div><dt>github</dt><dd><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">github.com/jhyukstin</a></dd></div></dl>
 </footer>
+<div class="log js-only" data-log role="log" aria-live="polite" hidden></div>
+<form class="prompt js-only" data-prompt data-base="" autocomplete="off">
+  <label for="cmd" class="prompt__sign">&gt;</label>
+  <input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Type a command" placeholder="type a command, or help">
+  <span class="prompt__keys"><button type="button" data-run="play">play</button><button type="button" data-run="work">work</button><button type="button" data-run="scores">scores</button><button type="button" data-run="about">about</button><button type="button" data-run="help">help</button></span>
+</form>
+<script src="assets/js/skin.js" defer></script>
+<script src="assets/js/prompt.js" defer></script>
 <script src="assets/js/survive.js" defer></script>
 </body>
 </html>

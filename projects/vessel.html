@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vessel by Jaehyuk Choi</title>
   <meta name="description" content="A multi-perspective puzzle game about swapping objects to carve a path forward.">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="canonical" href="https://jhyukstin.github.io/projects/vessel.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vessel by Jaehyuk Choi">
@@ -12,25 +13,19 @@
   <meta property="og:url" content="https://jhyukstin.github.io/projects/vessel.html">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/Vessel-cover-project.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0f766e">
-  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css">
+  <meta name="theme-color" content="#17161d">
+  <link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
 </head>
-<body style="--field:#0f766e;--on:#ffffff">
+<body class="inner" style="--field:#0f766e;--on:#ffffff">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="../index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="../projects.html">Work</a>
-      <a href="../about.html">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
+<header class="bar">
+  <a class="bar__name" href="../index.html">Jaehyuk Choi</a>
+  <nav aria-label="Main"><a href="../projects.html">work</a><a href="../about.html">about</a><a href="#contact">contact</a></nav>
 </header>
 <main id="main">
-<div class="game">
+<div class="page" style="--field:#0f766e;--on:#ffffff"><div class="wrap"><p class="cmd">open vessel</p></div><div class="game">
   <div class="wrap">
     <h1>Vessel</h1>
     <p class="game__line">A multi-perspective puzzle game about swapping objects to carve a path forward.</p>
@@ -89,19 +84,21 @@
 <nav class="pager" aria-label="More projects">
   <a href="../projects/move-move-melon.html" style="--field:#ffd23f;--on:#17131c"><span>Previous game</span><strong>Move Move Melon!</strong></a>
   <a href="../projects/duoq.html" style="--field:#5a3fc0;--on:#ffffff"><span>Next game</span><strong>DuoQ</strong></a>
-</nav>
+</nav></div>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
-  <div class="wrap">
-    <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
-    <ul class="contact__links">
-      <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-    <p class="contact__legal">© 2026 Jaehyuk Choi</p>
-  </div>
+<footer class="wrap out" id="contact">
+  <h2 class="cmd">contact</h2>
+  <p class="big">Have something in mind? Let’s talk.</p>
+  <dl class="kv"><div><dt>email</dt><dd><a href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></dd></div>
+  <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">linkedin.com/in/jaehyuk-choi-583a85289</a></dd></div>
+<div><dt>github</dt><dd><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">github.com/jhyukstin</a></dd></div></dl>
 </footer>
+<div class="log js-only" data-log role="log" aria-live="polite" hidden></div>
+<form class="prompt js-only" data-prompt data-base="../" autocomplete="off">
+  <label for="cmd" class="prompt__sign">&gt;</label>
+  <input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Type a command" placeholder="type a command, or help">
+  <span class="prompt__keys"><button type="button" data-run="play">play</button><button type="button" data-run="work">work</button><button type="button" data-run="scores">scores</button><button type="button" data-run="about">about</button><button type="button" data-run="help">help</button></span>
+</form>
 <script>
 document.addEventListener('click', function (event) {
   var link = event.target.closest('.video__play');
@@ -115,5 +112,7 @@ document.addEventListener('click', function (event) {
   link.replaceWith(frame);
 });
 </script>
+<script src="../assets/js/skin.js" defer></script>
+<script src="../assets/js/prompt.js" defer></script>
 </body>
 </html>
