@@ -4,7 +4,7 @@ window.SURVIVE_SKIN = (function () {
     home: function (w, h) { return w > 760 ? { x: w * 0.42, y: h * 0.36 } : { x: w * 0.5, y: h * 0.3 }; },
     draw: function (ctx, g) {
       ctx.clearRect(0, 0, g.width, g.height);
-      if (g.playing || g.over) { ctx.fillStyle = g.slowed ? 'rgba(20, 22, 70, 0.72)' : 'rgba(34, 32, 88, 0.4)'; ctx.fillRect(0, 0, g.width, g.height); }
+      if (g.playing) { ctx.fillStyle = g.slowed ? 'rgba(20, 22, 70, 0.72)' : 'rgba(34, 32, 88, 0.4)'; ctx.fillRect(0, 0, g.width, g.height); }
       var s = 10 * Math.max(0.85, g.unit);
       g.bullets.forEach(function (b, i) {
         if (g.playing || g.over) {
