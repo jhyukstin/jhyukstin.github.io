@@ -5,6 +5,8 @@ export default {
   group: 'games',
 
   title: 'Soft Things Hit Hard',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#ff9d2e',
   subtitle: 'A third-person party mini-royale where Play-Doh creatures scavenge junk and build their own weapons.',
 
   summary: 'Third-person party mini-royale where squishy creatures scavenge junk and assemble weapons.',

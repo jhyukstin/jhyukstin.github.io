@@ -10,41 +10,16 @@ export default {
   name: 'Jaehyuk Choi',
 
   // Shown under your name on the homepage and in the browser tab.
-  title: 'Gameplay & Level Designer',
+  title: 'AI Game Developer',
 
-  // The one-line role strip in the header/hero. Keep it short.
-  disciplines: ['Gameplay Design', 'Level Design', 'XR Development', 'HCI Research'],
+  // ---------------------------------------------------------- first screen
+  // The sentence under your title, next to the Play button.
+  heroLine: 'I build games with AI, and AI into games.',
 
-  // ------------------------------------------------------- cinematic hero
-  // The single line under your name on the homepage hero. Keep it to one
-  // sentence — the longer `intro` is used elsewhere.
-  heroLine: 'I create immersive worlds and interactive experiences across PC, mobile, and XR.',
-
-  // The slow-scrolling strip at the bottom of the hero. Displayed in caps.
-  // Add or remove keywords freely — the scroll speed adjusts to the length.
-  heroMarquee: [
-    'Gameplay Design',
-    'Level Design',
-    'Game Systems',
-    'XR Development',
-    'UI/UX Design',
-    'HCI Research',
-    'Prototyping',
-    'Player Experience',
-  ],
-
-  // Faint artwork behind the hero typography. Use a small file — it loads
-  // first. Set to null for a typography-only hero.
-  heroBackdrop: {
-    src: 'assets/images/Overdawn-cover-project.png',
-    alt: '',
-  },
-
-  // Homepage hero paragraph. 2-3 sentences, plain text.
+  // Used by search engines and link previews. 2-3 sentences, plain text.
   intro:
-    'I create immersive worlds and interactive experiences across PC, mobile, and XR — ' +
-    'from a bullet-time shooter shipped on Steam to VR defense levels and AI-driven educational games. ' +
-    'I design systems, levels and combat, then build and playtest them until they feel right.',
+    'AI game developer and USC graduate. I build games with AI, and AI into games: ' +
+    'a bullet-time shooter on Steam, VR defense levels, and a game that teaches probability and AI.',
 
   /**
    * PROFILE PHOTOGRAPH — the circular portrait in the About Me block.
@@ -63,13 +38,14 @@ export default {
   // ------------------------------------------------------------------- about
   // The About Me paragraph on the homepage. Aim for 3-5 lines.
   bio:
-    'I’m Jaehyuk Choi, a USC Game Development student passionate about building immersive and impactful ' +
-    'player experiences. My focus is gameplay and level design: I lead design on Overdawn, and I’ve designed ' +
-    'levels, combat and interfaces across VR, mobile and AR projects at FoundrySix, USC Games and Aria Spark.',
+    'I’m an AI game developer who came up through gameplay and level design. I co-founded Overdawn Studio, ' +
+    'where I lead design on Overdawn and direct THANG!, and I’ve built levels, combat and interfaces ' +
+    'for VR, mobile and AR at FoundrySix, USC Games and Aria Spark.',
 
   // Each entry becomes a paragraph in the Background section of the About page.
   about: [
-    'I’m Jaehyuk, a game designer at USC who loves turning ideas into playable experiences. From designing combat systems and levels to building interactive experiences across PC, mobile, VR, and AR, I enjoy experimenting, solving design challenges, and refining games through playtesting.',
+    'I’m Jaehyuk, an AI game developer and a graduate of USC’s School of Cinematic Arts. I came up through gameplay and level design, and I now build games with AI and put AI into games.',
+    'I’ve designed combat, systems and levels for PC, mobile, VR and AR. I like getting an idea playable quickly, watching people play it, and changing it until it feels right.',
   ],
 
   // ---------------------------------------------------------------- education
@@ -113,6 +89,20 @@ export default {
       projectSlug: 'overdawn',
     },
   ],
+
+  /**
+   * OVERWATCH
+   * The Overwatch line on the homepage scoreboard. While `rank` is empty the
+   * line shows `note` on its own. Example: rank: 'Grandmaster 3', role: 'Support',
+   * updated: 'January 2027'. Remove the whole block to take the line away.
+   */
+  overwatch: {
+    rank: '',
+    role: '',
+    updated: '',
+    note: 'Retired esports player, 2,000+ hours',
+    // Optional link, e.g. href: 'projects/overwatch-hero-design.html', linkLabel: 'My hero design'
+  },
 
   // Grouped interests shown on the About page.
   interests: [
@@ -225,5 +215,5 @@ export default {
   siteUrl: 'https://jhyukstin.github.io',
 
   // Image used when the site is shared on Slack / Discord / LinkedIn.
-  socialPreview: 'assets/images/main-cover.png',
+  socialPreview: 'assets/images/social-preview.jpg',
 };

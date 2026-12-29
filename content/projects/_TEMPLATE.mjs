@@ -32,6 +32,8 @@ export default {
 
   // ------------------------------------------------------------------ header
   title: 'My Game',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#e5233f',
   subtitle: 'One sentence describing the game, shown under the title.',
 
   // Short line used on project cards. Keep it to one line.

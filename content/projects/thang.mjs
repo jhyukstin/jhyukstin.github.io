@@ -28,6 +28,8 @@ export default {
   group: 'games',
 
   title: 'THANG!',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#9adcf7',
 
   // The hero's one-sentence description.
   subtitle:
@@ -79,6 +81,7 @@ export default {
       media: [
         {
           youtube: 'https://youtu.be/xAIOIIDHXV8',
+          poster: 'assets/images/thang-combat.jpg',
           title: 'THANG! — prototype gameplay',
           caption: 'Prototype footage from the current Unreal Engine 5 build — work in progress, not final.',
         },
@@ -89,6 +92,7 @@ export default {
       media: [
         {
           youtube: 'https://youtu.be/zcte23wUrg8',
+          poster: 'assets/images/thang-arena.jpg',
           title: 'THANG! — gameplay',
           caption: 'Gameplay from the in-development build — work in progress, not final.',
         },

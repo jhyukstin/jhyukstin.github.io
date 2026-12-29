@@ -5,6 +5,8 @@ export default {
   group: 'games',
 
   title: 'Overdawn',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#c8102e',
   subtitle: 'A 2.5D bullet-time, bullet-hell shooter set in the dying city of Andrean.',
 
   // Short line used on cards and in search results.

@@ -12,6 +12,8 @@ export default {
   aliases: ['projects/Overwatch HDD.html'],
 
   title: 'Overwatch — Magnus',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#fa9c1e',
   subtitle: 'An original hero design document for Overwatch.',
 
   summary: 'Played 2K+ hours & retired Overwatch Esports Player.',

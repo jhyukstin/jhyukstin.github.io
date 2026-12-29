@@ -5,6 +5,8 @@ export default {
   group: 'games',
 
   title: 'Vessel',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#0f766e',
   subtitle: 'A multi-perspective puzzle game about swapping objects to carve a path forward.',
 
   summary: '3D, puzzle game about swapping objects to uncover a lost underwater civilization.',

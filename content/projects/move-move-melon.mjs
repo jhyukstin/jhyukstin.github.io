@@ -5,6 +5,8 @@ export default {
   group: 'games',
 
   title: 'Move Move Melon!',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#ffd23f',
   subtitle: 'A whimsical 3D on-rails collection game starring a hamster on a toy ice cream maker.',
 
   summary: 'Whimsical 3D on-rails collection game where a hamster races.',

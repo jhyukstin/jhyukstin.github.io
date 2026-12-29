@@ -5,6 +5,14 @@ export default {
   group: 'games',
 
   title: 'The 7th Patient',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#e2b04a',
+
+  // Shown in "Games and tools with AI inside" on the homepage.
+  ai: {
+    what: 'A game that teaches high school students probability and AI, made at USC ICT’s Human-Centered AI Lab.',
+    mine: 'I built the levels, the minimap, the enemies and the camera fade in Unity.',
+  },
   subtitle: 'An educational game teaching high school students probability and AI through medical diagnosis.',
 
   summary: '3D, an educational game to teach high school students about AI and probability.',

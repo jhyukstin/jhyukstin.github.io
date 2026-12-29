@@ -1,130 +1,127 @@
 /**
- * Templates. Every page is assembled here from plain strings — no framework,
- * no runtime JavaScript shipped to the browser.
+ * Templates. Every page is assembled here from plain strings, with no
+ * framework. The only script on the site is the game on the homepage
+ * (assets/js/survive.js) and a few lines that start a video when it is clicked.
  */
-import { esc, escUrl, join, list, pad } from './lib/html.mjs';
+import { esc, escUrl, join, list } from './lib/html.mjs';
 import { abbreviateThousands } from './lib/format.mjs';
+import { lettering } from './lib/color.mjs';
 
 /* ------------------------------------------------------------------ pieces */
 
-const fontLinks = `
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">`;
+/** The site's own colour, used on the homepage, the contact band and the 404. */
+const HOUSE = '#e5233f';
 
-/** <img> with intrinsic size baked in so nothing shifts while loading. */
-function image(media, base, { lazy = true, className = '', capWidth = false } = {}) {
+/** Paints a band in `color` with lettering that is readable on it. */
+const field = (color) => `style="--field:${esc(color)};--on:${lettering(color)}"`;
+
+/**
+ * <img> with its intrinsic size baked in so nothing shifts while loading.
+ * When light WebP copies exist (npm run images) the browser picks the smallest
+ * one that is sharp enough for `sizes`.
+ */
+function image(media, base, { lazy = true, sizes = '100vw' } = {}) {
   if (!media || !media.src) return '';
   const dims = media.width && media.height ? ` width="${media.width}" height="${media.height}"` : '';
-  const cls = className ? ` class="${esc(className)}"` : '';
-  // Keeps a small asset from being stretched past its own resolution.
-  const cap = capWidth && media.width ? ` style="max-width:${media.width}px"` : '';
-  return `<img${cls} src="${escUrl(base + media.src)}" alt="${esc(media.alt || '')}"${dims}${cap}${
-    lazy ? ' loading="lazy" decoding="async"' : ' decoding="async"'
-  }>`;
+  const load = lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high" decoding="async"';
+  const focus = media.focus ? ` style="object-position:${esc(media.focus)}"` : '';
+  const web = media.web || [];
+  const src = web.length ? (web.find((v) => v.width >= 1280) || web.at(-1)).src : media.src;
+  const set = web.length > 1
+    ? ` srcset="${web.map((v) => `${escUrl(base + v.src)} ${v.width}w`).join(', ')}" sizes="${esc(sizes)}"`
+    : '';
+  // `dark: true` in a content file: transparent artwork drawn for a dark page.
+  const dark = media.dark ? ' class="on-dark"' : '';
+  return `<img${dark} src="${escUrl(base + src)}"${set} alt="${esc(media.alt || '')}"${dims}${focus}${load}>`;
 }
 
 const PLAY_ICON =
-  '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.14v13.72L19 12z"/></svg>';
+  '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg>';
 
 /**
- * Click-to-play YouTube facade: the project's own poster is shown first and the
- * player is only fetched when someone presses play. Without JavaScript the
- * <noscript> iframe is used instead, so the video always works.
+ * Click-to-play YouTube: a poster that is a plain link to the video. The script
+ * below turns it into a player in place, so nothing loads from YouTube until
+ * someone presses play, and it still works with JavaScript disabled.
  */
 function youtubeEmbed(media, base) {
   const id = media.youtubeId;
   if (!id) return '';
   const label = media.title || 'Play video';
-  const embed = `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`;
   const poster = media.poster
-    ? image({ src: media.poster, alt: '', width: media.width, height: media.height }, base)
-    : `<img src="${escUrl(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}" alt="" loading="lazy" decoding="async">`;
-
+    ? image({ ...media, src: media.poster, web: media.posterWeb, alt: '' }, base, { sizes: '(min-width: 1240px) 1160px, 94vw' })
+    : `<img src="${escUrl(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
   return `<div class="video">
-  <button class="video__play" type="button" data-embed="${escUrl(`${embed}&autoplay=1`)}" data-title="${esc(label)}">
+  <a class="video__play" href="${escUrl(`https://www.youtube.com/watch?v=${id}`)}" target="_blank" rel="noopener" data-embed="${escUrl(
+    `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`
+  )}" data-title="${esc(label)}">
     ${poster}
-    <span class="video__button" aria-hidden="true">${PLAY_ICON}</span>
-    <span class="video__label">${esc(label)}</span>
-  </button>
-  <noscript><iframe class="video__frame" src="${escUrl(embed)}" title="${esc(
-    label
-  )}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></noscript>
+    <span class="video__button">${PLAY_ICON}<span>Play video</span></span>
+    <span class="visually-hidden">${esc(label)}</span>
+  </a>
 </div>`;
 }
 
 /** A local MP4, shown with its poster and native controls. Never autoplays. */
-function localVideo(media, base, { ratio = false } = {}) {
-  return `<video class="video__el" controls preload="none"${
+function localVideo(media, base) {
+  return `<video class="video__file" controls preload="none"${
     media.poster ? ` poster="${escUrl(base + media.poster)}"` : ''
-  }${ratio ? '' : ''}><source src="${escUrl(base + media.video)}" type="video/mp4">Your browser cannot play this video. <a href="${escUrl(
+  }><source src="${escUrl(base + media.video)}" type="video/mp4">Your browser cannot play this video. <a href="${escUrl(
     base + media.video
   )}">Download it instead.</a></video>`;
 }
 
-/** Image, local video or YouTube — whichever the content entry describes. */
+/** Image, local video or YouTube, whichever the content entry describes. */
 function mediaElement(media, base, opts) {
   if (!media) return '';
   if (media.youtubeId) return youtubeEmbed(media, base);
-  if (media.video) return `<div class="video video--file">${localVideo(media, base)}</div>`;
+  if (media.video) return localVideo(media, base);
   return image(media, base, opts);
 }
 
+/** Pictures open at full size, because level layouts are dense. */
 function figure(media, base, opts) {
   const inner = mediaElement(media, base, opts);
   if (!inner) return '';
-  return `<figure>${inner}${
+  const full = media.src && !media.youtubeId && !media.video ? (media.web?.at(-1)?.src || media.src) : null;
+  return `<figure>${full ? `<a class="zoom" href="${escUrl(base + full)}" target="_blank" rel="noopener">${inner}</a>` : inner}${
     media.caption ? `\n<figcaption>${esc(media.caption)}</figcaption>` : ''
   }</figure>`;
 }
 
-/** True when anything on the page needs the click-to-play script. */
-function needsVideoScript(html) {
-  return html.includes('class="video__play"');
-}
-
-/** Swaps the poster for the real player on click. Only emitted when needed. */
-const VIDEO_SCRIPT = `<script>
-document.addEventListener('click', function (event) {
-  var button = event.target.closest('.video__play');
-  if (!button) return;
-  var frame = document.createElement('iframe');
-  frame.className = 'video__frame';
-  frame.src = button.dataset.embed;
-  frame.title = button.dataset.title || 'Video';
-  frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  frame.allowFullscreen = true;
-  button.replaceWith(frame);
-});
-</script>`;
-
 function mediaGrid(items, base) {
   if (!items || !items.length) return '';
-  const multi = items.length > 1 ? ' media-grid--multi' : '';
-  return `<div class="media media-grid${multi}">
-${list(items, (m) => figure(m, base))}
+  const multi = items.length > 1;
+  return `<div class="media${multi ? ' media--multi' : ''}">
+${list(items, (m) => figure(m, base, { sizes: multi ? '(min-width: 900px) 380px, 94vw' : '(min-width: 1100px) 780px, 94vw' }))}
 </div>`;
 }
 
+/** Swaps the poster for the player on click. Only emitted when needed. */
+const VIDEO_SCRIPT = `<script>
+document.addEventListener('click', function (event) {
+  var link = event.target.closest('.video__play');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  var frame = document.createElement('iframe');
+  frame.src = link.dataset.embed;
+  frame.title = link.dataset.title || 'Video';
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  link.replaceWith(frame);
+});
+</script>`;
+
 function header(profile, base, current) {
-  const link = (href, label, id, extra = '') =>
-    `<a href="${escUrl(base + href)}"${current === id ? ' aria-current="page"' : ''}${extra}>${esc(label)}</a>`;
-  return `<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="${escUrl(base + 'index.html')}">
-      <span class="brand__name">${esc(profile.name)}</span>
-      <span class="brand__role">${esc(profile.title)}</span>
-    </a>
-    <nav class="site-nav" aria-label="Primary">
+  const link = (href, label, id) =>
+    `<a href="${escUrl(base + href)}"${current === id ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+  return `<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href="${escUrl(base + 'index.html')}">${esc(profile.name)}</a>
+    <nav aria-label="Main">
       ${link('projects.html', 'Work', 'work')}
       ${link('about.html', 'About', 'about')}
       <a href="#contact">Contact</a>
-      ${
-        profile.resumeHref
-          ? `<a class="nav-resume" href="${escUrl(base + profile.resumeHref)}" target="_blank" rel="noopener">Résumé</a>`
-          : ''
-      }
+      ${profile.resumeHref ? `<a href="${escUrl(base + profile.resumeHref)}" target="_blank" rel="noopener">Résumé</a>` : ''}
     </nav>
   </div>
 </header>`;
@@ -135,37 +132,29 @@ function contact(profile, base) {
     ...(profile.resumeHref ? [{ label: 'Résumé', href: base + profile.resumeHref }] : []),
     ...profile.social.filter((s) => s.href),
   ];
-  return `<section class="contact" id="contact">
+  const headline = [].concat(profile.contactHeadline || `Get in touch with ${profile.name}.`).join(' ');
+  return `<footer class="contact" id="contact" ${field(HOUSE)}>
   <div class="wrap">
-    <p class="label">Contact</p>
-    <h2 class="contact__title">${(Array.isArray(profile.contactHeadline)
-      ? profile.contactHeadline
-      : [profile.contactHeadline || `Get in touch with ${profile.name}.`]
-    )
-      .map(esc)
-      .join('<br>')}</h2>
+    <h2>${esc(headline)}</h2>
     <a class="contact__email" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>
-    <div class="contact__links">
-${list(links, (l) => `      <a class="btn" href="${escUrl(l.href)}"${/^https?:/i.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`)}
-    </div>
-  </div>
-</section>`;
-}
-
-function footer(profile) {
-  return `<footer class="site-footer">
-  <div class="wrap">
-    <span>© ${new Date().getFullYear()} ${esc(profile.name)}</span>
-    <span><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></span>
+    <ul class="contact__links">
+${list(links, (l) => `      <li><a href="${escUrl(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`)}
+    </ul>
+    <p class="contact__legal">© ${new Date().getFullYear()} ${esc(profile.name)}</p>
   </div>
 </footer>`;
 }
 
 /* ------------------------------------------------------------------ layout */
 
-export function layout({ profile, base, current, title, description, path, main, ogImage, bodyClass = '' }) {
-  const canonical = `${profile.siteUrl.replace(/\/$/, '')}/${path}`.replace(/\/index\.html$/, '/');
+export function layout({ profile, base, current, title, description, path, main, ogImage, color, home = false }) {
+  const site = profile.siteUrl.replace(/\/$/, '');
+  const canonical = `${site}/${path}`.replace(/\/index\.html$/, '/');
   const og = ogImage || profile.socialPreview;
+  const scripts = [
+    main.includes('class="video__play"') ? VIDEO_SCRIPT : '',
+    main.includes('data-arena') ? `<script src="${escUrl(base + 'assets/js/survive.js')}" defer></script>` : '',
+  ].filter(Boolean);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -178,353 +167,222 @@ export function layout({ profile, base, current, title, description, path, main,
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${escUrl(canonical)}">
-  ${og ? `<meta property="og:image" content="${escUrl(`${profile.siteUrl.replace(/\/$/, '')}/${og}`)}">` : ''}
+  ${og ? `<meta property="og:image" content="${escUrl(`${site}/${og}`)}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#141416">${fontLinks}
+  <meta name="theme-color" content="${esc(color || '#ffffff')}">
+  <link rel="preload" href="${escUrl(base + 'assets/fonts/anybody.woff2')}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${escUrl(base + 'assets/fonts/instrument-sans.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${escUrl(base + 'assets/css/site.css')}">
 </head>
-<body${bodyClass ? ` class="${esc(bodyClass)}"` : ''}>
-<a class="skip-link" href="#main">Skip to content</a>
+<body${home ? ' class="home"' : ''}${color ? ` ${field(color)}` : ''}>
+<a class="skip" href="#main">Skip to content</a>
 ${header(profile, base, current)}
 <main id="main">
 ${main}
 </main>
 ${contact(profile, base)}
-${footer(profile)}
-${needsVideoScript(main) ? VIDEO_SCRIPT : ''}
-${main.includes('data-cine') ? `<script src="${escUrl(base + 'assets/js/hero.js')}" defer></script>` : ''}
+${scripts.join('\n')}
 </body>
 </html>
 `;
 }
 
-/* ------------------------------------------------------------------- cards */
+/* ---------------------------------------------------------------- projects */
+
+const madeWith = (project) => [project.meta?.engine, project.meta?.platform].filter(Boolean).join(', ');
 
 /**
- * Project highlights — awards, ratings and milestones from the project's
- * `highlights` array. One component, used both on the listing cards and as the
- * Results section of the detail page, so the data lives in exactly one place.
- * Renders nothing at all when a project has no highlights.
- *
- * Large figures are abbreviated on the way out ("2,000+" -> "2k+"). The
- * content files keep the real number; only this rendering is shortened.
- *
- * `compact` is the card variant: a label instead of a surrounding heading and
- * no category captions. Source links are rendered in both variants — the card
- * carries its own link on the title rather than wrapping everything in one
- * anchor (see `card` below), so a link here is not nested inside another.
+ * Awards, ratings and milestones from the project's `highlights`. The content
+ * files keep the real figure; large ones are shortened here (2,000+ to 2k+).
  */
-function highlights(project, { compact = false } = {}) {
-  const items = project.highlights || [];
+function highlights(project, { linked = true, awards = true } = {}) {
+  const items = (project.highlights || []).filter((h) => awards || h.category !== 'Award');
   if (!items.length) return '';
-
-  const entry = (item) => {
-    const text = esc(abbreviateThousands(item.text));
-    const body = item.url
-      ? `<a href="${escUrl(item.url)}" target="_blank" rel="noopener noreferrer">${text}</a>`
-      : text;
-    const category = !compact && item.category ? `<span class="highlight__cat">${esc(item.category)}</span>` : '';
-    return `        <li class="highlight"><span class="highlight__text">${body}</span>${category}</li>`;
-  };
-
-  const variant = compact ? ' highlights--compact' : ' highlights--page';
-  // On the detail page the surrounding "Results" heading already labels these.
-  const heading = compact ? '        <p class="highlights__label">Project highlights</p>\n' : '';
-
-  return `      <div class="highlights${variant}">
-${heading}        <ul class="highlights__list">
-${items.map(entry).join('\n')}
-        </ul>
-      </div>`;
-}
-
-function roleLine(project) {
-  return [project.roles?.[0], project.meta?.engine, project.meta?.platform].filter(Boolean).join(' · ');
+  return `<ul class="results">
+${list(items, (item) => {
+  const text = esc(abbreviateThousands(item.text));
+  return `      <li>${
+    item.url && linked ? `<a href="${escUrl(item.url)}" target="_blank" rel="noopener">${text}</a>` : text
+  }</li>`;
+})}
+    </ul>`;
 }
 
 /**
- * Artwork column for a card.
- *
- * The artwork sits on a plate of its own with a fixed 16:9 aspect ratio, so
- * every card's media reads at the same shape however tall the card grows.
- * Artwork squarer than 3:2 — box art, portrait key art — would be left
- * floating in the middle of that plate, so it gets a 4:3 plate instead.
- *
- * The image itself is fitted, never stretched: `contain` by default, which
- * never crops a logo, and `cover` only where a project has opted in because
- * its artwork can safely lose a little from the edges.
+ * A featured project on the homepage: a full-bleed block in the game's colour.
+ * The link sits on the title and is stretched over the block in CSS, so the
+ * whole block is clickable without nesting links. Awards are left out because
+ * the scoreboard right above already lists them.
  */
-function mediaClass(media) {
-  const ratio = media?.width && media?.height ? media.width / media.height : null;
-  return [
-    'card__media',
-    media?.fit === 'cover' ? 'card__media--cover' : '',
-    ratio !== null && ratio < 1.5 ? 'card__media--upright' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-}
-
-/**
- * The project card — the single layout used by every project listing on the
- * site: Featured Projects and More projects on the homepage, and each section
- * of the Work page.
- *
- * Two columns on a wide screen: the information at 55% on the left, the
- * artwork at 45% on the right. Both columns grow with their content, so
- * nothing is ever clipped. `feature: true` only scales the type up — the
- * layout, the spacing and the order of the information are the same
- * everywhere.
- *
- * The whole card is clickable, but the anchor is on the title and is stretched
- * over the card in CSS rather than wrapped around it. That leaves the card's
- * contents outside the link, so anything inside it that is genuinely a link of
- * its own — an award's source, say — stays one. Wrapping the card in an <a>
- * instead would make those nested anchors, which is invalid HTML: the parser
- * closes the card early and the rest of it spills out.
- */
-export function card(project, index, base, { feature = false } = {}) {
+function tile(project, base, { wide = false, first = false } = {}) {
   const media = project.cardImage || project.hero || project.thumbnail;
-  const linked = project.hasPage !== false;
-  // A project with no artwork yet gets a clean text-only card rather than an
-  // empty image frame.
-  const mediaBlock = media?.src
-    ? `  <div class="${mediaClass(media)}">
-    <div class="card__plate">
-      ${image(media, base, { lazy: !feature || index > 0 })}
-      ${project.badge ? `<span class="card__badge">${esc(project.badge)}</span>` : ''}
-    </div>
-  </div>`
-    : '';
-
-  const studio = project.org || project.meta?.studio || '';
-  const summary = feature
-    ? project.subtitle || project.summary || ''
-    : project.summary || project.subtitle || '';
-
-  const inner = `  <div class="card__body">
-    <p class="card__eyebrow"><span class="card__index">${pad(index + 1)}</span>${
-      studio ? ` <span class="card__org">${esc(studio)}</span>` : ''
-    }</p>
-    ${!media?.src && project.badge ? `<p class="card__flag">${esc(project.badge)}</p>` : ''}
-    <h3 class="card__title">${
-      linked
-        ? `<a class="card__link" href="${escUrl(base + project.url)}">${esc(project.title)}</a>`
-        : esc(project.title)
-    }</h3>
-    <p class="card__roles">${esc(roleLine(project) || (project.tags || []).join(' · '))}</p>
-    <p class="card__summary">${esc(summary)}</p>
-${highlights(project, { compact: true })}
-    ${linked ? '<span class="arrow-link card__more">View project <span aria-hidden="true">→</span></span>' : ''}
+  return `<article class="tile${wide ? ' tile--wide' : ''}" ${field(project.color)}>
+  <div class="tile__art">${image(media, base, {
+    lazy: !first,
+    sizes: wide ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 900px) 50vw, 100vw',
+  })}</div>
+  <div class="tile__text">
+    <h3><a href="${escUrl(base + project.url)}">${esc(project.title)}</a></h3>
+    ${project.badge ? `<p class="tile__state">${esc(project.badge)}</p>` : ''}
+    <p class="tile__line">${esc(project.subtitle || project.summary || '')}</p>
+    <dl class="tile__facts">
+      <div><dt>My role</dt><dd>${esc((project.roles || []).join(', '))}</dd></div>
+      ${madeWith(project) ? `<div><dt>Made with</dt><dd>${esc(madeWith(project))}</dd></div>` : ''}
+    </dl>
+    ${highlights(project, { linked: false, awards: false })}
   </div>
-${mediaBlock}`;
-
-  const classes = [
-    'card',
-    feature ? 'card--feature' : '',
-    media?.src ? '' : 'card--text',
-    linked ? 'card--link' : 'card--static',
-  ]
-    .filter(Boolean)
-    .join(' ');
-  return `<article class="${classes}">\n${inner}\n</article>`;
+</article>`;
 }
 
-/* ------------------------------------------------------ about me + credits */
-
-const TROPHY_ICON =
-  '<svg class="award__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">' +
-  '<path fill="currentColor" d="M18 2h3v3a4 4 0 0 1-3.2 3.92A6 6 0 0 1 13 12.9V16h3v2H8v-2h3v-3.1A6 6 0 0 1 6.2 8.92 4 4 0 0 1 3 5V2h3V1h12zM6 4H5v1a2 2 0 0 0 1 1.73zm13 0h-1v2.73A2 2 0 0 0 19 5zM8 3v5a4 4 0 0 0 8 0V3zM5 20h14v2H5z"/></svg>';
-
-/** Circular portrait beside name, title and a short biography. */
-function bioBlock(profile, base) {
-  return `    <div class="bio">
-      ${
-        profile.photo?.src
-          ? `<div class="bio__photo">${image(profile.photo, base)}</div>`
-          : ''
-      }
-      <div class="bio__text">
-        <h3 class="bio__name">${esc(profile.name)}</h3>
-        <p class="bio__role">${esc(profile.title)}</p>
-        <p class="bio__intro">${esc(profile.bio || profile.intro)}</p>
-      </div>
-    </div>`;
-}
-
-/** Compact Education & Awards strip. Either half is skipped when empty. */
-function credentials(profile, base) {
-  const education = profile.education || [];
-  const awards = profile.awards || [];
-  if (!education.length && !awards.length) return '';
-
-  const eduItem = (e) =>
-    `          <li>
-            <strong>${esc(e.school)}</strong>
-            ${e.division ? `<span class="credentials__division">${esc(e.division)}</span>` : ''}
-            ${e.degree ? `<span class="credentials__degree">${esc(e.degree)}</span>` : ''}
-            ${e.period ? `<span class="credentials__period">${esc(e.period)}</span>` : ''}
-          </li>`;
-
-  const awardItem = (a) => {
-    const standing = [a.distinction, a.category].filter(Boolean).join(' — ');
-    const projectLabel = a.project
-      ? a.projectSlug
-        ? `<a href="${escUrl(`${base}projects/${a.projectSlug}.html`)}">${esc(a.project)}</a>`
-        : esc(a.project)
-      : '';
-    return `          <li class="award">
-            ${TROPHY_ICON}
-            <span class="award__text"><strong>${esc(
-              [a.name, a.year].filter(Boolean).join(' ')
-            )}</strong>${standing ? ` <span class="award__standing">${esc(standing)}</span>` : ''}${
-      projectLabel ? ` <span class="award__project">${projectLabel}</span>` : ''
-    }</span>
-          </li>`;
-  };
-
-  return `    <div class="credentials">
-${
-  education.length
-    ? `      <div>
-        <p class="label">Education</p>
-        <ul class="credentials__list">
-${list(education, eduItem)}
-        </ul>
-      </div>`
-    : ''
-}
-${
-  awards.length
-    ? `      <div>
-        <p class="label">Awards &amp; recognition</p>
-        <ul class="credentials__list">
-${list(awards, awardItem)}
-        </ul>
-      </div>`
-    : ''
-}
-    </div>`;
-}
-
-/* ----------------------------------------------------- cinematic hero */
-
-/**
- * Full-viewport opening sequence for the homepage.
- *
- * The name is real, selectable text, split into masked words at build time so
- * the entrance animation is pure CSS — it runs (and the hero reads correctly)
- * with JavaScript disabled. `assets/js/hero.js` only adds the pointer parallax
- * and the scroll hand-off, and does nothing when reduced motion is requested.
- */
-function cinematicHero(profile, base, scrollTarget) {
-  // Two stacked lines: given name, then the rest.
-  const parts = profile.name.trim().split(/\s+/);
-  const lines = parts.length > 1 ? [parts[0], parts.slice(1).join(' ')] : parts;
-
-  // Each line animates from behind its own mask, one after the other.
-  const nameLines = lines
-    .map(
-      (line, i) =>
-        `      <span class="cine__line"><span class="cine__reveal" style="--i:${i}">${esc(line)}</span></span>`
-    )
-    .join('\n');
-
-  const marquee = (profile.heroMarquee || []).length
-    ? profile.heroMarquee
-    : ['Gameplay Design', 'Level Design', 'Interactive Experiences'];
-  // Every item carries its own trailing separator, so the two halves are
-  // identical in width and the -50% loop has no visible seam.
-  const strip = [...marquee, ...marquee]
-    .map((item) => `<span>${esc(item)}</span><i aria-hidden="true">✳</i>`)
-    .join('');
-
-  // The loop travels half the track, so its width sets the perceived speed.
-  // Scaling the duration by the text length keeps that speed constant however
-  // many keywords are listed.
-  const marqueeSeconds = Math.max(20, Math.round(marquee.join('').length * 0.7));
-
-  return `<section class="cine" data-cine>
-  ${
-    profile.heroBackdrop?.src
-      ? `<div class="cine__backdrop" aria-hidden="true">${image(profile.heroBackdrop, base, {
-          lazy: false,
-        })}</div>`
-      : ''
-  }
-  <div class="cine__stage">
-    <div class="wrap">
-      <h1 class="cine__name">
-${nameLines}
-      </h1>
-      <p class="cine__role"><span class="cine__reveal" style="--i:2">${esc(profile.title)}</span></p>
-      <p class="cine__say">${esc(profile.heroLine || profile.intro)}</p>
-      <div class="cine__actions">
-        <a class="cine-btn cine-btn--primary" href="${escUrl(base + 'projects.html')}">View work</a>
-        <a class="cine-btn" href="${escUrl(base + 'about.html')}">About</a>
-        <a class="cine-btn" href="#contact">Contact</a>
-        ${
-          profile.resumeHref
-            ? `<a class="cine-btn" href="${escUrl(base + profile.resumeHref)}" target="_blank" rel="noopener">Résumé</a>`
-            : ''
-        }
-      </div>
-    </div>
+/** A compact row: picture, what the game is, what I did on it. */
+function row(project, base, { ai = false } = {}) {
+  const media = project.cardImage || project.hero || project.thumbnail;
+  // Squarer artwork is shown whole on the game's colour instead of cropped.
+  const whole = media?.width && media.width / media.height < 1.5;
+  return `<li class="row" ${field(project.color)}>
+  <div class="row__art${whole ? ' row__art--whole' : ''}">${media?.src ? image(media, base, { sizes: '(min-width: 760px) 260px, 40vw' }) : ''}</div>
+  <div class="row__text">
+    <h3><a href="${escUrl(base + project.url)}">${esc(project.title)}</a></h3>
+    <p>${esc((ai && project.ai?.what) || project.subtitle || project.summary || '')}</p>
+    ${ai && project.ai?.mine ? `<p class="row__mine">${esc(project.ai.mine)}</p>` : ''}
   </div>
-  <div class="cine__foot">
-    <div class="wrap cine__foot-inner">
-      <a class="cine__scroll" href="#${esc(scrollTarget)}"><span>Scroll</span><i aria-hidden="true"></i></a>
-      <div class="cine__marquee" aria-hidden="true"><div class="cine__track" style="--marquee-duration:${marqueeSeconds}s">${strip}</div></div>
-    </div>
-  </div>
-</section>`;
+  <dl class="row__facts">
+    <div><dt>My role</dt><dd>${esc((project.roles || []).join(', '))}</dd></div>
+    ${madeWith(project) ? `<div><dt>Made with</dt><dd>${esc(madeWith(project))}</dd></div>` : ''}
+    ${project.badge ? `<div><dt>Status</dt><dd>${esc(project.badge)}</dd></div>` : ''}
+  </dl>
+</li>`;
 }
 
 /* -------------------------------------------------------------------- home */
 
+/**
+ * The first screen is a playable arena. Everything a visitor needs to read is
+ * plain HTML, so it is complete before (and without) the game script.
+ */
+function arena(profile) {
+  const lines = profile.name.trim().split(/\s+/);
+  return `<section class="arena" data-arena aria-label="Introduction and mini-game">
+  <h1 class="arena__name">${lines.map((l) => `<span>${esc(l)}</span>`).join(' ')}</h1>
+  <canvas tabindex="-1" role="img" aria-label="Survive 20 seconds. Move with the mouse or arrow keys. Hold the mouse button or space to slow time. Press Escape to stop."></canvas>
+  <div class="wrap arena__panel" data-intro>
+    <p class="arena__title">${esc(profile.title)}</p>
+    <p class="arena__say">${esc(profile.heroLine || profile.intro)}</p>
+    <div class="actions">
+      <button class="button js-only" type="button" data-play>Play: survive 20 seconds</button>
+      <a class="quiet" href="#work">See my work</a>
+    </div>
+    <p class="arena__how js-only"><span class="for-mouse">Move with the mouse. Hold the mouse button to slow time.</span><span class="for-touch">Drag to move. Hold “Slow time” when it gets tight.</span></p>
+  </div>
+  <div class="wrap arena__panel" data-result hidden>
+    <p class="arena__title" data-result-title tabindex="-1" aria-live="polite"></p>
+    <p class="arena__say" data-result-best></p>
+    <div class="actions">
+      <button class="button" type="button" data-play>Play again</button>
+      <a class="quiet" href="#work">See my work</a>
+    </div>
+    <p class="arena__how">Slowing time is borrowed from <a href="projects/overdawn.html">Overdawn</a>, our bullet-hell shooter.</p>
+  </div>
+  <p class="arena__clock" data-clock aria-hidden="true">20.0</p>
+  <div class="arena__bar" aria-hidden="true"><span data-bar></span></div>
+  <button class="arena__slow" type="button" data-slow>Slow time</button>
+  <button class="arena__quit" type="button" data-quit>Quit</button>
+</section>`;
+}
+
+/** Awards, my own rank and the visitor's best run, in one table. */
+function scoreboard(profile, base) {
+  const awards = (profile.awards || []).map((a) => ({
+    what: [a.name, a.year].filter(Boolean).join(' '),
+    score: [a.distinction, a.category].filter(Boolean).join(', '),
+    where: a.project,
+    href: a.projectSlug ? `${base}projects/${a.projectSlug}.html` : null,
+  }));
+  const ow = profile.overwatch;
+  const rank = ow
+    ? [
+        {
+          what: 'Overwatch',
+          score: [ow.rank, ow.role].filter(Boolean).join(' ') || ow.note,
+          where: ow.linkLabel || (ow.rank ? ow.note : ''),
+          note: ow.rank ? [ow.note, ow.updated && `Checked ${ow.updated}`].filter(Boolean).join('. ') : '',
+          href: ow.href ? base + ow.href : null,
+        },
+      ]
+    : [];
+  return `<section class="scores" aria-labelledby="scores-heading">
+  <div class="wrap">
+    <h2 id="scores-heading">Scoreboard</h2>
+    <table>
+      <thead class="visually-hidden"><tr><th scope="col">Where</th><th scope="col">Result</th><th scope="col">More</th></tr></thead>
+      <tbody>
+${list([...awards, ...rank], (r) => `        <tr><th scope="row">${esc(r.what)}</th><td class="scores__score">${esc(r.score)}${
+    r.note ? `<small>${esc(r.note)}</small>` : ''
+  }</td><td>${r.href ? `<a href="${escUrl(r.href)}">${esc(r.where)}</a>` : esc(r.where || '')}</td></tr>`)}
+        <tr class="js-only"><th scope="row">Survive 20 seconds</th><td class="scores__score" data-best>Your turn</td><td>You</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>`;
+}
+
+/** Where AI comes into the games, and what I did on each. From `ai` in the project files. */
+function aiWork(projects, base) {
+  const items = projects.filter((p) => p.ai && p.hasPage !== false);
+  if (!items.length) return '';
+  return `<section class="band" aria-labelledby="ai-heading">
+  <div class="wrap">
+    <h2 id="ai-heading">Games and tools with AI inside</h2>
+    <ul class="rows">
+${list(items, (p) => row(p, base, { ai: true }))}
+    </ul>
+  </div>
+</section>`;
+}
+
+function education(profile) {
+  return list(
+    profile.education,
+    (e) => `<p class="school"><strong>${esc(e.degree)}</strong><br>${esc([e.school, e.division].filter(Boolean).join(', '))}${
+      e.period ? `<br>${esc(e.period)}` : ''
+    }</p>`
+  );
+}
+
 export function homePage(ctx) {
   const { profile, projects, base = '' } = ctx;
   const featured = projects.filter((p) => p.featured && p.hasPage !== false);
-  const featuredIds = new Set(featured.map((p) => p.slug));
-  const more = projects.filter((p) => !featuredIds.has(p.slug));
+  const rest = projects.filter((p) => !featured.includes(p) && !p.ai);
 
   const main = join([
-    cinematicHero(profile, base, featured.length ? 'featured-heading' : 'more-heading'),
-
+    arena(profile),
+    scoreboard(profile, base),
     featured.length &&
-      `<section class="section" aria-labelledby="featured-heading">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="featured-heading">Featured Projects</h2>
-      <p class="section__note">${featured.length} of ${projects.length} projects</p>
-    </div>
-    <div class="card-grid">
-${list(featured, (p, i) => card(p, i, base, { feature: true }))}
-    </div>
+      `<section id="work" aria-labelledby="work-heading">
+  <h2 class="visually-hidden" id="work-heading">Selected work</h2>
+  <div class="tiles">
+${list(featured, (p, i) => tile(p, base, { wide: i < 2, first: i === 0 }))}
   </div>
 </section>`,
-
-    more.length &&
-      `<section class="section" aria-labelledby="more-heading">
+    aiWork(projects, base),
+    rest.length &&
+      `<section class="band band--last" aria-labelledby="more-heading">
   <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="more-heading">More projects</h2>
-      <a class="arrow-link" href="${escUrl(base + 'projects.html')}">All work <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="card-grid">
-${list(more, (p, i) => card(p, i, base))}
-    </div>
+    <h2 id="more-heading">More games</h2>
+    <ul class="rows">
+${list(rest, (p) => row(p, base))}
+    </ul>
   </div>
 </section>`,
-
-    `<section class="section" aria-labelledby="about-heading">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="about-heading">About</h2>
-      <a class="arrow-link" href="${escUrl(base + 'about.html')}">Full background <span aria-hidden="true">→</span></a>
+    `<section class="band band--tint" aria-labelledby="about-heading">
+  <div class="wrap me">
+    ${profile.photo?.src ? `<div class="me__photo">${image(profile.photo, base, { sizes: '220px' })}</div>` : ''}
+    <div class="me__text">
+      <h2 id="about-heading">About me</h2>
+      <p class="lead">${esc(profile.bio || profile.intro)}</p>
+      ${education(profile)}
+      <p><a href="${escUrl(base + 'about.html')}">Experience, skills and publications</a></p>
     </div>
-${bioBlock(profile, base)}
-${credentials(profile, base)}
   </div>
 </section>`,
   ]);
@@ -533,10 +391,12 @@ ${credentials(profile, base)}
     profile,
     base,
     current: 'home',
-    title: `${profile.name} — ${profile.title}`,
+    title: `${profile.name}, ${profile.title}`,
     description: profile.intro,
     path: 'index.html',
     main,
+    color: HOUSE,
+    home: true,
   });
 }
 
@@ -547,26 +407,19 @@ export function workPage(ctx) {
   const sections = Object.entries(groups)
     .map(([key, label]) => [label, projects.filter((p) => p.group === key)])
     .filter(([, items]) => items.length);
+  const slug = (label) => label.toLowerCase().replace(/\s+/g, '-');
 
   const main = join([
-    `<section class="hero">
-  <div class="wrap">
-    <span class="hero__title">Work</span>
-    <h1 class="hero__name">Projects</h1>
-    <p class="hero__intro">Shipped games, student projects and research work — each page breaks down what I personally designed and built.</p>
-  </div>
-</section>`,
+    `<div class="wrap opening">
+  <h1>Work</h1>
+  <p class="lead">Shipped games, student projects and research. Each page shows what I designed and built myself.</p>
+</div>`,
     ...sections.map(
-      ([label, items]) => `<section class="section" aria-labelledby="${esc(label.toLowerCase().replace(/\s+/g, '-'))}-heading">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="${esc(label.toLowerCase().replace(/\s+/g, '-'))}-heading">${esc(label)}</h2>
-      <p class="section__note">${items.length} project${items.length === 1 ? '' : 's'}</p>
-    </div>
-    <div class="card-grid">
-${list(items, (p, i) => card(p, i, base))}
-    </div>
-  </div>
+      ([label, items]) => `<section class="wrap listing" aria-labelledby="${esc(slug(label))}-heading">
+  <h2${sections.length > 1 ? '' : ' class="visually-hidden"'} id="${esc(slug(label))}-heading">${esc(label)}</h2>
+  <ul class="rows">
+${list(items, (p) => row(p, base))}
+  </ul>
 </section>`
     ),
   ]);
@@ -575,143 +428,97 @@ ${list(items, (p, i) => card(p, i, base))}
     profile,
     base,
     current: 'work',
-    title: `Work — ${profile.name}`,
-    description: `Game design and development projects by ${profile.name}, including ${projects
-      .slice(0, 4)
-      .map((p) => p.title)
-      .join(', ')}.`,
+    title: `Work by ${profile.name}`,
+    description: `Games by ${profile.name}, including ${projects.slice(0, 4).map((p) => p.title).join(', ')}.`,
     path: 'projects.html',
     main,
   });
 }
 
+/* ------------------------------------------------------------------- about */
+
 /**
- * Academic bibliography, grouped by year with the newest year first. A paper
- * links from its title only when it has a DOI — no entry ever renders a dead
- * button. Nothing here is hardcoded: it all comes from `profile.publications`.
+ * Papers grouped by year, newest first. A title is only a link when the paper
+ * has a DOI, so no entry ever leads nowhere.
  */
 function publications(profile) {
   const papers = profile.publications || [];
   if (!papers.length) return '';
-
-  // Group by year, keeping each year's entries in the order they are listed.
-  const byYear = new Map();
-  for (const paper of papers) {
-    const year = String(paper.year || '');
-    if (!byYear.has(year)) byYear.set(year, []);
-    byYear.get(year).push(paper);
-  }
-  const years = [...byYear.keys()].sort((a, b) => b.localeCompare(a));
-
-  const entry = (paper) => {
-    const title = esc(paper.title);
-    const meta = [paper.venue, paper.details].filter(Boolean).map(esc).join(' · ');
-    return `        <li class="pub">
-          <h4 class="pub__title">${
-            paper.doi
-              ? `<a href="${escUrl(paper.doi)}" target="_blank" rel="noopener noreferrer">${title}</a>`
-              : title
-          }</h4>
-          ${paper.authors ? `<p class="pub__authors">${esc(paper.authors)}</p>` : ''}
-          ${meta ? `<p class="pub__venue">${meta}</p>` : ''}
-          ${
-            paper.doi
-              ? `<a class="pub__link" href="${escUrl(paper.doi)}" target="_blank" rel="noopener noreferrer" aria-label="View publication: ${esc(
-                  paper.title
-                )}">View publication <span aria-hidden="true">↗</span></a>`
-              : ''
-          }
-        </li>`;
-  };
-
-  return `
-<section class="section" aria-labelledby="publications-heading">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="publications-heading">Publications</h2>
-      <p class="section__note">${papers.length} peer-reviewed papers</p>
-    </div>
-${years
-  .map(
-    (year) => `    <div class="pubs__group">
-      <h3 class="pubs__year">${esc(year)}</h3>
-      <ul class="pubs__list">
-${byYear
-  .get(year)
-  .map(entry)
-  .join('\n')}
+  const years = [...new Set(papers.map((p) => String(p.year || '')))].sort((a, b) => b.localeCompare(a));
+  const entry = (p) => `          <li>
+            <h4>${p.doi ? `<a href="${escUrl(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h4>
+            <p>${esc([p.authors, p.venue, p.details].filter(Boolean).join('. '))}</p>
+          </li>`;
+  return `<section class="wrap split" aria-labelledby="papers-heading">
+  <h2 id="papers-heading">Publications</h2>
+  <div>
+${list(
+  years,
+  (year) => `    <div class="papers">
+      <h3>${esc(year)}</h3>
+      <ul>
+${list(papers.filter((p) => String(p.year || '') === year), entry)}
       </ul>
     </div>`
-  )
-  .join('\n')}
+)}
   </div>
 </section>`;
 }
 
-/* ------------------------------------------------------------------- about */
+const pairs = (items) => `<dl class="pairs">
+${list(items, ([term, text]) => `      <div><dt>${esc(term)}</dt><dd>${esc(text)}</dd></div>`)}
+    </dl>`;
 
 export function aboutPage(ctx) {
   const { profile, base = '' } = ctx;
-  const main = `<section class="hero">
-  <div class="wrap">
-    <span class="hero__title">About</span>
-    <h1 class="hero__name">${esc(profile.name)}</h1>
-    <p class="hero__intro">${esc(profile.intro)}</p>
+  const main = join([
+    `<div class="wrap opening opening--photo">
+  <div>
+    <h1>About me</h1>
+${list(profile.about, (p) => `    <p class="lead">${esc(p)}</p>`)}
     ${
       profile.resumeHref
-        ? `<div class="btn-row"><a class="btn btn--primary" href="${escUrl(base + profile.resumeHref)}" target="_blank" rel="noopener">Download résumé</a></div>`
+        ? `<div class="actions"><a class="button" href="${escUrl(base + profile.resumeHref)}" target="_blank" rel="noopener">Download résumé</a></div>`
         : ''
     }
   </div>
-</section>
-
-<section class="section" aria-labelledby="background-heading">
-  <div class="wrap">
-    <div class="section__head"><h2 class="section__title" id="background-heading">Background</h2></div>
-    <div class="about-grid">
-      <div class="prose about-grid__lead">
-${list(profile.about, (p) => `        <p>${esc(p)}</p>`)}
-      </div>
-      <div>
-        <h3 class="label">Interests</h3>
-        <ul class="def-list def-list--tight">
-${list(profile.interests, (i) => `          <li><strong>${esc(i.label)}</strong><span>${esc(i.detail)}</span></li>`)}
-        </ul>
-        ${
-          profile.personalInterests?.length
-            ? `<div class="about-personal">
-          <h3 class="label">Personal Interests</h3>
-          <p>${profile.personalInterests.map(esc).join(' · ')}</p>
-        </div>`
-            : ''
-        }
-      </div>
-    </div>
-    <div class="about-skills">
-      <h3 class="label">Skills</h3>
-      <ul class="chips">
-${list(profile.skills, (s) => `        <li>${esc(s)}</li>`)}
-      </ul>
-    </div>
-${credentials(profile, base)}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="experience-heading">
-  <div class="wrap">
-    <div class="section__head"><h2 class="section__title" id="experience-heading">Professional experience</h2></div>
-    <ul class="def-list def-list--wide">
-${list(profile.experience, (e) => `      <li><strong>${esc(e.org)}</strong><span>${esc(e.role)}</span></li>`)}
-    </ul>
-  </div>
-</section>
-${publications(profile)}`;
+  ${profile.photo?.src ? `<div class="me__photo">${image(profile.photo, base, { lazy: false, sizes: '300px' })}</div>` : ''}
+</div>`,
+    `<section class="wrap split" aria-labelledby="exp-heading">
+  <h2 id="exp-heading">Experience</h2>
+  ${pairs(profile.experience.map((e) => [e.org, e.role]))}
+</section>`,
+    profile.education?.length &&
+      `<section class="wrap split" aria-labelledby="edu-heading">
+  <h2 id="edu-heading">Education</h2>
+  <div>${education(profile)}</div>
+</section>`,
+    profile.awards?.length &&
+      `<section class="wrap split" aria-labelledby="awards-heading">
+  <h2 id="awards-heading">Awards</h2>
+  ${pairs(
+    profile.awards.map((a) => [
+      [a.name, a.year].filter(Boolean).join(' '),
+      [[a.distinction, a.category].filter(Boolean).join(', '), a.project && `for ${a.project}`].filter(Boolean).join(', '),
+    ])
+  )}
+</section>`,
+    `<section class="wrap split" aria-labelledby="skills-heading">
+  <h2 id="skills-heading">Skills and interests</h2>
+  ${pairs([
+    ['Tools', profile.skills.join(', ')],
+    ...profile.interests.map((i) => [i.label, i.detail]),
+    ...(profile.personalInterests?.length ? [['Off the clock', profile.personalInterests.join(', ')]] : []),
+  ])}
+</section>`,
+    publications(profile),
+  ]);
 
   return layout({
     profile,
     base,
     current: 'about',
-    title: `About — ${profile.name}`,
+    title: `About ${profile.name}`,
     description: profile.about[0] || profile.intro,
     path: 'about.html',
     main,
@@ -756,7 +563,7 @@ function loopDiagram(diagram) {
   const steps = diagram?.steps || [];
   if (!steps.length) return '';
   const step = (s, i) => `        <li class="loop__step">
-          <span class="loop__index" aria-hidden="true">${pad(i + 1)}</span>
+          <span class="loop__index" aria-hidden="true">${i + 1}</span>
           <h4 class="loop__title">${esc(s.title)}</h4>
           ${s.body ? `<p class="loop__text">${esc(s.body)}</p>` : ''}
         </li>`;
@@ -795,7 +602,7 @@ ${join([
   p.items?.length
     ? `          <ul class="bullets">\n${list(p.items, (t) => `            <li>${esc(t)}</li>`)}\n          </ul>`
     : '',
-  p.note ? `          <p class="block__note">${esc(p.note)}</p>` : '',
+  p.note ? `          <p class="aside">${esc(p.note)}</p>` : '',
 ])}
         </div>
       </section>`;
@@ -822,157 +629,102 @@ ${list(f.rows, row)}
   return `    <div class="frames">\n${list(items, frame)}\n    </div>`;
 }
 
-function block(section, index, base, { numbered = true } = {}) {
-  const body = join([
+/** One part of the write-up: the heading on the left, the work on the right. */
+function block(section, base) {
+  const text = join([
     section.body?.length ? list(section.body, (p) => `    <p>${esc(p)}</p>`) : '',
     section.items?.length
       ? `    <ul class="bullets">\n${list(section.items, (i) => `      <li>${esc(i)}</li>`)}\n    </ul>`
       : '',
-    section.note ? `    <p class="block__note">${esc(section.note)}</p>` : '',
-    section.links?.length
-      ? `    <div class="btn-row" style="margin-top:1.5rem">\n${list(
-          section.links,
-          (l) => `      <a class="btn" href="${escUrl(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
-        )}\n    </div>`
-      : '',
+    section.note ? `    <p class="aside">${esc(section.note)}</p>` : '',
   ]);
-
-  // Diagrams, sub-sections and reasoning frames need the full column rather
-  // than the reading measure `block__body` is held to. `footnote` is the
-  // caveat that belongs after all of them — `note` sits with the text above.
-  const wide = join([
+  const extras = join([
     loopDiagram(section.diagram),
     parts(section.parts),
     frames(section.frames),
-    section.footnote ? `    <p class="block__note block__footnote">${esc(section.footnote)}</p>` : '',
+    section.footnote ? `    <p class="aside">${esc(section.footnote)}</p>` : '',
   ]);
-  const media = section.media?.length ? `<div class="block__media">${mediaGrid(section.media, base)}</div>` : '';
-  const wideBlock = wide ? `<div class="block__wide">\n${wide}\n  </div>` : '';
-  const bodyBlock = body ? `<div class="block__body">\n${body}\n  </div>` : '';
-
-  // `mediaFirst` leads the block with its artwork and puts the writing under
-  // it — for a section where the screenshot is the point and the text is the
-  // caption. The default is the other way round.
-  // The first part is indented by the template line below; the rest carry it
-  // themselves, so the emitted HTML keeps its two-space block indent.
-  const content = (section.mediaFirst ? [media, bodyBlock, wideBlock] : [bodyBlock, wideBlock, media])
-    .filter(Boolean)
-    .map((part, i) => (i === 0 ? part : `  ${part}`))
-    .join('\n');
-
-  return `<section class="block">
-  <div class="block__head${numbered ? '' : ' block__head--plain'}">
-    ${numbered ? `<span class="block__index" aria-hidden="true">${pad(index + 1)}</span>` : ''}
-    <h3 class="block__title">${esc(section.title)}</h3>
-    ${section.subtitle ? `<p class="block__subtitle">${esc(section.subtitle)}</p>` : ''}
+  const links = section.links?.length
+    ? `    <ul class="links">\n${list(
+        section.links,
+        (l) => `      <li><a href="${escUrl(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`
+      )}\n    </ul>`
+    : '';
+  const media = mediaGrid(section.media, base);
+  const prose = text && `<div class="prose">\n${text}\n</div>`;
+  return `<section class="split">
+  <div class="split__head">
+    <h3>${esc(section.title)}</h3>
+    ${section.subtitle ? `<p>${esc(section.subtitle)}</p>` : ''}
   </div>
-  ${content}
+  <div class="split__body">
+${join(section.mediaFirst ? [media, prose, extras, links] : [prose, extras, links, media])}
+  </div>
 </section>`;
 }
 
 export function projectPage(ctx, project, prev, next) {
-  const { profile, base = '../', groups } = ctx;
+  const { profile, base = '../' } = ctx;
   const heroMedia = project.hero || project.thumbnail;
+  const wide = { lazy: false, sizes: '(min-width: 1240px) 1160px, 94vw' };
+  const primary = project.trailer ? mediaElement(project.trailer, base) : heroMedia ? image(heroMedia, base, wide) : '';
+  // Small logos keep their own size instead of being stretched.
+  const small = !project.trailer && heroMedia?.width && heroMedia.width < 900 ? heroMedia.width : 0;
+  const story = project.overview?.length || project.highlights?.length || project.outcomes?.length;
 
   const main = join([
-    `<div class="wrap breadcrumb"><a href="${escUrl(base + 'projects.html')}">← All work</a></div>
-
-<section class="wrap project-head">
-  <span class="project-head__eyebrow">${esc(groups[project.group] || 'Project')}</span>
-  <h1 class="project-head__title">${esc(project.title)}</h1>
-  ${project.subtitle ? `<p class="project-head__subtitle">${esc(project.subtitle)}</p>` : ''}
-  ${
-    project.links?.length
-      ? `<div class="btn-row">\n${list(
-          project.links,
-          (l) =>
-            `    <a class="btn${l.primary ? ' btn--primary' : ''}" href="${escUrl(l.href)}" target="_blank" rel="noopener">${esc(
-              l.label
-            )}</a>`
-        )}\n  </div>`
-      : ''
-  }
-</section>
-
-<div class="wrap">
-  ${specList(project)}
-</div>`,
-
-    // Primary media: the trailer when the project has one, otherwise the hero
-    // image at its own aspect ratio. Never both, never an empty player.
-    project.trailer
-      ? `<div class="wrap">
-  ${mediaElement(project.trailer, base)}
-</div>`
-      : heroMedia &&
-        `<div class="wrap">
-  <div class="project-cover">${mediaElement(heroMedia, base, { lazy: false, capWidth: true })}</div>
-</div>`,
-
-    project.overview?.length &&
-      `<section class="wrap section" style="padding-block:clamp(2rem,4vw,3rem)">
-  <h2 class="label" style="margin-bottom:1rem">Overview</h2>
-  <div class="prose">
-${list(project.overview, (p) => `    <p>${esc(p)}</p>`)}
+    `<div class="game">
+  <div class="wrap">
+    <h1>${esc(project.title)}</h1>
+    ${project.subtitle ? `<p class="game__line">${esc(project.subtitle)}</p>` : ''}
+    ${
+      project.links?.length
+        ? `<div class="actions">\n${list(
+            project.links,
+            (l) => `      <a class="${l.primary ? 'button' : 'quiet'}" href="${escUrl(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
+          )}\n    </div>`
+        : ''
+    }
   </div>
-</section>`,
+</div>
+${primary ? `<div class="game__media"><div class="wrap"><div class="game__frame"${small ? ` style="max-width:${small}px"` : ''}>${primary}</div></div></div>` : ''}`,
 
-    // Standalone blocks shown before the main write-up and without an umbrella
-    // heading — a prototype video, a short statement, anything that belongs
-    // high on the page. Same content shape as `sections`.
-    project.showcase?.length &&
-      `<section class="wrap showcase">
-${list(project.showcase, (s, i) => block(s, i, base, { numbered: false }))}
-</section>`,
+    `<div class="wrap summary${story ? '' : ' summary--facts'}">
+  ${specList(project)}
+  <div class="summary__text"${story ? '' : ' hidden'}>
+${list(project.overview, (p) => `    <p>${esc(p)}</p>`)}
+    ${highlights(project)}
+    ${project.highlights?.length ? '' : list(project.outcomes, (o) => `<p>${esc(o)}</p>`)}
+  </div>
+</div>`,
+
+    project.showcase?.length && `<div class="wrap writeup">
+${list(project.showcase, (s) => block(s, base))}
+</div>`,
 
     project.sections?.length &&
-      `<section class="wrap" aria-labelledby="contrib-heading">
-  <div class="section__head" style="margin-bottom:0">
-    <h2 class="section__title" id="contrib-heading">${esc(project.sectionsTitle || 'My contributions')}</h2>
-    <p class="section__note">${esc(
-      project.sectionsNote === undefined ? (project.roles || []).join(' · ') : project.sectionsNote
-    )}</p>
-  </div>
-${list(project.sections, (s, i) => block(s, i, base))}
-</section>`,
+      `<div class="wrap writeup">
+  <h2>${esc(project.sectionsTitle || 'What I did')}</h2>
+${list(project.sections, (s) => block(s, base))}
+</div>`,
 
     project.process?.length &&
-      `<section class="wrap" aria-labelledby="process-heading">
-  <div class="section__head" style="margin-bottom:0">
-    <h2 class="section__title" id="process-heading">Design process</h2>
-  </div>
-${list(project.process, (s, i) => block(s, i, base))}
-</section>`,
+      `<div class="wrap writeup">
+  <h2>Design process</h2>
+${list(project.process, (s) => block(s, base))}
+</div>`,
 
     project.gallery?.items?.length &&
-      `<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,4rem)">
-  <div class="section__head">
-    <h2 class="section__title">${esc(project.gallery.title || 'Gallery')}</h2>
+      `<div class="wrap writeup">
+  <h2>${esc(project.gallery.title || 'Gallery')}</h2>
+  <div class="media media--multi">
+${list(project.gallery.items, (m) => figure(m, base, { sizes: '(min-width: 900px) 380px, 94vw' }))}
   </div>
-  <div class="media gallery-grid">
-${list(project.gallery.items, (m) => figure(m, base))}
-  </div>
-</section>`,
-
-    // Results comes from `highlights`; `outcomes` is the older field and is
-    // still honoured for any project that uses it instead.
-    (project.highlights?.length || project.outcomes?.length) &&
-      `<section class="wrap section" style="padding-block:0 clamp(2.5rem,5vw,4rem)">
-  <div class="section__head">
-    <h2 class="section__title">Results</h2>
-  </div>
-${
-  project.highlights?.length
-    ? highlights(project)
-    : `  <ul class="outcomes">
-${list(project.outcomes, (o) => `    <li>${esc(o)}</li>`)}
-  </ul>`
-}
-</section>`,
+</div>`,
 
     project.credits &&
-      `<section class="wrap section" style="padding-block:0 clamp(2.5rem,5vw,4rem)">
-  <div class="section__head"><h2 class="section__title">Credits</h2></div>
+      `<div class="wrap writeup">
+  <h2>Credits</h2>
   <div class="prose">
     ${project.credits.text ? `<p>${esc(project.credits.text)}</p>` : ''}
     ${
@@ -981,71 +733,52 @@ ${list(project.outcomes, (o) => `    <li>${esc(o)}</li>`)}
         : ''
     }
   </div>
-</section>`,
+</div>`,
 
-    project.links?.length &&
-      `<section class="wrap section" style="padding-block:0 clamp(2rem,4vw,3rem)">
-  <div class="section__head"><h2 class="section__title">Links</h2></div>
-  <div class="btn-row">
-${list(
-  project.links,
-  (l) =>
-    `    <a class="btn${l.primary ? ' btn--primary' : ''}" href="${escUrl(l.href)}" target="_blank" rel="noopener">${esc(
-      l.label
-    )}</a>`
+    `<nav class="pager" aria-label="More projects">
+${join(
+  [
+    prev && ['Previous game', prev],
+    next && ['Next game', next],
+    !next && ['', { title: 'All work', url: 'projects.html', color: '#17131c' }],
+  ].filter(Boolean).map(
+    ([label, p]) => `  <a href="${escUrl(base + p.url)}" ${field(p.color)}>${label ? `<span>${label}</span>` : ''}<strong>${esc(p.title)}</strong></a>`
+  )
 )}
-  </div>
-</section>`,
-
-    (prev || next) &&
-      `<nav class="wrap pager" aria-label="More projects">
-  ${
-    prev
-      ? `<a href="${escUrl(base + prev.url)}"><span class="label">Previous</span><strong>${esc(prev.title)}</strong></a>`
-      : ''
-  }
-  ${
-    next
-      ? `<a class="pager__next" href="${escUrl(base + next.url)}"><span class="label">Next</span><strong>${esc(
-          next.title
-        )}</strong></a>`
-      : ''
-  }
 </nav>`,
   ]);
 
   return layout({
     profile,
     base,
-    current: 'work',
-    title: `${project.title} — ${profile.name}`,
+    current: null,
+    title: `${project.title} by ${profile.name}`,
     description: project.subtitle || project.summary || project.overview?.[0] || project.title,
     path: project.url,
     ogImage: (project.hero || project.thumbnail)?.src,
     main,
+    color: project.color,
   });
 }
 
 /* --------------------------------------------------------------- 404 page */
 
 export function notFoundPage(ctx) {
-  const { profile, base = '' } = ctx;
+  const { profile } = ctx;
+  // GitHub Pages serves this file at whatever address was missing, so its
+  // links start from the root of the site.
   return layout({
     profile,
-    base,
+    base: '/',
     current: null,
-    title: `Page not found — ${profile.name}`,
+    title: `Page not found, ${profile.name}`,
     description: 'The page you were looking for does not exist.',
     path: '404.html',
-    main: `<section class="wrap error-page">
-  <p class="label">Error 404</p>
+    main: `<div class="wrap opening">
   <h1>Page not found</h1>
-  <p>That page has moved or never existed.</p>
-  <div class="btn-row">
-    <a class="btn btn--primary" href="${escUrl(base + 'index.html')}">Home</a>
-    <a class="btn" href="${escUrl(base + 'projects.html')}">All work</a>
-  </div>
-</section>`,
+  <p class="lead">This address has moved or never existed. Everything I have made is on the work page.</p>
+  <div class="actions"><a class="button" href="/projects.html">See my work</a><a class="quiet" href="/">Go to the homepage</a></div>
+</div>`,
   });
 }
 

@@ -17,21 +17,47 @@ Everything below follows the same two steps:
 
 Then commit and push. That's it — you never have to touch HTML.
 
-### 1. Change my name or biography
+### 1. Change my name, title or biography
 
 Open **`content/profile.mjs`**.
 
+- `title` and `heroLine`: the two lines under your name on the first screen.
+- `intro`: the description search engines and link previews show.
+- `bio`: the About me paragraph on the homepage.
+- `about`: the opening of the About page. Each string is one paragraph.
+- `interests`, `skills`, `experience`: the lists further down the About page.
+
+### 1a. The first screen and the 20-second game
+
+The first screen is a small bullet-hell: move to dodge, hold to slow time, last
+20 seconds. It lives in **`assets/js/survive.js`**. To make it easier or harder,
+change the numbers in `RULES` at the top of that file:
+
+| Setting | What it does |
+|---|---|
+| `seconds` | how long a run lasts (the Play button says 20, so change both) |
+| `slowTo`, `slowLasts`, `slowRefill` | how slow time gets, for how long, and how fast it refills |
+| `grazeBonus` | slow time earned by a near miss |
+| `bulletSpeed`, `bulletSpeedEnd` | bullet speed at the start and at the end |
+| `shotEvery`, `shotEveryEnd` | seconds between shots at the start and at the end |
+
+A visitor's best time is kept in their own browser and shown on the scoreboard.
+Without JavaScript the first screen is a normal introduction with no game.
+
+### 1a-2. My Overwatch rank
+
+In **`content/profile.mjs`**, fill in `overwatch`:
+
 ```js
-name: 'Jaehyuk Choi',
-intro: 'I create immersive worlds and interactive experiences across PC, mobile, and XR — ...',
-about: [
-  'I’m Jaehyuk Choi, a USC Game Development student ...',
-],
+overwatch: {
+  rank: 'Grandmaster 3',      // leave '' to show only the note
+  role: 'Support',
+  updated: 'January 2027',
+  note: 'Retired esports player, 2,000+ hours',
+},
 ```
 
-- `intro` — the paragraph on the homepage hero and the About page.
-- `about` — the Background section on the About page. Each string is one paragraph.
-- `interests`, `skills`, `experience` — the lists further down the About page.
+Blizzard has no public rank service to read this from, so it is updated by hand.
 
 ### 1b. Change my profile photograph
 
@@ -99,30 +125,6 @@ awards: [
 Delete an entry to remove it. Both Education and Awards appear on the homepage
 and the About page, and each half disappears on its own if you empty it.
 
-### 1f. The cinematic homepage hero
-
-The full-screen opening sequence is built from `content/profile.mjs`:
-
-```js
-name: 'Jaehyuk Choi',            // the oversized name (splits onto two lines)
-title: 'Gameplay & Level Designer',
-heroLine: 'I create immersive worlds ...',       // the one sentence below it
-heroMarquee: ['Gameplay Design', 'Level Design', 'Interactive Experiences'],
-heroBackdrop: { src: 'assets/images/Vessel-cover-project.jpg', alt: '' },
-```
-
-- `heroBackdrop` is the faint artwork behind the type. Point it at any image in
-  `assets/images/` — keep it small, it loads first — or set it to `null` for a
-  typography-only hero.
-- **Animation speed:** one value controls the whole sequence. In
-  `assets/css/site.css`, find `.cine { --cine-beat: 0.9s; }` — lower it for a
-  snappier intro, raise it for a slower one. Phones use `0.62s`, set in the
-  `max-width: 640px` block.
-- **Colors:** the hero now inherits the site-wide palette (see below), so there
-  is nothing hero-specific to change.
-- The motion itself lives in `assets/js/hero.js` (parallax and scroll hand-off
-  only — the entrance is pure CSS and runs without JavaScript).
-
 ### 1g. Publications, interests and the contact headline
 
 All three live in **`content/profile.mjs`**:
@@ -153,8 +155,7 @@ from the professional `interests` list above it.
 Still in **`content/profile.mjs`**:
 
 ```js
-title: 'Gameplay & Level Designer',          // appears in the header, hero and browser tab
-disciplines: ['Gameplay Design', 'Level Design', 'XR Development', 'HCI Research'],
+title: 'AI Game Developer',          // appears in the header, hero and browser tab
 ```
 
 ### 3. Add a new project
@@ -162,8 +163,9 @@ disciplines: ['Gameplay Design', 'Level Design', 'XR Development', 'HCI Research
 1. Copy **`content/projects/_TEMPLATE.mjs`** to a new file, e.g.
    `content/projects/my-game.mjs`. (Files starting with `_` are ignored by the build,
    so the template itself never shows up on the site.)
-2. Fill in at least `slug`, `title`, `summary`, `roles` and `thumbnail`.
-3. Put your images in `assets/images/`.
+2. Fill in at least `slug`, `title`, `color`, `summary`, `roles` and `thumbnail`.
+   `color` is the game's own colour. Lettering on it turns black or white by itself.
+3. Put your images in `assets/images/`, then run `npm run images` (see 5b).
 4. Run `npm run build`.
 
 The build automatically creates `projects/my-game.html`, adds the project to the
@@ -180,6 +182,7 @@ Open its file in `content/projects/`:
 | Project | File |
 |---|---|
 | Overdawn | `content/projects/overdawn.mjs` |
+| THANG! | `content/projects/thang.mjs` |
 | 100 Day Siege | `content/projects/100-day-siege.mjs` |
 | The 7th Patient | `content/projects/7th-patient.mjs` |
 | Move Move Melon! | `content/projects/move-move-melon.mjs` |
@@ -230,18 +233,38 @@ media: [
 One image fills the column; two or more become a responsive grid. Image sizes are
 read automatically at build time, so nothing jumps around while the page loads.
 
-**Project cards** are horizontal: artwork on the left, text on the right. The card
-shows the project's `hero` image (falling back to `thumbnail`) inside a landscape
-16:9 frame, and it is never cropped — artwork that isn't 16:9 simply gets a little
-background on its short sides.
-
-To use a different image on the card only:
+To use a different image in the listings only:
 
 ```js
 cardImage: { src: 'assets/images/my-game-card.png', alt: '...' },
 ```
 
-Add `fit: 'cover'` to that image if you would rather it fill the frame edge to edge.
+Add `focus: 'left center'` to an image to choose which side survives cropping,
+or `dark: true` when it is transparent artwork drawn for a dark page.
+
+### 5b. Make light copies of the pictures
+
+```bash
+npm install        # once, installs the image tool
+npm run images     # after adding or replacing a picture
+npm run build
+```
+
+This writes small WebP copies to `assets/images/web/` and the pages use them
+automatically. Your originals are never changed. If you skip this step the page
+still works, it just loads the original.
+
+### 5c. Say where the AI is
+
+A project with an `ai` entry appears in "Games and tools with AI inside" on the
+homepage:
+
+```js
+ai: {
+  what: 'What the AI does in the game, in one sentence.',
+  mine: 'What you did on it, in one sentence.',
+},
+```
 
 ### 6. Add gameplay videos
 
@@ -403,14 +426,13 @@ Overdawn (`order: 1`).
 
 ### 8. Mark a project as featured
 
-Featured projects get the large layout at the top of the homepage:
-
 ```js
 featured: true,
 ```
 
-Set it to `false` and the project moves down into the More Projects card list.
-Nothing else needs changing.
+Featured projects are the large colour blocks on the homepage. The first two are
+full width and the rest sit side by side. Set it to `false` and the project moves
+to the More games list.
 
 ### 7b. Add an award or achievement to a project
 
@@ -423,11 +445,9 @@ highlights: [
 ],
 ```
 
-The same list appears in two places from this one definition: a compact
-"Project highlights" block on the project card, and the Results section on the
-project page. On a card they lay out in two columns when the text column is
-wide enough for two and one column when it is not; a project with a single
-highlight gets a single row; leaving the field out renders neither area.
+The list appears at the top of the project page and on the project's homepage
+block. Entries with `category: 'Award'` are left off the homepage block, because
+the scoreboard already lists the awards from `content/profile.mjs`.
 
 **Write the real number.** Figures of a thousand or more are abbreviated for
 display, so `'2,000+ Units Sold'` shows as **2k+ Units Sold** and
@@ -436,10 +456,8 @@ the full figure. Only numbers written with a comma are shortened, so years
 (2025), ratings (4.4 / 5) and anything under a thousand are left exactly as you
 typed them, and a "+" is never added to a number that did not have one.
 
-`category` is optional (Award, Recognition, Milestone, Rating, Collaboration)
-and shows on the project page only. `url` is optional and opens in a new tab
-on the project page; on a card the whole card is already a link, so the
-highlight is shown as plain text there.
+`category` is optional (Award, Recognition, Milestone, Rating, Collaboration).
+`url` is optional and opens in a new tab on the project page.
 Reorder the array to reorder the highlights.
 
 ### 8b. Hide or archive a project
@@ -463,15 +481,13 @@ Currently archived: `content/projects/tiphereth.mjs`
 
 ### 8c. A project with no artwork or video yet
 
-Leave `thumbnail`, `hero` and `trailer` out entirely. The card switches to a
-text-only layout with an accent rule, and the project page shows its title,
-metadata and overview with no empty media box. Add a `badge` to label the state:
+Leave `thumbnail`, `hero` and `trailer` out entirely. The project shows its
+colour where the picture would be. Add a `badge` to label the state:
 
 ```js
 badge: 'In development',
 ```
 
-`content/projects/soft-things-hit-hard.mjs` is set up this way.
 
 ### 9. Update contact links
 
@@ -491,8 +507,8 @@ Delete a line to remove that link — only links that exist are shown.
 
 Save the PDF as **`assets/resume/Jaehyuk-Choi-Resume.pdf`** and run `npm run build`.
 
-The résumé button then appears automatically in the header, the homepage hero, the
-About page and the contact block. While the file is missing, those buttons are left
+The résumé link then appears automatically in the header, the About page and the
+contact block. While the file is missing, those buttons are left
 out and the build prints a reminder. To use a different filename, change the
 `resume:` line in `content/profile.mjs`.
 
@@ -516,8 +532,8 @@ npm run build
 This regenerates `index.html`, `projects.html`, `about.html`, `404.html`, every page
 in `projects/`, plus `sitemap.xml` and `robots.txt`.
 
-The build also prints warnings — missing images, missing alt text, images over
-1.5 MB, a missing résumé. Warnings never stop the build.
+The build also prints warnings — missing images, missing alt text, large images
+without a light copy, a missing résumé. Warnings never stop the build.
 
 ### 13. Deploy to GitHub Pages
 
@@ -536,39 +552,15 @@ otherwise the published HTML won't match your content files.
 
 ---
 
-## Changing the colors
+## Changing the look
 
-The whole site is one dark theme driven by six tokens at the top of
-**`assets/css/site.css`**. Change a value there and every page follows — there
-are no hardcoded colors anywhere else:
-
-```css
-:root {
-  --color-background: #141416;   /* page background */
-  --color-surface:    #202023;   /* cards, contact block */
-  --color-text:       #f5f5f5;   /* headings and body */
-  --color-text-muted: #a1a1aa;   /* descriptions, metadata */
-  --color-accent:     #c43d4b;   /* CTAs, active nav, markers */
-  --color-border:     #38383d;   /* dividers */
-}
-```
-
-A few values are derived from those (a well behind images, a lighter border
-for buttons, the accent hover, and the white ink used on accent buttons).
-They sit directly underneath, each with a comment.
-
-One of them is worth knowing about if you ever change the accent:
-**`--color-accent-text`** is the accent used for *words*. A colour dark enough
-to look right as a filled button is usually too dark to read as small type on
-a dark page, so the crimson `--color-accent` carries the buttons, markers and
-rules, and the brighter `--color-accent-text` carries anything written in the
-accent — project numbers, "View project", the hero's role line. If you pick a
-new accent, check both: the fill needs 3:1 against the background, and the
-text version needs 4.5:1.
-
-Older component names like `--paper`, `--ink` and `--line` still exist just
-below, but they are only aliases pointing at the tokens above — so you never
-need to touch them.
+- **The house colours** are at the top of `assets/css/site.css`: `--red`, `--ink`,
+  `--soft` (supporting text), `--line` and `--tint`. The red is also `HOUSE` in
+  `build/render.mjs`, which paints the first screen and the contact band.
+- **Each game's colour** is `color` in its content file. The build picks black or
+  white lettering for it and warns you if neither is easy to read.
+- **Fonts** are served from `assets/fonts/`: Anybody for headings, Instrument Sans
+  for text. Both are open source (licence in `assets/fonts/OFL.txt`).
 
 ## Repository layout
 
@@ -582,10 +574,14 @@ content/                  ← EDIT THESE
 
 assets/
   css/site.css            ← the design system (colors, type, layout)
-  images/                   all screenshots and key art
+  images/                   all screenshots and key art (originals)
+  images/web/               light copies made by `npm run images`
+  js/survive.js             the 20-second game
+  fonts/                    the two typefaces
   resume/                   put your resume PDF here
 
 build/                    ← the generator; you rarely need to touch it
+  optimize-images.mjs       makes the light picture copies
   build.mjs                 reads content/, writes the HTML
   render.mjs                the page templates
   serve.mjs                 local preview server
@@ -608,7 +604,6 @@ Anything marked GENERATED is overwritten every build. Edit `content/` instead.
 - Old project URLs are preserved. `projects/Overwatch HDD.html` now redirects to
   `projects/overwatch-hero-design.html` — set up with the `aliases` field in a
   project file.
-- The site ships almost no JavaScript: the only script is ~12 inline lines that
-  swap a video thumbnail for the player on click, and it is added only to pages
-  that actually have a YouTube video. Every other page ships none, and the video
-  still works with JavaScript disabled (there is a `<noscript>` fallback).
+- The only scripts are the game on the homepage and a few lines that turn a video
+  poster into a player when it is clicked. Nothing loads from YouTube before that,
+  and without JavaScript the poster is a plain link to the video.

@@ -12,6 +12,8 @@ export default {
   archived: true,
 
   title: 'Tiphereth',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#17131c',
   subtitle: 'An FPS survival action game about turning fear into strength.',
 
   summary: 'FPS, survival action game about turning fear into strength.',

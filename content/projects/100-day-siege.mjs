@@ -5,6 +5,8 @@ export default {
   group: 'games',
 
   title: '100 Day Siege',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#174a63',
   subtitle: 'A VR medieval fantasy defense game — hold the castle for 100 days.',
 
   summary: 'VR medieval fantasy defense game where you battle waves with the slingshot.',
@@ -22,7 +24,7 @@ export default {
   },
 
   thumbnail: { src: 'assets/images/100DS-cover.png', alt: '100 Day Siege key art' },
-  hero: { src: 'assets/images/100DS-cover-project.png', alt: '100 Day Siege cover art' },
+  hero: { src: 'assets/images/100DS-cover-project.png', alt: '100 Day Siege cover art', focus: 'left center' },
 
   // Optional trailer. Remove this whole block to show the hero image instead.
   trailer: {

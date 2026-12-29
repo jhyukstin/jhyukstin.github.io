@@ -5,6 +5,14 @@ export default {
   group: 'games',
 
   title: 'DuoQ',
+  // The game's own colour: fills its block on the homepage and the top of its page.
+  color: '#5a3fc0',
+
+  // Shown in "Games and tools with AI inside" on the homepage.
+  ai: {
+    what: 'A co-op dating sim whose companion, Tala, runs on a custom LLM.',
+    mine: 'I led the weekly playtests and turned the findings into fixes with the designers.',
+  },
   subtitle: 'An experimental e-dating sim played through a fictional FPS, with an LLM-driven companion.',
 
   summary: 'E-dating sim where you tackle co-op challenges with Tala.',

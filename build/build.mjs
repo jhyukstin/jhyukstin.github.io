@@ -10,6 +10,8 @@ import { readdirSync, existsSync, writeFileSync, mkdirSync, rmSync, statSync } f
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { imageSize } from './lib/image-size.mjs';
+import { webVariants } from './lib/web-images.mjs';
+import { contrast, lettering } from './lib/color.mjs';
 import { homePage, workPage, aboutPage, projectPage, notFoundPage, redirectPage, layout } from './render.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -54,6 +56,7 @@ async function loadProjects() {
       hidden: false,
       archived: false,
       aliases: [],
+      color: '#17131c',
       sourceFile: `content/projects/${file}`,
       ...data,
       url: `projects/${data.slug}.html`,
@@ -64,6 +67,8 @@ async function loadProjects() {
   for (const p of projects) {
     if (seen.has(p.slug)) throw new Error(`Duplicate slug "${p.slug}" in ${p.sourceFile}.`);
     seen.add(p.slug);
+    if (!/^#[0-9a-f]{6}$/i.test(p.color)) throw new Error(`${p.sourceFile}: "color" must look like #e5233f.`);
+    if (contrast(p.color, lettering(p.color)) < 4.5) warn(`${p.sourceFile}: text is hard to read on ${p.color}. Pick a lighter or darker colour.`);
     if (!GROUPS[p.group]) warn(`${p.sourceFile}: unknown group "${p.group}" (known: ${Object.keys(GROUPS).join(', ')}).`);
   }
 
@@ -84,7 +89,7 @@ function resolveMedia(media, where) {
       return null;
     }
     const poster = media.poster ? resolveMedia({ src: media.poster, alt: '' }, `${where} (poster)`) : null;
-    return { ...media, youtubeId: id, poster: poster?.src, width: poster?.width, height: poster?.height };
+    return { ...media, youtubeId: id, poster: poster?.src, posterWeb: poster?.web, width: poster?.width, height: poster?.height };
   }
 
   const file = media.src || media.poster;
@@ -101,14 +106,16 @@ function resolveMedia(media, where) {
   // attribute is a problem.
   if (media.alt === undefined && !media.video) warn(`${where}: image has no alt text — ${file}`);
 
+  // Light WebP copies made by `npm run images`, when they exist.
+  const web = webVariants(ROOT, file);
   const bytes = statSync(abs).size;
-  if (bytes > 1_500_000 && !oversized.has(file)) {
+  if (!web.length && bytes > 400_000 && !oversized.has(file)) {
     oversized.add(file);
-    warn(`${file} is ${(bytes / 1_048_576).toFixed(1)} MB — resize or re-export it to keep the page fast (${where}).`);
+    warn(`${file} is ${(bytes / 1_048_576).toFixed(1)} MB and has no light copy. Run "npm run images" (${where}).`);
   }
   const size = imageSize(abs);
   if (!size) warn(`${where}: could not read image dimensions — ${file}`);
-  return size && media.src ? { ...media, ...size } : media;
+  return size && media.src ? { ...media, ...size, web } : media;
 }
 
 /** Pull the video id out of any normal YouTube URL (or accept a bare id). */
@@ -147,7 +154,7 @@ function resolveTrailer(trailer, project, where) {
     const posterSrc =
       trailer.poster === null ? null : trailer.poster || project.hero?.src || project.thumbnail?.src;
     const poster = posterSrc ? resolveMedia({ src: posterSrc, alt: '' }, `${where} › trailer poster`) : null;
-    return { youtubeId: id, title, poster: poster?.src, width: poster?.width, height: poster?.height };
+    return { youtubeId: id, title, poster: poster?.src, posterWeb: poster?.web, width: poster?.width, height: poster?.height };
   }
 
   if (!trailer.src) {
