@@ -5,6 +5,8 @@
  * This file holds what every look shares: pictures, videos, the project pages,
  * the About page and the data for the scoreboard.
  */
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { esc, escUrl, join, list } from './lib/html.mjs';
 import { abbreviateThousands } from './lib/format.mjs';
 import { lettering } from './lib/color.mjs';
@@ -119,14 +121,28 @@ document.addEventListener('click', function (event) {
 
 /* ------------------------------------------------------------------ layout */
 
+/**
+ * The address of a stylesheet or script, ending in a fingerprint of its contents.
+ * Browsers keep these files for a while; a new fingerprint makes them fetch the new
+ * version, so a visitor never gets today's page with yesterday's script.
+ */
+const versions = new Map();
+function asset(file) {
+  if (!versions.has(file)) {
+    const contents = readFileSync(new URL(`../${file}`, import.meta.url));
+    versions.set(file, createHash('sha256').update(contents).digest('hex').slice(0, 8));
+  }
+  return `${file}?v=${versions.get(file)}`;
+}
+
 export function layout({ profile, base, current, title, description, path, main, ogImage, color, home = false, project = null, projects = [] }) {
   const site = profile.siteUrl.replace(/\/$/, '');
   const canonical = `${site}/${path}`.replace(/\/index\.html$/, '/');
   const og = ogImage || profile.socialPreview;
   const scripts = [
     main.includes('class="video__play"') ? VIDEO_SCRIPT : '',
-    ...(theme.scripts || []).map((file) => `<script src="${escUrl(base + file)}" defer></script>`),
-    main.includes('data-arena') ? `<script src="${escUrl(base + 'assets/js/survive.js')}" defer></script>` : '',
+    ...(theme.scripts || []).map((file) => `<script src="${escUrl(base + asset(file))}" defer></script>`),
+    main.includes('data-arena') ? `<script src="${escUrl(base + asset('assets/js/survive.js'))}" defer></script>` : '',
   ].filter(Boolean);
   return `<!doctype html>
 <html lang="en">
@@ -145,8 +161,8 @@ export function layout({ profile, base, current, title, description, path, main,
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="${esc(theme.color)}">
   ${theme.fonts.map((f) => `<link rel="preload" href="${escUrl(base + f)}" as="font" type="font/woff2" crossorigin>`).join('\n  ')}
-  <link rel="stylesheet" href="${escUrl(base + 'assets/css/base.css')}">
-  <link rel="stylesheet" href="${escUrl(base + 'assets/css/theme.css')}">
+  <link rel="stylesheet" href="${escUrl(base + asset('assets/css/base.css'))}">
+  <link rel="stylesheet" href="${escUrl(base + asset('assets/css/theme.css'))}">
 </head>
 <body class="${home ? 'home' : 'inner'}"${color ? ` ${field(color)}` : ''}>
 <a class="skip" href="#main">Skip to content</a>
