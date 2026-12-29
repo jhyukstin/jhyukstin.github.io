@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Overwatch — Magnus by Jaehyuk Choi</title>
   <meta name="description" content="An original hero design document for Overwatch.">
   <link rel="canonical" href="https://jhyukstin.github.io/projects/overwatch-hero-design.html">
@@ -12,22 +12,20 @@
   <meta property="og:url" content="https://jhyukstin.github.io/projects/overwatch-hero-design.html">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/Overwatch_coverpage.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#fa9c1e">
-  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body style="--field:#fa9c1e;--on:#17131c">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="../index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="../projects.html">Work</a>
-      <a href="../about.html">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
+<header class="bar">
+  <nav class="glass bar__pill" aria-label="Main">
+    <a class="bar__name" href="../index.html"><span>Jaehyuk Choi</span><span aria-hidden="true">Home</span></a>
+    <a href="../projects.html">Work</a>
+    <a href="../about.html">About</a>
+    <a href="#contact">Contact</a>
+    
+  </nav>
 </header>
 <main id="main">
 <div class="game">
@@ -40,7 +38,7 @@
   </div>
 </div>
 <div class="game__media"><div class="wrap"><div class="game__frame" style="max-width:562px"><img src="../assets/images/web/Overwatch_coverpage-jpg-562.webp" alt="Overwatch hero design document cover" width="562" height="800" fetchpriority="high" decoding="async"></div></div></div>
-<div class="wrap summary">
+<div class="wrap"><div class="card summary">
   <dl class="spec">
     <div><dt>Role</dt><dd>Hero Design Document</dd></div>
     <div><dt>Genre</dt><dd>Hero shooter</dd></div>
@@ -51,7 +49,7 @@
     
     
   </div>
-</div>
+</div></div>
 <div class="wrap writeup">
   <h2>Magnus — Hero Design Document</h2>
   <div class="media media--multi">
@@ -67,13 +65,13 @@
   </div>
 </div>
 <nav class="pager" aria-label="More projects">
-  <a href="../projects.html" style="--field:#17131c;--on:#ffffff"><strong>All work</strong></a>
+  <a href="../projects.html" style="--field:#1d1d1f;--on:#ffffff"><strong>All work</strong></a>
 </nav>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
+<footer class="contact" id="contact">
   <div class="wrap">
-    <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
+    <h2>Have something in mind?<br>Let’s talk.</h2>
+    <p><a class="button" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></p>
     <ul class="contact__links">
       <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
@@ -81,6 +79,6 @@
     <p class="contact__legal">© 2026 Jaehyuk Choi</p>
   </div>
 </footer>
-
+<script src="../assets/js/glass.js" defer></script>
 </body>
 </html>

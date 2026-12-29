@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aria by Jaehyuk Choi</title>
   <meta name="description" content="An AR AI assistant for Meta Quest 3 that guides people through DIY projects in real time.">
   <link rel="canonical" href="https://jhyukstin.github.io/projects/aria.html">
@@ -12,22 +12,20 @@
   <meta property="og:url" content="https://jhyukstin.github.io/projects/aria.html">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/aria-spark-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1556e0">
-  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body style="--field:#1556e0;--on:#ffffff">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="../index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="../projects.html">Work</a>
-      <a href="../about.html">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
+<header class="bar">
+  <nav class="glass bar__pill" aria-label="Main">
+    <a class="bar__name" href="../index.html"><span>Jaehyuk Choi</span><span aria-hidden="true">Home</span></a>
+    <a href="../projects.html">Work</a>
+    <a href="../about.html">About</a>
+    <a href="#contact">Contact</a>
+    
+  </nav>
 </header>
 <main id="main">
 <div class="game">
@@ -36,18 +34,18 @@
     <p class="game__line">An AR AI assistant for Meta Quest 3 that guides people through DIY projects in real time.</p>
     <div class="actions">
       <a class="button" href="https://www.ariaspark.com/" target="_blank" rel="noopener">Aria Spark</a>
-      <a class="quiet" href="https://www.youtube.com/watch?v=Wg8d4cCvCgc" target="_blank" rel="noopener">Project Video</a>
+      <a class="more" href="https://www.youtube.com/watch?v=Wg8d4cCvCgc" target="_blank" rel="noopener">Project Video</a>
     </div>
   </div>
 </div>
 <div class="game__media"><div class="wrap"><div class="game__frame"><div class="video">
   <a class="video__play" href="https://www.youtube.com/watch?v=Wg8d4cCvCgc" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/Wg8d4cCvCgc?rel=0&amp;autoplay=1" data-title="Aria — project video">
     <img src="https://i.ytimg.com/vi/Wg8d4cCvCgc/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-    <span class="video__button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg><span>Play video</span></span>
+    <span class="glass video__button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg><span>Play video</span></span>
     <span class="visually-hidden">Aria — project video</span>
   </a>
 </div></div></div></div>
-<div class="wrap summary">
+<div class="wrap"><div class="card summary">
   <dl class="spec">
     <div><dt>Role</dt><dd>Gamification, UI &amp; UX Design</dd></div>
     <div><dt>Team</dt><dd>Aria Spark, in collaboration with Meta</dd></div>
@@ -63,10 +61,10 @@
     </ul>
     
   </div>
-</div>
+</div></div>
 <div class="wrap writeup">
   <h2>What I did</h2>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>Interface design</h3>
     <p>The after-project flow</p>
@@ -89,7 +87,7 @@
 </div>
   </div>
 </section>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>Working with Meta</h3>
     
@@ -104,7 +102,7 @@
 </div>
   </div>
 </section>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>Gamification &amp; the Aria Social Board</h3>
     <p>Turning finished DIY projects into something worth sharing</p>
@@ -122,7 +120,7 @@
 </div>
   </div>
 </section>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>AI-assisted art</h3>
     
@@ -136,7 +134,7 @@
 </div>
   </div>
 </section>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>Research &amp; documentation</h3>
     
@@ -160,10 +158,10 @@
   <a href="../projects/soft-things-hit-hard.html" style="--field:#ff9d2e;--on:#17131c"><span>Next game</span><strong>Soft Things Hit Hard</strong></a>
 </nav>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
+<footer class="contact" id="contact">
   <div class="wrap">
-    <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
+    <h2>Have something in mind?<br>Let’s talk.</h2>
+    <p><a class="button" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></p>
     <ul class="contact__links">
       <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
@@ -184,5 +182,6 @@ document.addEventListener('click', function (event) {
   link.replaceWith(frame);
 });
 </script>
+<script src="../assets/js/glass.js" defer></script>
 </body>
 </html>

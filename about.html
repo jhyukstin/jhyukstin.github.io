@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>About Jaehyuk Choi</title>
   <meta name="description" content="I’m Jaehyuk, an AI game developer and a graduate of USC’s School of Cinematic Arts. I came up through gameplay and level design, and I now build games with AI and put AI into games.">
   <link rel="canonical" href="https://jhyukstin.github.io/about.html">
@@ -12,22 +12,20 @@
   <meta property="og:url" content="https://jhyukstin.github.io/about.html">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/social-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="projects.html">Work</a>
-      <a href="about.html" aria-current="page">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
+<header class="bar">
+  <nav class="glass bar__pill" aria-label="Main">
+    <a class="bar__name" href="index.html"><span>Jaehyuk Choi</span><span aria-hidden="true">Home</span></a>
+    <a href="projects.html">Work</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="#contact">Contact</a>
+    
+  </nav>
 </header>
 <main id="main">
 <div class="wrap opening opening--photo">
@@ -39,7 +37,8 @@
   </div>
   <div class="me__photo"><img src="assets/images/web/logo-png-1024.webp" srcset="assets/images/web/logo-png-640.webp 640w, assets/images/web/logo-png-1024.webp 1024w" sizes="300px" alt="Portrait of Jaehyuk Choi" width="1024" height="1024" fetchpriority="high" decoding="async"></div>
 </div>
-<section class="wrap split" aria-labelledby="exp-heading">
+<div class="wrap cards">
+<section class="card split" aria-labelledby="exp-heading">
   <h2 id="exp-heading">Experience</h2>
   <dl class="pairs">
       <div><dt>Overdawn Studio</dt><dd>Co-Founder, Lead Designer, Lead Usability</dd></div>
@@ -48,11 +47,11 @@
       <div><dt>USC Esports</dt><dd>Content Lead, Overwatch Team</dd></div>
     </dl>
 </section>
-<section class="wrap split" aria-labelledby="edu-heading">
+<section class="card split" aria-labelledby="edu-heading">
   <h2 id="edu-heading">Education</h2>
   <div><p class="school"><strong>BFA, Interactive Media &amp; Game Design</strong><br>University of Southern California, School of Cinematic Arts</p></div>
 </section>
-<section class="wrap split" aria-labelledby="awards-heading">
+<section class="card split" aria-labelledby="awards-heading">
   <h2 id="awards-heading">Awards</h2>
   <dl class="pairs">
       <div><dt>Game Without Borders 2025</dt><dd>Tencent Games Student Bronze, for Overdawn</dd></div>
@@ -60,7 +59,7 @@
       <div><dt>SAGE</dt><dd>Runner Up, Design, for Overdawn</dd></div>
     </dl>
 </section>
-<section class="wrap split" aria-labelledby="skills-heading">
+<section class="card split" aria-labelledby="skills-heading">
   <h2 id="skills-heading">Skills and interests</h2>
   <dl class="pairs">
       <div><dt>Tools</dt><dd>Unity, Unreal Engine 5, Maya, C#, C++, Python, XR Development</dd></div>
@@ -69,7 +68,7 @@
       <div><dt>Off the clock</dt><dd>Running &amp; Playing Instruments</dd></div>
     </dl>
 </section>
-<section class="wrap split" aria-labelledby="papers-heading">
+<section class="card split" aria-labelledby="papers-heading">
   <h2 id="papers-heading">Publications</h2>
   <div>
     <div class="papers">
@@ -118,11 +117,12 @@
     </div>
   </div>
 </section>
+</div>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
+<footer class="contact" id="contact">
   <div class="wrap">
-    <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
+    <h2>Have something in mind?<br>Let’s talk.</h2>
+    <p><a class="button" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></p>
     <ul class="contact__links">
       <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
@@ -130,6 +130,6 @@
     <p class="contact__legal">© 2026 Jaehyuk Choi</p>
   </div>
 </footer>
-
+<script src="assets/js/glass.js" defer></script>
 </body>
 </html>

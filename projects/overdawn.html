@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Overdawn by Jaehyuk Choi</title>
   <meta name="description" content="A 2.5D bullet-time, bullet-hell shooter set in the dying city of Andrean.">
   <link rel="canonical" href="https://jhyukstin.github.io/projects/overdawn.html">
@@ -12,22 +12,20 @@
   <meta property="og:url" content="https://jhyukstin.github.io/projects/overdawn.html">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/Overdawn-cover-project.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#c8102e">
-  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body style="--field:#c8102e;--on:#ffffff">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="../index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="../projects.html">Work</a>
-      <a href="../about.html">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
+<header class="bar">
+  <nav class="glass bar__pill" aria-label="Main">
+    <a class="bar__name" href="../index.html"><span>Jaehyuk Choi</span><span aria-hidden="true">Home</span></a>
+    <a href="../projects.html">Work</a>
+    <a href="../about.html">About</a>
+    <a href="#contact">Contact</a>
+    
+  </nav>
 </header>
 <main id="main">
 <div class="game">
@@ -36,18 +34,18 @@
     <p class="game__line">A 2.5D bullet-time, bullet-hell shooter set in the dying city of Andrean.</p>
     <div class="actions">
       <a class="button" href="https://store.steampowered.com/app/3519070/Overdawn/" target="_blank" rel="noopener">Steam</a>
-      <a class="quiet" href="https://www.youtube.com/watch?v=E7KgVHyf0ak" target="_blank" rel="noopener">Trailer</a>
+      <a class="more" href="https://www.youtube.com/watch?v=E7KgVHyf0ak" target="_blank" rel="noopener">Trailer</a>
     </div>
   </div>
 </div>
 <div class="game__media"><div class="wrap"><div class="game__frame"><div class="video">
   <a class="video__play" href="https://www.youtube.com/watch?v=0BTbBMqadKg" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/0BTbBMqadKg?rel=0&amp;autoplay=1" data-title="Overdawn — project video">
     <img src="../assets/images/web/Overdawn-cover-project-png-1280.webp" srcset="../assets/images/web/Overdawn-cover-project-png-640.webp 640w, ../assets/images/web/Overdawn-cover-project-png-1280.webp 1280w, ../assets/images/web/Overdawn-cover-project-png-1920.webp 1920w" sizes="(min-width: 1240px) 1160px, 94vw" alt="" width="1920" height="1080" loading="lazy" decoding="async">
-    <span class="video__button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg><span>Play video</span></span>
+    <span class="glass video__button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg><span>Play video</span></span>
     <span class="visually-hidden">Overdawn — project video</span>
   </a>
 </div></div></div></div>
-<div class="wrap summary">
+<div class="wrap"><div class="card summary">
   <dl class="spec">
     <div><dt>Role</dt><dd>Lead Designer, Co-Founder, Lead Usability</dd></div>
     <div><dt>Team</dt><dd>Overdawn Studio</dd></div>
@@ -65,10 +63,10 @@
     </ul>
     
   </div>
-</div>
+</div></div>
 <div class="wrap writeup">
   <h2>What I did</h2>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>Level Design</h3>
     
@@ -84,7 +82,7 @@
 </div>
   </div>
 </section>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>Combat Design</h3>
     
@@ -102,7 +100,7 @@
     </ul>
   </div>
 </section>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>Character Design</h3>
     
@@ -121,7 +119,7 @@
     </ul>
   </div>
 </section>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>System Design</h3>
     
@@ -140,7 +138,7 @@
     </ul>
   </div>
 </section>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>Lead Usability</h3>
     
@@ -155,7 +153,7 @@
 </div>
   </div>
 </section>
-<section class="split">
+<section class="card split">
   <div class="split__head">
     <h3>UI and UX</h3>
     
@@ -178,10 +176,10 @@
   <a href="../projects/thang.html" style="--field:#9adcf7;--on:#17131c"><span>Next game</span><strong>THANG!</strong></a>
 </nav>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
+<footer class="contact" id="contact">
   <div class="wrap">
-    <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
+    <h2>Have something in mind?<br>Let’s talk.</h2>
+    <p><a class="button" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></p>
     <ul class="contact__links">
       <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
@@ -202,5 +200,6 @@ document.addEventListener('click', function (event) {
   link.replaceWith(frame);
 });
 </script>
+<script src="../assets/js/glass.js" defer></script>
 </body>
 </html>

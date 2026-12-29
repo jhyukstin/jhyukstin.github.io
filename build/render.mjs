@@ -9,8 +9,8 @@ import { lettering } from './lib/color.mjs';
 
 /* ------------------------------------------------------------------ pieces */
 
-/** The site's own colour, used on the homepage, the contact band and the 404. */
-const HOUSE = '#e5233f';
+/** Marks the visitor's own score. */
+const HOUSE = '#ff375f';
 
 /** Paints a band in `color` with lettering that is readable on it. */
 const field = (color) => `style="--field:${esc(color)};--on:${lettering(color)}"`;
@@ -55,7 +55,7 @@ function youtubeEmbed(media, base) {
     `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`
   )}" data-title="${esc(label)}">
     ${poster}
-    <span class="video__button">${PLAY_ICON}<span>Play video</span></span>
+    <span class="glass video__button">${PLAY_ICON}<span>Play video</span></span>
     <span class="visually-hidden">${esc(label)}</span>
   </a>
 </div>`;
@@ -117,16 +117,14 @@ document.addEventListener('click', function (event) {
 function header(profile, base, current) {
   const link = (href, label, id) =>
     `<a href="${escUrl(base + href)}"${current === id ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
-  return `<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="${escUrl(base + 'index.html')}">${esc(profile.name)}</a>
-    <nav aria-label="Main">
-      ${link('projects.html', 'Work', 'work')}
-      ${link('about.html', 'About', 'about')}
-      <a href="#contact">Contact</a>
-      ${profile.resumeHref ? `<a href="${escUrl(base + profile.resumeHref)}" target="_blank" rel="noopener">Résumé</a>` : ''}
-    </nav>
-  </div>
+  return `<header class="bar">
+  <nav class="glass bar__pill" aria-label="Main">
+    <a class="bar__name" href="${escUrl(base + 'index.html')}"${current === 'home' ? ' aria-current="page"' : ''}><span>${esc(profile.name)}</span><span aria-hidden="true">Home</span></a>
+    ${link('projects.html', 'Work', 'work')}
+    ${link('about.html', 'About', 'about')}
+    <a href="#contact">Contact</a>
+    ${profile.resumeHref ? `<a href="${escUrl(base + profile.resumeHref)}" target="_blank" rel="noopener">Résumé</a>` : ''}
+  </nav>
 </header>`;
 }
 
@@ -135,11 +133,11 @@ function contact(profile, base) {
     ...(profile.resumeHref ? [{ label: 'Résumé', href: base + profile.resumeHref }] : []),
     ...profile.social.filter((s) => s.href),
   ];
-  const headline = [].concat(profile.contactHeadline || `Get in touch with ${profile.name}.`).join(' ');
-  return `<footer class="contact" id="contact" ${field(HOUSE)}>
+  const headline = [].concat(profile.contactHeadline || `Get in touch with ${profile.name}.`);
+  return `<footer class="contact" id="contact">
   <div class="wrap">
-    <h2>${esc(headline)}</h2>
-    <a class="contact__email" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>
+    <h2>${headline.map(esc).join('<br>')}</h2>
+    <p><a class="button" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></p>
     <ul class="contact__links">
 ${list(links, (l) => `      <li><a href="${escUrl(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`)}
     </ul>
@@ -156,13 +154,14 @@ export function layout({ profile, base, current, title, description, path, main,
   const og = ogImage || profile.socialPreview;
   const scripts = [
     main.includes('class="video__play"') ? VIDEO_SCRIPT : '',
+    `<script src="${escUrl(base + 'assets/js/glass.js')}" defer></script>`,
     main.includes('data-arena') ? `<script src="${escUrl(base + 'assets/js/survive.js')}" defer></script>` : '',
   ].filter(Boolean);
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${escUrl(canonical)}">
@@ -172,8 +171,8 @@ export function layout({ profile, base, current, title, description, path, main,
   <meta property="og:url" content="${escUrl(canonical)}">
   ${og ? `<meta property="og:image" content="${escUrl(`${site}/${og}`)}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="${esc(color || '#ffffff')}">
-  <link rel="preload" href="${escUrl(base + 'assets/fonts/geist.woff2')}" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="${home ? '#070a1c' : '#f5f5f7'}">
+  <link rel="preload" href="${escUrl(base + 'assets/fonts/inter.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${escUrl(base + 'assets/css/site.css')}">
 </head>
 <body${home ? ' class="home"' : ''}${color ? ` ${field(color)}` : ''}>
@@ -211,92 +210,79 @@ ${list(items, (item) => {
 }
 
 /**
- * A featured project on the homepage: a full-bleed block in the game's colour.
- * The link sits on the title and is stretched over the block in CSS, so the
- * whole block is clickable without nesting links. Awards are left out because
- * the scoreboard right above already lists them.
+ * A featured project: its artwork, with what matters on a pane of glass over
+ * the lower edge. The link sits on the title and is stretched over the whole
+ * card in CSS, so nothing nests inside a link.
  */
 function tile(project, base, { wide = false, first = false } = {}) {
   const media = project.cardImage || project.hero || project.thumbnail;
   return `<article class="tile${wide ? ' tile--wide' : ''}" ${field(project.color)}>
-  <div class="tile__art">${image(media, base, {
-    lazy: !first,
-    sizes: wide ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 900px) 50vw, 100vw',
-  })}</div>
-  <div class="tile__text">
-    <h3><a href="${escUrl(base + project.url)}">${esc(project.title)}</a></h3>
-    ${project.badge ? `<p class="tile__state">${esc(project.badge)}</p>` : ''}
-    <p class="tile__line">${esc(project.subtitle || project.summary || '')}</p>
-    <dl class="tile__facts">
-      <div><dt>My role</dt><dd>${esc((project.roles || []).join(', '))}</dd></div>
-      ${madeWith(project) ? `<div><dt>Made with</dt><dd>${esc(madeWith(project))}</dd></div>` : ''}
-    </dl>
-    ${highlights(project, { linked: false, awards: false })}
+  ${image(media, base, { lazy: !first, sizes: wide ? '(min-width: 1200px) 1150px, 94vw' : '(min-width: 900px) 48vw, 94vw' })}
+  <div class="glass tile__pane">
+    <div>
+      <h3><a href="${escUrl(base + project.url)}">${esc(project.title)}</a></h3>
+      <p>${esc(project.subtitle || project.summary || '')}</p>
+      <p class="tile__role">${esc([(project.roles || []).join(', '), project.badge].filter(Boolean).join('. '))}</p>
+    </div>
+    <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </div>
 </article>`;
 }
 
-/** A compact row: picture, what the game is, what I did on it. */
+/** A row in the style of an app list: icon, what it is, and a way in. */
 function row(project, base) {
-  const media = project.cardImage || project.hero || project.thumbnail;
-  // Squarer artwork is shown whole on the game's colour instead of cropped.
-  const whole = media?.width && media.width / media.height < 1.5;
+  const media = project.icon || project.thumbnail || project.hero;
+  const whole = media?.width && media.height < 200; // a small logo is shown whole
   return `<li class="row" ${field(project.color)}>
-  <div class="row__art${whole ? ' row__art--whole' : ''}">${media?.src ? image(media, base, { sizes: '(min-width: 760px) 260px, 40vw' }) : ''}</div>
+  <div class="row__icon${whole ? ' row__icon--whole' : ''}">${media?.src ? image({ ...media, alt: '' }, base, { sizes: '96px' }) : ''}</div>
   <div class="row__text">
     <h3><a href="${escUrl(base + project.url)}">${esc(project.title)}</a></h3>
-    <p>${esc(project.subtitle || project.summary || '')}</p>
+    <p>${esc(project.summary || project.subtitle || '')}</p>
+    <p class="row__role">${esc([(project.roles || []).join(', '), project.badge].filter(Boolean).join('. '))}</p>
   </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>${esc((project.roles || []).join(', '))}</dd></div>
-    ${madeWith(project) ? `<div><dt>Made with</dt><dd>${esc(madeWith(project))}</dd></div>` : ''}
-    ${project.badge ? `<div><dt>Status</dt><dd>${esc(project.badge)}</dd></div>` : ''}
-  </dl>
+  <span class="row__go" aria-hidden="true">View</span>
 </li>`;
 }
 
 /* -------------------------------------------------------------------- home */
 
 /**
- * The first screen is a playable arena. Everything a visitor needs to read is
- * plain HTML, so it is complete before (and without) the game script.
+ * The first screen is a playable arena over the wallpaper. Everything a visitor
+ * needs to read is plain HTML, so it is complete without the game script.
  */
-function arena(profile) {
-  const lines = profile.name.trim().split(/\s+/);
+function arena(profile, base) {
   return `<section class="arena" data-arena aria-label="Introduction and mini-game">
-  <h1 class="arena__name">${lines.map((l) => `<span>${esc(l)}</span>`).join(' ')}</h1>
+  <img class="arena__wall" src="${base}assets/images/wall/wall-2880.webp" srcset="${base}assets/images/wall/wall-1440.webp 1440w, ${base}assets/images/wall/wall-2880.webp 2880w" sizes="max(100vw, 160svh)" width="2880" height="1800" alt="" fetchpriority="high">
+  <div class="arena__center">
+    <h1 class="arena__name">${esc(profile.name)}</h1>
+    <div class="arena__panel" data-intro>
+      <p class="arena__title">${esc(profile.title)}</p>
+      <p class="arena__say">${esc(profile.heroLine || profile.intro)}</p>
+      <button class="glass pill js-only" type="button" data-play>${SMALL_PLAY}Survive 20s</button>
+    </div>
+    <div class="arena__panel" data-result hidden>
+      <p class="arena__title" data-result-title tabindex="-1" aria-live="polite"></p>
+      <p class="arena__say" data-result-best></p>
+      <button class="glass pill" type="button" data-play>${SMALL_PLAY}Play again</button>
+    </div>
+  </div>
   <canvas tabindex="-1" role="img" aria-label="Survive 20 seconds. Move with the mouse or arrow keys. Hold the mouse button or space to slow time. Press Escape to stop."></canvas>
-  <div class="wrap arena__panel" data-intro>
-    <p class="arena__title">${esc(profile.title)}</p>
-    <p class="arena__say">${esc(profile.heroLine || profile.intro)}</p>
-    <div class="actions">
-      <button class="button button--small js-only" type="button" data-play>${SMALL_PLAY}Survive 20s</button>
-    </div>
-  </div>
-  <div class="wrap arena__panel" data-result hidden>
-    <p class="arena__title" data-result-title tabindex="-1" aria-live="polite"></p>
-    <p class="arena__say" data-result-best></p>
-    <div class="actions">
-      <button class="button button--small" type="button" data-play>${SMALL_PLAY}Play again</button>
-    </div>
-    <p class="arena__how">Slowing time is borrowed from <a href="projects/overdawn.html">Overdawn</a>, our bullet-hell shooter.</p>
-  </div>
-  <p class="arena__clock" data-clock aria-hidden="true">20.0</p>
-  <div class="arena__bar" aria-hidden="true"><span data-bar></span></div>
-  <button class="arena__slow" type="button" data-slow>Slow time</button>
-  <button class="arena__quit" type="button" data-quit>Quit</button>
+${scoreboard(profile, base)}
+  <div class="island" aria-hidden="true"><span class="island__clock" data-clock>20.0</span><span class="island__bar"><span data-bar></span></span></div>
+  <button class="glass pill arena__slow" type="button" data-slow>Slow time</button>
+  <button class="glass pill arena__quit" type="button" data-quit>Quit</button>
 </section>`;
 }
 
 /** The dot beside a result takes the colour of the medal, when there is one. */
 const MEDALS = [
-  [/gold|winner|champion/i, '#d9a400'],
-  [/silver|runner/i, '#9aa3b2'],
-  [/bronze/i, '#b8713a'],
+  [/gold|winner|champion/i, '#ffd60a'],
+  [/silver|runner/i, '#d1d5de'],
+  [/bronze/i, '#e39a63'],
 ];
-const medal = (text) => MEDALS.find(([word]) => word.test(text))?.[1] || '#17131c';
+const medal = (text) => MEDALS.find(([word]) => word.test(text))?.[1] || '#ffffff';
 
-/** One slim line under the first screen: awards, Overwatch, the visitor's best run. */
+/** Widgets on the first screen: awards, Overwatch, the visitor's best run. */
 function scoreboard(profile, base) {
   const awards = (profile.awards || []).map((a) => ({
     where: [a.name, a.year].filter(Boolean).join(' '),
@@ -314,17 +300,18 @@ function scoreboard(profile, base) {
           where: ow.updated && rank ? `Overwatch, ${ow.updated}` : 'Overwatch',
           result: rank || ow.note,
           more: esc((rank ? [ow.note, ow.hours] : [ow.hours]).filter(Boolean).join(', ')),
-          dot: '#f58a07',
+          dot: '#ff9f0a',
         },
       ]
     : [];
-  return `<section class="scores" aria-labelledby="scores-heading">
-  <h2 class="visually-hidden" id="scores-heading">Scoreboard</h2>
-  <ul class="wrap">
-${list([...awards, ...overwatch], (r) => `    <li style="--dot:${r.dot}"><p class="scores__where">${esc(r.where)}</p><p class="scores__result">${esc(r.result)}</p><p class="scores__more">${r.more}</p></li>`)}
-    <li class="js-only" style="--dot:${HOUSE}"><p class="scores__where">Survive 20s</p><p class="scores__result" data-best>Your turn</p><p class="scores__more">Your best run</p></li>
-  </ul>
-</section>`;
+  const widget = (r, extra = '', best = '') => `      <li class="glass widget${extra}" style="--dot:${r.dot}"><p class="widget__where">${esc(r.where)}</p><p class="widget__result"${best}>${esc(r.result)}</p><p class="widget__more">${r.more}</p></li>`;
+  return `  <div class="widgets">
+    <h2 class="visually-hidden">Scoreboard</h2>
+    <ul>
+${list([...awards, ...overwatch], (r) => widget(r))}
+${widget({ where: 'Survive 20s', result: 'Your turn', more: 'Your best run', dot: HOUSE }, ' js-only', ' data-best')}
+    </ul>
+  </div>`;
 }
 
 function education(profile) {
@@ -342,32 +329,29 @@ export function homePage(ctx) {
   const rest = projects.filter((p) => !featured.includes(p));
 
   const main = join([
-    arena(profile),
-    scoreboard(profile, base),
+    arena(profile, base),
     featured.length &&
-      `<section id="work" aria-labelledby="work-heading">
-  <h2 class="visually-hidden" id="work-heading">Selected work</h2>
+      `<section class="wrap band" aria-labelledby="work-heading">
+  <h2 id="work-heading">Selected work</h2>
   <div class="tiles">
 ${list(featured, (p, i) => tile(p, base, { wide: i < 2, first: i === 0 }))}
   </div>
 </section>`,
     rest.length &&
-      `<section class="band band--last" aria-labelledby="more-heading">
-  <div class="wrap">
-    <h2 id="more-heading">More projects</h2>
-    <ul class="rows">
+      `<section class="wrap band" aria-labelledby="more-heading">
+  <h2 id="more-heading">More projects</h2>
+  <ul class="rows">
 ${list(rest, (p) => row(p, base))}
-    </ul>
-  </div>
+  </ul>
 </section>`,
-    `<section class="band band--tint" aria-labelledby="about-heading">
-  <div class="wrap me">
+    `<section class="wrap band" aria-labelledby="about-heading">
+  <div class="card me">
     ${profile.photo?.src ? `<div class="me__photo">${image(profile.photo, base, { sizes: '220px' })}</div>` : ''}
-    <div class="me__text">
+    <div>
       <h2 id="about-heading">About me</h2>
       <p class="lead">${esc(profile.bio || profile.intro)}</p>
       ${education(profile)}
-      <p><a href="${escUrl(base + 'about.html')}">Experience, skills and publications</a></p>
+      <p><a class="more" href="${escUrl(base + 'about.html')}">Experience, skills and publications</a></p>
     </div>
   </div>
 </section>`,
@@ -381,7 +365,6 @@ ${list(rest, (p) => row(p, base))}
     description: profile.intro,
     path: 'index.html',
     main,
-    color: HOUSE,
     home: true,
   });
 }
@@ -435,7 +418,7 @@ function publications(profile) {
             <h4>${p.doi ? `<a href="${escUrl(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h4>
             <p>${esc([p.authors, p.venue, p.details].filter(Boolean).join('. '))}</p>
           </li>`;
-  return `<section class="wrap split" aria-labelledby="papers-heading">
+  return `<section class="card split" aria-labelledby="papers-heading">
   <h2 id="papers-heading">Publications</h2>
   <div>
 ${list(
@@ -470,17 +453,18 @@ ${list(profile.about, (p) => `    <p class="lead">${esc(p)}</p>`)}
   </div>
   ${profile.photo?.src ? `<div class="me__photo">${image(profile.photo, base, { lazy: false, sizes: '300px' })}</div>` : ''}
 </div>`,
-    `<section class="wrap split" aria-labelledby="exp-heading">
+    '<div class="wrap cards">',
+    `<section class="card split" aria-labelledby="exp-heading">
   <h2 id="exp-heading">Experience</h2>
   ${pairs(profile.experience.map((e) => [e.org, e.role]))}
 </section>`,
     profile.education?.length &&
-      `<section class="wrap split" aria-labelledby="edu-heading">
+      `<section class="card split" aria-labelledby="edu-heading">
   <h2 id="edu-heading">Education</h2>
   <div>${education(profile)}</div>
 </section>`,
     profile.awards?.length &&
-      `<section class="wrap split" aria-labelledby="awards-heading">
+      `<section class="card split" aria-labelledby="awards-heading">
   <h2 id="awards-heading">Awards</h2>
   ${pairs(
     profile.awards.map((a) => [
@@ -489,7 +473,7 @@ ${list(profile.about, (p) => `    <p class="lead">${esc(p)}</p>`)}
     ])
   )}
 </section>`,
-    `<section class="wrap split" aria-labelledby="skills-heading">
+    `<section class="card split" aria-labelledby="skills-heading">
   <h2 id="skills-heading">Skills and interests</h2>
   ${pairs([
     ['Tools', profile.skills.join(', ')],
@@ -498,6 +482,7 @@ ${list(profile.about, (p) => `    <p class="lead">${esc(p)}</p>`)}
   ])}
 </section>`,
     publications(profile),
+    '</div>',
   ]);
 
   return layout({
@@ -638,7 +623,7 @@ function block(section, base) {
     : '';
   const media = mediaGrid(section.media, base);
   const prose = text && `<div class="prose">\n${text}\n</div>`;
-  return `<section class="split">
+  return `<section class="card split">
   <div class="split__head">
     <h3>${esc(section.title)}</h3>
     ${section.subtitle ? `<p>${esc(section.subtitle)}</p>` : ''}
@@ -667,7 +652,7 @@ export function projectPage(ctx, project, prev, next) {
       project.links?.length
         ? `<div class="actions">\n${list(
             project.links,
-            (l) => `      <a class="${l.primary ? 'button' : 'quiet'}" href="${escUrl(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
+            (l) => `      <a class="${l.primary ? 'button' : 'more'}" href="${escUrl(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
           )}\n    </div>`
         : ''
     }
@@ -675,14 +660,14 @@ export function projectPage(ctx, project, prev, next) {
 </div>
 ${primary ? `<div class="game__media"><div class="wrap"><div class="game__frame"${small ? ` style="max-width:${small}px"` : ''}>${primary}</div></div></div>` : ''}`,
 
-    `<div class="wrap summary${story ? '' : ' summary--facts'}">
+    `<div class="wrap"><div class="card summary${story ? '' : ' summary--facts'}">
   ${specList(project)}
   <div class="summary__text"${story ? '' : ' hidden'}>
 ${list(project.overview, (p) => `    <p>${esc(p)}</p>`)}
     ${highlights(project)}
     ${project.highlights?.length ? '' : list(project.outcomes, (o) => `<p>${esc(o)}</p>`)}
   </div>
-</div>`,
+</div></div>`,
 
     project.showcase?.length && `<div class="wrap writeup">
 ${list(project.showcase, (s) => block(s, base))}
@@ -726,7 +711,7 @@ ${join(
   [
     prev && ['Previous game', prev],
     next && ['Next game', next],
-    !next && ['', { title: 'All work', url: 'projects.html', color: '#17131c' }],
+    !next && ['', { title: 'All work', url: 'projects.html', color: '#1d1d1f' }],
   ].filter(Boolean).map(
     ([label, p]) => `  <a href="${escUrl(base + p.url)}" ${field(p.color)}>${label ? `<span>${label}</span>` : ''}<strong>${esc(p.title)}</strong></a>`
   )
@@ -763,7 +748,7 @@ export function notFoundPage(ctx) {
     main: `<div class="wrap opening">
   <h1>Page not found</h1>
   <p class="lead">This address has moved or never existed. Everything I have made is on the work page.</p>
-  <div class="actions"><a class="button" href="/projects.html">See my work</a><a class="quiet" href="/">Go to the homepage</a></div>
+  <div class="actions"><a class="button" href="/projects.html">See my work</a><a class="more" href="/">Go to the homepage</a></div>
 </div>`,
   });
 }

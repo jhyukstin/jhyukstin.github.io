@@ -24,7 +24,7 @@ export default {
   },
 
   thumbnail: { src: 'assets/images/7th-patient-cover.png', alt: 'The 7th Patient key art' },
-  hero: { src: 'assets/images/7th-patient-project-cover.png', alt: 'The 7th Patient cover art' },
+  hero: { src: 'assets/images/7th-patient-project-cover.png', alt: 'The 7th Patient cover art', focus: 'right top' },
 
   overview: [
     'The Human-Centered AI Lab conducts research in the area of human-AI collaborative problem-solving, AI ethics and society, AI education and AI for education, trust between human and AI, and persuasive AI (Dr. Ning Wang).',

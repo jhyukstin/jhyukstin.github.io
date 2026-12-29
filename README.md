@@ -543,14 +543,18 @@ otherwise the published HTML won't match your content files.
 
 ## Changing the look
 
-- **The house colours** are at the top of `assets/css/site.css`: `--red`, `--ink`,
-  `--soft` (supporting text), `--line` and `--tint`. The red is also `HOUSE` in
-  `build/render.mjs`, which paints the first screen and the contact band.
-- **Each game's colour** is `color` in its content file. The build picks black or
-  white lettering for it and warns you if neither is easy to read.
-- **Type** is one font, Geist, served from `assets/fonts/` (open source, licence in
-  `OFL.txt`). There are six sizes, `--small` to `--hero`, at the top of
-  `site.css`. Reuse them instead of adding a new size.
+This branch is the liquid glass edition.
+
+- **Glass.** Give any element the class `glass` and it becomes a pane: it bends
+  what is behind it and gets a rim of light that follows the pointer. The bending
+  is in `assets/js/glass.js` and runs in Chrome, Edge and other Chromium browsers.
+  Safari and Firefox show a clear blur instead. Set `--tint` on the element to
+  make the glass lighter or darker.
+- **Wallpaper.** `assets/images/wall/`, drawn by `build/draw-wallpaper.py`.
+- **Colours and type** are at the top of `assets/css/site.css`: six text sizes,
+  `--small` to `--hero`, and one font. Apple devices use their system font and
+  everything else uses Inter from `assets/fonts/` (licence in `OFL.txt`).
+- **Each game's colour** is `color` in its content file.
 
 ## Repository layout
 
@@ -567,6 +571,8 @@ assets/
   images/                   all screenshots and key art (originals)
   images/web/               light copies made by `npm run images`
   js/survive.js             the 20-second game
+  js/glass.js               the liquid glass
+  images/wall/              the homepage wallpaper
   fonts/                    the typeface
   resume/                   put your resume PDF here
 

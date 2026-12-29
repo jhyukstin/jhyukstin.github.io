@@ -22,7 +22,6 @@
     shotEveryEnd: 0.1, // at the last second
   };
 
-  var INK = '#17131c';
   var WHITE = '#ffffff';
   var BEST_KEY = 'survive-best';
 
@@ -152,6 +151,7 @@
   if (!arena) return;
   var canvas = arena.querySelector('canvas');
   var ctx = canvas.getContext('2d');
+  var wall = arena.querySelector('img');
   var intro = arena.querySelector('[data-intro]');
   var result = arena.querySelector('[data-result]');
   var resultTitle = arena.querySelector('[data-result-title]');
@@ -189,14 +189,19 @@
     if (bestCell && best > 0) bestCell.textContent = seconds(best) + ' seconds';
   }
 
-  /** Tells whether a bullet would sit on the words in `panel`. */
+  /** Tells whether a bullet would sit on the name or the words in `panel`. */
   function behind(panel) {
     var edge = arena.getBoundingClientRect();
-    var words = panel.getBoundingClientRect();
-    var top = words.top - edge.top - 40;
-    var right = words.left - edge.left + 640;
+    var boxes = [arena.querySelector('h1')].concat(Array.prototype.slice.call(panel.children)).map(function (el) {
+      return el.getBoundingClientRect();
+    });
     return function (b) {
-      return b.x < right && b.y > top;
+      return boxes.some(function (box) {
+        return (
+          b.x > box.left - edge.left - 36 && b.x < box.right - edge.left + 36 &&
+          b.y > box.top - edge.top - 22 && b.y < box.bottom - edge.top + 22
+        );
+      });
     };
   }
 
@@ -223,7 +228,7 @@
   }
   /** Where the player waits: clear of the words. */
   function homePoint() {
-    return width > 760 ? { x: width * 0.74, y: height * 0.5 } : { x: width * 0.78, y: height * 0.3 };
+    return width > 760 ? { x: width * 0.87, y: height * 0.36 } : { x: width * 0.8, y: height * 0.17 };
   }
 
   function resize() {
@@ -246,19 +251,76 @@
     }
   }
 
-  function bullet(b, size, tail, color) {
-    ctx.strokeStyle = color;
-    ctx.globalAlpha = 0.45;
-    ctx.lineWidth = size * 1.3;
+  function droplet(b, size, tail) {
+    ctx.strokeStyle = WHITE;
+    ctx.globalAlpha = 0.38;
+    ctx.lineWidth = size * 1.4;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(b.x, b.y);
     ctx.lineTo(b.x - b.vx * tail, b.y - b.vy * tail);
     ctx.stroke();
     ctx.globalAlpha = 1;
-    ctx.fillStyle = color;
+    ctx.fillStyle = 'rgba(8, 10, 28, 0.35)';
+    ctx.beginPath();
+    ctx.arc(b.x, b.y + 1.5, size + 1.2, 0, 6.2832);
+    ctx.fill();
+    ctx.fillStyle = WHITE;
     ctx.beginPath();
     ctx.arc(b.x, b.y, size, 0, 6.2832);
+    ctx.fill();
+  }
+
+  /**
+   * You are a glass ball. Like a real one it shows the scene behind it small and
+   * upside down. The solid dot in the middle is the part that can be hit.
+   */
+  function ball(me, core) {
+    var r = core + 13;
+    ctx.save();
+    ctx.shadowColor = 'rgba(4, 6, 20, 0.45)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = 'rgba(20, 24, 60, 0.9)';
+    ctx.beginPath();
+    ctx.arc(me.x, me.y, r, 0, 6.2832);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(me.x, me.y, r, 0, 6.2832);
+    ctx.clip();
+    if (wall && wall.complete && wall.naturalWidth) {
+      // The wallpaper covers the arena, so find the patch behind the ball.
+      var scale = Math.max(width / wall.naturalWidth, height / wall.naturalHeight);
+      var left = (width - wall.naturalWidth * scale) / 2;
+      var top = height - wall.naturalHeight * scale;
+      var view = 7; // how much wider than itself the ball can see
+      var side = (2 * r * view) / scale;
+      var sx = Math.max(0, Math.min(wall.naturalWidth - side, (me.x - left) / scale - side / 2));
+      var sy = Math.max(0, Math.min(wall.naturalHeight - side, (me.y - top) / scale - side / 2));
+      ctx.translate(me.x, me.y);
+      ctx.rotate(Math.PI);
+      ctx.drawImage(wall, sx, sy, side, side, -r, -r, 2 * r, 2 * r);
+      ctx.rotate(-Math.PI);
+      ctx.translate(-me.x, -me.y);
+    }
+    var shade = ctx.createRadialGradient(me.x, me.y, r * 0.35, me.x, me.y, r);
+    shade.addColorStop(0, 'rgba(255, 255, 255, 0.04)');
+    shade.addColorStop(0.72, 'rgba(255, 255, 255, 0.10)');
+    shade.addColorStop(1, 'rgba(255, 255, 255, 0.62)');
+    ctx.fillStyle = shade;
+    ctx.fillRect(me.x - r, me.y - r, 2 * r, 2 * r);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.beginPath();
+    ctx.ellipse(me.x - r * 0.38, me.y - r * 0.52, r * 0.3, r * 0.15, -0.6, 0, 6.2832);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = WHITE;
+    ctx.beginPath();
+    ctx.arc(me.x, me.y, core * 0.62, 0, 6.2832);
     ctx.fill();
   }
 
@@ -269,24 +331,8 @@
     // After a run the last moment stays frozen on screen.
     var list = world ? world.bullets : idle;
     var tail = slowed ? 0.24 : playing ? 0.06 : 0.16;
-    for (var i = 0; i < list.length; i += 1) bullet(list[i], 5.5 * Math.max(0.8, unit), tail, WHITE);
-
-    var me = world ? world.player : homePoint();
-    var r = 7 * Math.max(0.85, unit);
-    ctx.fillStyle = slowed ? WHITE : INK;
-    ctx.beginPath();
-    ctx.arc(me.x, me.y, r, 0, 6.2832);
-    ctx.fill();
-    ctx.strokeStyle = slowed ? WHITE : INK;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.arc(me.x, me.y, r + 9, 0, 6.2832);
-    ctx.stroke();
-    if (!world) {
-      ctx.font = '400 16px Geist, system-ui, sans-serif';
-      ctx.fillStyle = WHITE;
-      ctx.fillText('You', me.x + r + 18, me.y + 5);
-    }
+    for (var i = 0; i < list.length; i += 1) droplet(list[i], 5 * Math.max(0.8, unit), tail);
+    ball(world ? world.player : homePoint(), 7 * Math.max(0.85, unit));
   }
 
   function tick(now) {
@@ -480,7 +526,11 @@
     run();
   }).observe(arena);
   still.addEventListener('change', run);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  if (wall && !wall.complete) wall.addEventListener('load', draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+    if (!playing && !world) scatter();
+    draw();
+  });
   arena.classList.add('is-ready');
   showBest();
   resize();
