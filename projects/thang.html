@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>THANG! by Jaehyuk Choi</title>
   <meta name="description" content="Freeze your friends solid, carry them to the oven, and bake them into popsicle weapons — a chaotic free-for-all party shooter set in a frozen town at the edge of the world.">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="canonical" href="https://jhyukstin.github.io/projects/thang.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="THANG! by Jaehyuk Choi">
@@ -12,25 +13,20 @@
   <meta property="og:url" content="https://jhyukstin.github.io/projects/thang.html">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/thang-poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#9adcf7">
-  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css">
+  <meta name="theme-color" content="#0000aa">
+  <link rel="preload" href="../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
 </head>
-<body style="--field:#9adcf7;--on:#17131c">
+<body class="inner" style="--field:#9adcf7;--on:#17131c">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="../index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="../projects.html">Work</a>
-      <a href="../about.html">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
+<header class="line">
+  <a class="line__name" href="../index.html">Jaehyuk Choi</a>
+  <nav aria-label="Main"><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+  <p class="line__time js-only">Online <span data-online>00:00</span></p>
 </header>
 <main id="main">
-<div class="game">
+<div class="page" style="--field:#9adcf7;--on:#17131c"><div class="wrap"><p class="where"><span>THANG!</span><span>2 of 9</span></p></div><div class="game">
   <div class="wrap">
     <h1>THANG!</h1>
     <p class="game__line">Freeze your friends solid, carry them to the oven, and bake them into popsicle weapons — a chaotic free-for-all party shooter set in a frozen town at the edge of the world.</p>
@@ -189,19 +185,19 @@
 <nav class="pager" aria-label="More projects">
   <a href="../projects/overdawn.html" style="--field:#c8102e;--on:#ffffff"><span>Previous game</span><strong>Overdawn</strong></a>
   <a href="../projects/100-day-siege.html" style="--field:#174a63;--on:#ffffff"><span>Next game</span><strong>100 Day Siege</strong></a>
-</nav>
+</nav></div>
+<script type="application/json" data-pages>["projects/overdawn.html","projects/thang.html","projects/100-day-siege.html","projects/7th-patient.html","projects/move-move-melon.html","projects/vessel.html","projects/duoq.html","projects/aria.html","projects/soft-things-hit-hard.html"]</script>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
-  <div class="wrap">
-    <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
-    <ul class="contact__links">
-      <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-    <p class="contact__legal">© 2026 Jaehyuk Choi</p>
-  </div>
-</footer>
+<footer class="wrap foot" id="contact"><div class="frame-box"><h2 class="frame-box__title">Contact</h2><p class="big">Have something in mind? Let’s talk.</p>
+  <p><a class="mail" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></p>
+  <p class="contact__links"><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></p></div></footer>
+<form class="ask js-only" data-ask data-base="../" autocomplete="off">
+  <label for="ask">Type a number, or M for the menu <span aria-hidden="true">&gt;</span></label>
+  <span class="ask__field"><input id="ask" type="text" maxlength="24" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"></span>
+  <span class="ask__note" data-ask-note role="status"></span>
+  <a class="ask__menu" href="../index.html" data-menu>Menu</a>
+</form>
 <script>
 document.addEventListener('click', function (event) {
   var link = event.target.closest('.video__play');
@@ -215,5 +211,7 @@ document.addEventListener('click', function (event) {
   link.replaceWith(frame);
 });
 </script>
+<script src="../assets/js/skin.js" defer></script>
+<script src="../assets/js/online.js" defer></script>
 </body>
 </html>
