@@ -144,8 +144,7 @@ export function layout({ profile, base, current, title, description, path, main,
   ${og ? `<meta property="og:image" content="${escUrl(`${site}/${og}`)}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="${esc(theme.color)}">
-  ${theme.fonts.map((f) => `<link rel="preload" href="${escUrl(base + f)}" as="font" type="font/woff2" crossorigin>`).join('
-  ')}
+  ${theme.fonts.map((f) => `<link rel="preload" href="${escUrl(base + f)}" as="font" type="font/woff2" crossorigin>`).join('\n  ')}
   <link rel="stylesheet" href="${escUrl(base + 'assets/css/base.css')}">
   <link rel="stylesheet" href="${escUrl(base + 'assets/css/theme.css')}">
 </head>
