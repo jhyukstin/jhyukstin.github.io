@@ -119,7 +119,7 @@ document.addEventListener('click', function (event) {
 
 /* ------------------------------------------------------------------ layout */
 
-export function layout({ profile, base, current, title, description, path, main, ogImage, color, home = false, project = null }) {
+export function layout({ profile, base, current, title, description, path, main, ogImage, color, home = false, project = null, projects = [] }) {
   const site = profile.siteUrl.replace(/\/$/, '');
   const canonical = `${site}/${path}`.replace(/\/index\.html$/, '/');
   const og = ogImage || profile.socialPreview;
@@ -152,7 +152,7 @@ export function layout({ profile, base, current, title, description, path, main,
 <a class="skip" href="#main">Skip to content</a>
 ${theme.header({ profile, base, current }, h)}
 <main id="main">
-${!home && theme.frame ? theme.frame({ main, title: title.split(' by ')[0], profile, base, current, project }, h) : main}
+${!home && theme.frame ? theme.frame({ main, title: title.split(' by ')[0], profile, base, current, project, projects }, h) : main}
 </main>
 ${theme.footer({ profile, base, home, links: contactLinks(profile, base) }, h)}
 ${scripts.join('\n')}
@@ -252,6 +252,7 @@ export function homePage(ctx) {
   const featured = projects.filter((p) => p.featured && p.hasPage !== false);
   const rest = projects.filter((p) => !featured.includes(p));
   return layout({
+    projects: ctx.projects,
     profile,
     base,
     current: 'home',
@@ -286,6 +287,7 @@ ${theme.list({ projects: items, base, profile }, h)}
   ]);
 
   return layout({
+    projects: ctx.projects,
     profile,
     base,
     current: 'work',
@@ -376,6 +378,7 @@ ${list(profile.about, (p) => `    <p class="lead">${esc(p)}</p>`)}
   ]);
 
   return layout({
+    projects: ctx.projects,
     profile,
     base,
     current: 'about',
@@ -610,6 +613,7 @@ ${join(
   ]);
 
   return layout({
+    projects: ctx.projects,
     profile,
     base,
     current: null,
@@ -630,6 +634,7 @@ export function notFoundPage(ctx) {
   // GitHub Pages serves this file at whatever address was missing, so its
   // links start from the root of the site.
   return layout({
+    projects: ctx.projects,
     profile,
     base: '/',
     current: null,

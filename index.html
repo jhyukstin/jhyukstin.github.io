@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jaehyuk Choi, AI Game Developer</title>
   <meta name="description" content="AI game developer and USC graduate. I build games with AI, and AI into games: a bullet-time shooter on Steam, VR defense levels, and a game that teaches probability and AI.">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="canonical" href="https://jhyukstin.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jaehyuk Choi, AI Game Developer">
@@ -12,210 +13,64 @@
   <meta property="og:url" content="https://jhyukstin.github.io/">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/social-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#e5233f">
-  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css">
+  <meta name="theme-color" content="#1c6a57">
+  <link rel="preload" href="assets/fonts/playpen-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body class="home" style="--field:#e5233f;--on:#ffffff">
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="projects.html">Work</a>
-      <a href="about.html">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
-</header>
+<header class="tabs"><nav aria-label="Main">
+  <a class="tab tab--home" href="index.html">Jaehyuk Choi</a><a class="tab tab--work" href="projects.html">Work</a><a class="tab tab--about" href="about.html">About</a><a class="tab tab--mail" href="#contact">Contact</a>
+</nav></header>
 <main id="main">
-<section class="arena" data-arena aria-label="Introduction and mini-game">
-  <h1 class="arena__name"><span>Jaehyuk</span> <span>Choi</span></h1>
-  <canvas tabindex="-1" role="img" aria-label="Survive 20 seconds. Move with the mouse or arrow keys. Hold the mouse button or space to slow time. Press Escape to stop."></canvas>
-  <div class="wrap arena__panel" data-intro>
-    <p class="arena__title">AI Game Developer</p>
-    <p class="arena__say">I build games with AI, and AI into games.</p>
-    <div class="actions">
-      <button class="button button--small js-only" type="button" data-play><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg>Survive 20s</button>
-    </div>
+<div class="desk" data-desk>
+  <div class="book" data-book>
+    <section class="leaf leaf--left" aria-label="Introduction">
+      <h1><span>Jaehyuk</span> <span>Choi</span></h1>
+      <p class="leaf__title"><mark>AI Game Developer</mark></p>
+      <p class="leaf__line">I build games with AI, and AI into games.</p>
+      <img class="leaf__me" src="assets/images/sketch/me.png" alt="" width="480" height="480">
+    </section>
+    <section class="leaf leaf--right" aria-label="Mini-game">
+      <div class="arena" data-arena>
+        <canvas tabindex="-1" role="img" aria-label="Survive 20 seconds. Move with the mouse or arrow keys. Hold the mouse button or space to slow time. Press Escape to stop."></canvas>
+        <div class="arena__panel" data-intro><p>Dodge the paper planes!</p><button class="ring js-only" type="button" data-play>Survive 20s</button></div>
+        <div class="arena__panel" data-result hidden><p class="arena__title" data-result-title tabindex="-1" aria-live="polite"></p><p data-result-best></p><button class="ring" type="button" data-play>Play again</button></div>
+        <p class="arena__clock" data-clock aria-hidden="true">20.0</p><div class="slowbar" aria-hidden="true"><span>Slow time</span><div class="gauge"><span data-bar></span></div></div>
+        <button class="ring" type="button" data-slow>Slow time</button><button class="ring" type="button" data-quit>Quit</button>
+      </div>
+    </section>
+      <section class="note note--record" data-loose aria-labelledby="record-h"><h2 id="record-h">Record</h2><ul>
+        <li><span>Game Without Borders 2025</span> <strong>Tencent Games Student Bronze</strong></li>
+        <li><span>GDWC 2025</span> <strong>Finalist, Best Student Game</strong></li>
+        <li><span>SAGE</span> <strong>Runner Up, Design</strong></li>
+        <li><span>Overwatch</span> <strong>Retired esports player</strong></li>
+        <li class="js-only"><span>Survive 20s</span> <strong data-best>Your turn</strong></li>
+      </ul></section>
+    <span class="spiral" aria-hidden="true"></span>
+    <canvas class="doodle" data-doodle aria-hidden="true"></canvas>
   </div>
-  <div class="wrap arena__panel" data-result hidden>
-    <p class="arena__title" data-result-title tabindex="-1" aria-live="polite"></p>
-    <p class="arena__say" data-result-best></p>
-    <div class="actions">
-      <button class="button button--small" type="button" data-play><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg>Play again</button>
-    </div>
-    <p class="arena__how">Slowing time is borrowed from <a href="projects/overdawn.html">Overdawn</a>, our bullet-hell shooter.</p>
+  <section class="scatter" id="work" aria-label="Work">
+    <a class="print loose" data-loose style="--l:0.5rem;--y:2%;--r:-4deg" href="projects/overdawn.html" draggable="false"><span class="art"><img src="assets/images/web/Overdawn-cover-project-png-1280.webp" srcset="assets/images/web/Overdawn-cover-project-png-640.webp 640w, assets/images/web/Overdawn-cover-project-png-1280.webp 1280w, assets/images/web/Overdawn-cover-project-png-1920.webp 1920w" sizes="260px" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img class="art__pen" src="assets/images/sketch/overdawn.png" alt="" width="800" height="450" loading="lazy"></span><strong>Overdawn</strong></a>
+    <a class="print loose" data-loose style="--r-side:0.5rem;--y:2%;--r:3deg" href="projects/thang.html" draggable="false"><span class="art"><img src="assets/images/web/thang-poster-jpg-1280.webp" srcset="assets/images/web/thang-poster-jpg-640.webp 640w, assets/images/web/thang-poster-jpg-1280.webp 1280w, assets/images/web/thang-poster-jpg-1290.webp 1290w" sizes="260px" alt="" width="1290" height="728" loading="lazy" decoding="async"><img class="art__pen" src="assets/images/sketch/thang.png" alt="" width="800" height="450" loading="lazy"></span><strong>THANG!</strong></a>
+    <a class="print loose" data-loose style="--l:1rem;--y:21%;--r:3deg" href="projects/100-day-siege.html" draggable="false"><span class="art"><img src="assets/images/web/100DS-cover-project-png-1102.webp" srcset="assets/images/web/100DS-cover-project-png-640.webp 640w, assets/images/web/100DS-cover-project-png-1102.webp 1102w" sizes="260px" alt="" width="1102" height="544" style="object-position:left center" loading="lazy" decoding="async"><img class="art__pen" src="assets/images/sketch/100-day-siege.png" alt="" width="800" height="450" loading="lazy"></span><strong>100 Day Siege</strong></a>
+    <a class="print loose" data-loose style="--r-side:1rem;--y:21%;--r:-3deg" href="projects/7th-patient.html" draggable="false"><span class="art"><img src="assets/images/web/7th-patient-project-cover-png-1280.webp" srcset="assets/images/web/7th-patient-project-cover-png-640.webp 640w, assets/images/web/7th-patient-project-cover-png-1280.webp 1280w, assets/images/web/7th-patient-project-cover-png-1920.webp 1920w, assets/images/web/7th-patient-project-cover-png-2162.webp 2162w" sizes="260px" alt="" width="2162" height="1210" loading="lazy" decoding="async"><img class="art__pen" src="assets/images/sketch/7th-patient.png" alt="" width="800" height="450" loading="lazy"></span><strong>The 7th Patient</strong></a>
+    <a class="print loose" data-loose style="--l:0.5rem;--y:40%;--r:-2deg" href="projects/move-move-melon.html" draggable="false"><span class="art"><img src="assets/images/web/MMM-cover-project-png-1280.webp" srcset="assets/images/web/MMM-cover-project-png-640.webp 640w, assets/images/web/MMM-cover-project-png-1280.webp 1280w, assets/images/web/MMM-cover-project-png-1736.webp 1736w" sizes="260px" alt="" width="1736" height="875" loading="lazy" decoding="async"><img class="art__pen" src="assets/images/sketch/move-move-melon.png" alt="" width="800" height="450" loading="lazy"></span><strong>Move Move Melon!</strong></a>
+    <a class="print loose" data-loose style="--r-side:0.5rem;--y:40%;--r:4deg" href="projects/vessel.html" draggable="false"><span class="art"><img src="assets/images/web/Vessel-cover-project-jpg-600.webp" alt="" width="600" height="337" loading="lazy" decoding="async"><img class="art__pen" src="assets/images/sketch/vessel.png" alt="" width="800" height="450" loading="lazy"></span><strong>Vessel</strong></a>
+    <a class="print loose" data-loose style="--l:1.125rem;--y:59%;--r:4deg" href="projects/duoq.html" draggable="false"><span class="art"><img src="assets/images/web/Duoq-cover-project-jpg-920.webp" srcset="assets/images/web/Duoq-cover-project-jpg-640.webp 640w, assets/images/web/Duoq-cover-project-jpg-920.webp 920w" sizes="260px" alt="" width="920" height="430" loading="lazy" decoding="async"><img class="art__pen" src="assets/images/sketch/duoq.png" alt="" width="800" height="450" loading="lazy"></span><strong>DuoQ</strong></a>
+    <a class="print loose" data-loose style="--r-side:1rem;--y:59%;--r:-4deg" href="projects/aria.html" draggable="false"><span class="art"><img src="assets/images/web/aria-spark-logo-jpg-300.webp" alt="" width="300" height="168" loading="lazy" decoding="async"><img class="art__pen" src="assets/images/sketch/aria.png" alt="" width="800" height="450" loading="lazy"></span><strong>Aria</strong></a>
+    <a class="print loose" data-loose style="--l:0.75rem;--y:78%;--r:-3deg" href="projects/soft-things-hit-hard.html" draggable="false"><span class="art"><img src="assets/images/web/STHH-banner-png-672.webp" srcset="assets/images/web/STHH-banner-png-640.webp 640w, assets/images/web/STHH-banner-png-672.webp 672w" sizes="260px" alt="" width="672" height="502" loading="lazy" decoding="async"><img class="art__pen" src="assets/images/sketch/soft-things-hit-hard.png" alt="" width="800" height="450" loading="lazy"></span><strong>Soft Things Hit Hard</strong></a>
+  </section>
+      <section class="note note--mail" id="contact" data-loose aria-label="Contact"><p><a class="mail" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></p><p><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></p></section>
+  <div class="pens js-only" role="group" aria-label="Draw on the notebook">
+    <button class="pen pen--blue" type="button" data-pen="#263e9e" aria-pressed="false"><span>Blue pen</span></button><button class="pen pen--red" type="button" data-pen="#d3263a" aria-pressed="false"><span>Red pen</span></button><button class="pen pen--erase" type="button" data-erase hidden><span>Erase</span></button>
   </div>
-  <p class="arena__clock" data-clock aria-hidden="true">20.0</p>
-  <div class="arena__bar" aria-hidden="true"><span data-bar></span></div>
-  <button class="arena__slow" type="button" data-slow>Slow time</button>
-  <button class="arena__quit" type="button" data-quit>Quit</button>
-</section>
-<section class="scores" aria-labelledby="scores-heading">
-  <h2 class="visually-hidden" id="scores-heading">Scoreboard</h2>
-  <ul class="wrap">
-    <li style="--dot:#b8713a"><p class="scores__where">Game Without Borders 2025</p><p class="scores__result">Tencent Games Student Bronze</p><p class="scores__more"><a href="projects/overdawn.html">Overdawn</a></p></li>
-    <li style="--dot:#17131c"><p class="scores__where">GDWC 2025</p><p class="scores__result">Finalist, Best Student Game</p><p class="scores__more"><a href="projects/overdawn.html">Overdawn</a></p></li>
-    <li style="--dot:#9aa3b2"><p class="scores__where">SAGE</p><p class="scores__result">Runner Up, Design</p><p class="scores__more"><a href="projects/overdawn.html">Overdawn</a></p></li>
-    <li style="--dot:#f58a07"><p class="scores__where">Overwatch</p><p class="scores__result">Retired esports player</p><p class="scores__more">4,500+ hours</p></li>
-    <li class="js-only" style="--dot:#e5233f"><p class="scores__where">Survive 20s</p><p class="scores__result" data-best>Your turn</p><p class="scores__more">Your best run</p></li>
-  </ul>
-</section>
-<section id="work" aria-labelledby="work-heading">
-  <h2 class="visually-hidden" id="work-heading">Selected work</h2>
-  <div class="tiles">
-<article class="tile tile--wide" style="--field:#c8102e;--on:#ffffff">
-  <div class="tile__art"><img src="assets/images/web/Overdawn-cover-project-png-1280.webp" srcset="assets/images/web/Overdawn-cover-project-png-640.webp 640w, assets/images/web/Overdawn-cover-project-png-1280.webp 1280w, assets/images/web/Overdawn-cover-project-png-1920.webp 1920w" sizes="(min-width: 900px) 62vw, 100vw" alt="Overdawn cover art" width="1920" height="1080" fetchpriority="high" decoding="async"></div>
-  <div class="tile__text">
-    <h3><a href="projects/overdawn.html">Overdawn</a></h3>
-    
-    <p class="tile__line">A 2.5D bullet-time, bullet-hell shooter set in the dying city of Andrean.</p>
-    <dl class="tile__facts">
-      <div><dt>My role</dt><dd>Lead Designer, Co-Founder, Lead Usability</dd></div>
-      <div><dt>Made with</dt><dd>Unity, PC (Steam)</dd></div>
-    </dl>
-    <ul class="results">
-      <li>1.5k+ Steam Wishlists</li>
-    </ul>
-  </div>
-</article>
-<article class="tile tile--wide" style="--field:#9adcf7;--on:#17131c">
-  <div class="tile__art"><img src="assets/images/web/thang-poster-jpg-1280.webp" srcset="assets/images/web/thang-poster-jpg-640.webp 640w, assets/images/web/thang-poster-jpg-1280.webp 1280w, assets/images/web/thang-poster-jpg-1290.webp 1290w" sizes="(min-width: 900px) 62vw, 100vw" alt="THANG! poster — a polar bear in a red coat carrying a frozen cub across an icy town while blue freeze rays streak past a smoking central oven" width="1290" height="728" loading="lazy" decoding="async"></div>
-  <div class="tile__text">
-    <h3><a href="projects/thang.html">THANG!</a></h3>
-    <p class="tile__state">In development</p>
-    <p class="tile__line">Freeze your friends solid, carry them to the oven, and bake them into popsicle weapons — a chaotic free-for-all party shooter set in a frozen town at the edge of the world.</p>
-    <dl class="tile__facts">
-      <div><dt>My role</dt><dd>Creative Director &amp; Lead Designer</dd></div>
-      <div><dt>Made with</dt><dd>Unreal Engine 5, PC (Windows &amp; Mac)</dd></div>
-    </dl>
-    
-  </div>
-</article>
-<article class="tile" style="--field:#174a63;--on:#ffffff">
-  <div class="tile__art"><img src="assets/images/web/100DS-cover-project-png-1102.webp" srcset="assets/images/web/100DS-cover-project-png-640.webp 640w, assets/images/web/100DS-cover-project-png-1102.webp 1102w" sizes="(min-width: 900px) 50vw, 100vw" alt="100 Day Siege cover art" width="1102" height="544" style="object-position:left center" loading="lazy" decoding="async"></div>
-  <div class="tile__text">
-    <h3><a href="projects/100-day-siege.html">100 Day Siege</a></h3>
-    
-    <p class="tile__line">A VR medieval fantasy defense game — hold the castle for 100 days.</p>
-    <dl class="tile__facts">
-      <div><dt>My role</dt><dd>Game Developer, Level Design, 3D Art</dd></div>
-      <div><dt>Made with</dt><dd>Unity, VR (Meta Quest)</dd></div>
-    </dl>
-    <ul class="results">
-      <li>4.4/5 Stars on the Meta Store</li>
-    </ul>
-  </div>
-</article>
-<article class="tile" style="--field:#e2b04a;--on:#17131c">
-  <div class="tile__art"><img src="assets/images/web/7th-patient-project-cover-png-1280.webp" srcset="assets/images/web/7th-patient-project-cover-png-640.webp 640w, assets/images/web/7th-patient-project-cover-png-1280.webp 1280w, assets/images/web/7th-patient-project-cover-png-1920.webp 1920w, assets/images/web/7th-patient-project-cover-png-2162.webp 2162w" sizes="(min-width: 900px) 50vw, 100vw" alt="The 7th Patient cover art" width="2162" height="1210" loading="lazy" decoding="async"></div>
-  <div class="tile__text">
-    <h3><a href="projects/7th-patient.html">The 7th Patient</a></h3>
-    
-    <p class="tile__line">An educational game teaching high school students probability and AI through medical diagnosis.</p>
-    <dl class="tile__facts">
-      <div><dt>My role</dt><dd>Game Developer, Level Design, Gameplay Engineering</dd></div>
-      <div><dt>Made with</dt><dd>Unity, PC</dd></div>
-    </dl>
-    <ul class="results">
-      <li>Playtested by 1k+ High School Students</li>
-    </ul>
-  </div>
-</article>
-  </div>
-</section>
-<section class="band band--last" aria-labelledby="more-heading">
-  <div class="wrap">
-    <h2 id="more-heading">More projects</h2>
-    <ul class="rows">
-<li class="row" style="--field:#ffd23f;--on:#17131c">
-  <div class="row__art"><img src="assets/images/web/MMM-cover-project-png-1280.webp" srcset="assets/images/web/MMM-cover-project-png-640.webp 640w, assets/images/web/MMM-cover-project-png-1280.webp 1280w, assets/images/web/MMM-cover-project-png-1736.webp 1736w" sizes="(min-width: 760px) 260px, 40vw" alt="Move Move Melon! cover art" width="1736" height="875" loading="lazy" decoding="async"></div>
-  <div class="row__text">
-    <h3><a href="projects/move-move-melon.html">Move Move Melon!</a></h3>
-    <p>A whimsical 3D on-rails collection game starring a hamster on a toy ice cream maker.</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>Gameplay Design, Level Design</dd></div>
-    <div><dt>Made with</dt><dd>Unity, Mobile</dd></div>
-    
-  </dl>
-</li>
-<li class="row" style="--field:#0f766e;--on:#ffffff">
-  <div class="row__art"><img src="assets/images/web/Vessel-cover-project-jpg-600.webp" alt="Vessel cover art" width="600" height="337" loading="lazy" decoding="async"></div>
-  <div class="row__text">
-    <h3><a href="projects/vessel.html">Vessel</a></h3>
-    <p>A multi-perspective puzzle game about swapping objects to carve a path forward.</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>Level Design, Game Design</dd></div>
-    <div><dt>Made with</dt><dd>Unreal Engine 5, PC (Steam)</dd></div>
-    
-  </dl>
-</li>
-<li class="row" style="--field:#5a3fc0;--on:#ffffff">
-  <div class="row__art"><img src="assets/images/web/Duoq-cover-project-jpg-920.webp" srcset="assets/images/web/Duoq-cover-project-jpg-640.webp 640w, assets/images/web/Duoq-cover-project-jpg-920.webp 920w" sizes="(min-width: 760px) 260px, 40vw" alt="DuoQ cover art" width="920" height="430" loading="lazy" decoding="async"></div>
-  <div class="row__text">
-    <h3><a href="projects/duoq.html">DuoQ</a></h3>
-    <p>An experimental e-dating sim played through a fictional FPS, with an LLM-driven companion.</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>Usability Staff</dd></div>
-    <div><dt>Made with</dt><dd>Unreal Engine 5, PC (Steam)</dd></div>
-    
-  </dl>
-</li>
-<li class="row" style="--field:#1556e0;--on:#ffffff">
-  <div class="row__art"><img src="assets/images/web/aria-spark-logo-jpg-300.webp" alt="Aria Spark logo" width="300" height="168" loading="lazy" decoding="async"></div>
-  <div class="row__text">
-    <h3><a href="projects/aria.html">Aria</a></h3>
-    <p>An AR AI assistant for Meta Quest 3 that guides people through DIY projects in real time.</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>Gamification, UI &amp; UX Design</dd></div>
-    <div><dt>Made with</dt><dd>Meta Quest 3</dd></div>
-    
-  </dl>
-</li>
-<li class="row" style="--field:#ff9d2e;--on:#17131c">
-  <div class="row__art row__art--whole"><img src="assets/images/web/STHH-banner-png-672.webp" srcset="assets/images/web/STHH-banner-png-640.webp 640w, assets/images/web/STHH-banner-png-672.webp 672w" sizes="(min-width: 760px) 260px, 40vw" alt="Soft Things Hit Hard logo: two Play-Doh creatures armed with a pencil and paper clips" width="672" height="502" loading="lazy" decoding="async"></div>
-  <div class="row__text">
-    <h3><a href="projects/soft-things-hit-hard.html">Soft Things Hit Hard</a></h3>
-    <p>A third-person party mini-royale where Play-Doh creatures scavenge junk and build their own weapons.</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>Gameplay &amp; Level Designer</dd></div>
-    
-    <div><dt>Status</dt><dd>In development</dd></div>
-  </dl>
-</li>
-    </ul>
-  </div>
-</section>
-<section class="band band--tint" aria-labelledby="about-heading">
-  <div class="wrap me">
-    <div class="me__photo"><img src="assets/images/web/logo-png-1024.webp" srcset="assets/images/web/logo-png-640.webp 640w, assets/images/web/logo-png-1024.webp 1024w" sizes="220px" alt="Portrait of Jaehyuk Choi" width="1024" height="1024" loading="lazy" decoding="async"></div>
-    <div class="me__text">
-      <h2 id="about-heading">About me</h2>
-      <p class="lead">I’m an AI game developer who came up through gameplay and level design. I co-founded Overdawn Studio, where I lead design on Overdawn and direct THANG!, and I’ve built levels, combat and interfaces for VR, mobile and AR at FoundrySix, USC Games and Aria Spark.</p>
-      <p class="school"><strong>BFA, Interactive Media &amp; Game Design</strong><br>University of Southern California, School of Cinematic Arts</p>
-      <p><a href="about.html">Experience, skills and publications</a></p>
-    </div>
-  </div>
-</section>
+</div>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
-  <div class="wrap">
-    <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
-    <ul class="contact__links">
-      <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-    <p class="contact__legal">© 2026 Jaehyuk Choi</p>
-  </div>
-</footer>
+
+<script src="assets/js/skin.js" defer></script>
+<script src="assets/js/desk.js" defer></script>
 <script src="assets/js/survive.js" defer></script>
 </body>
 </html>
