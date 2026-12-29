@@ -100,7 +100,7 @@ export default {
     rank: '',
     role: '',
     updated: '',
-    note: 'Retired esports player, 2,000+ hours',
+    note: 'Retired esports player, 4,500+ hours',
     // Optional link, e.g. href: 'projects/overwatch-hero-design.html', linkLabel: 'My hero design'
   },
 

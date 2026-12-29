@@ -16,7 +16,7 @@ export default {
   color: '#fa9c1e',
   subtitle: 'An original hero design document for Overwatch.',
 
-  summary: 'Played 2K+ hours & retired Overwatch Esports Player.',
+  summary: 'Played 4,500+ hours & retired Overwatch Esports Player.',
 
   // Short label shown on the project card.
   org: 'Fan project',
@@ -30,7 +30,7 @@ export default {
   thumbnail: { src: 'assets/images/Overwatch_coverpage.jpg', alt: 'Overwatch hero design document cover' },
 
   overview: [
-    'A self-directed hero design document for Overwatch, written as a fan project. Played 2K+ hours and a retired Overwatch Esports player.',
+    'A self-directed hero design document for Overwatch, written as a fan project. Played 4,500+ hours and a retired Overwatch Esports player.',
   ],
 
   gallery: {

@@ -53,7 +53,7 @@ overwatch: {
   rank: 'Grandmaster 3',      // leave '' to show only the note
   role: 'Support',
   updated: 'January 2027',
-  note: 'Retired esports player, 2,000+ hours',
+  note: 'Retired esports player, 4,500+ hours',
 },
 ```
 
