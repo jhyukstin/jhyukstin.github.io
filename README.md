@@ -35,7 +35,7 @@ change the numbers in `RULES` at the top of that file:
 
 | Setting | What it does |
 |---|---|
-| `seconds` | how long a run lasts (the Play button says 20, so change both) |
+| `seconds` | how long a run lasts (the button says 20s, so change both) |
 | `slowTo`, `slowLasts`, `slowRefill` | how slow time gets, for how long, and how fast it refills |
 | `grazeBonus` | slow time earned by a near miss |
 | `bulletSpeed`, `bulletSpeedEnd` | bullet speed at the start and at the end |

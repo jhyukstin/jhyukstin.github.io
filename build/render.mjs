@@ -61,6 +61,9 @@ function youtubeEmbed(media, base) {
 </div>`;
 }
 
+const SMALL_PLAY =
+  '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg>';
+
 /** A local MP4, shown with its poster and native controls. Never autoplays. */
 function localVideo(media, base) {
   return `<video class="video__file" controls preload="none"${
@@ -268,7 +271,7 @@ function arena(profile) {
     <p class="arena__title">${esc(profile.title)}</p>
     <p class="arena__say">${esc(profile.heroLine || profile.intro)}</p>
     <div class="actions">
-      <button class="button button--small js-only" type="button" data-play>Play: survive 20s</button>
+      <button class="button button--small js-only" type="button" data-play>${SMALL_PLAY}Survive 20s</button>
       <a class="quiet" href="#work">See my work</a>
     </div>
     <p class="arena__how js-only"><span class="for-mouse">Move with the mouse. Hold the mouse button to slow time.</span><span class="for-touch">Drag to move. Hold “Slow time” when it gets tight.</span></p>
@@ -277,7 +280,7 @@ function arena(profile) {
     <p class="arena__title" data-result-title tabindex="-1" aria-live="polite"></p>
     <p class="arena__say" data-result-best></p>
     <div class="actions">
-      <button class="button button--small" type="button" data-play>Play again</button>
+      <button class="button button--small" type="button" data-play>${SMALL_PLAY}Play again</button>
       <a class="quiet" href="#work">See my work</a>
     </div>
     <p class="arena__how">Slowing time is borrowed from <a href="projects/overdawn.html">Overdawn</a>, our bullet-hell shooter.</p>
