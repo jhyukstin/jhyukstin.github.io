@@ -1,0 +1,64 @@
+/* Look: a visual novel at dusk. */
+@font-face { font-family: 'M PLUS Rounded 1c'; src: url('../fonts/mplus-rounded-500.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: 'M PLUS Rounded 1c'; src: url('../fonts/mplus-rounded-800.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ink: #29285c; --page: #f3effa; --paper: #fff; --soft: #5b5888; --line: #d5cdea; --tint: #ebe5f6; --rose: #a8326a; --peach: #ffcfae; --focus: #a8326a; --radius: 1rem; --bold: 800;
+  --text: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Segoe UI', sans-serif;
+  --small: 0.9375rem; --body: 1.0625rem; --large: 1.25rem; --title: 1.375rem; --head: clamp(1.75rem, 3vw, 2.25rem); --hero: clamp(2.5rem, 5.6vw, 4.5rem);
+  --bullet: '♥'; --bullet-color: var(--rose);
+}
+.bullets li::before { font-size: 0.7em; top: 0.4em; }
+a:hover { color: var(--rose); }
+
+.menu { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem var(--gutter); background: var(--ink); color: #fff; font-weight: 800; }
+.menu a { display: inline-flex; align-items: center; min-height: 2.5rem; padding-inline: 0.875rem; border-radius: 99px; text-decoration: none; }
+.menu nav { display: flex; margin-right: -0.875rem; } .menu__name { margin-left: -0.875rem; }
+.menu a:hover, .menu [aria-current] { background: #fff; color: var(--ink); }
+.home .menu { position: absolute; inset: 0 0 auto; z-index: 5; background: none; } .home .menu__name { visibility: hidden; }
+.home .menu a:not(:hover) { text-shadow: 0 0 10px rgb(41 40 92 / 0.9); }
+
+/* the scene */
+.scene { display: flex; flex-direction: column; justify-content: flex-end; min-height: max(100svh, 40rem); background: #4d4283 url('../images/scene/dusk.webp') 50% 100% / cover; }
+.scene canvas { z-index: 1; }
+.scene__cgs span { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s; } .scene__cgs img { width: 100%; height: 100%; object-fit: cover; } .scene__cgs .is-shown { opacity: 1; }
+.scene__cgs::after { content: ''; position: absolute; inset: 0; opacity: 0; background: linear-gradient(rgb(41 40 92 / 0.6), rgb(41 40 92 / 0) 26% 45%, rgb(41 40 92 / 0.75)); } .has-cg .scene__cgs::after { opacity: 1; }
+.scene__me { position: absolute; right: 9vw; bottom: 9rem; width: auto; height: min(70svh, 40rem); max-width: none; transition: translate 0.3s, opacity 0.3s; }
+.has-cg .scene__me, .is-playing .scene__me { opacity: 0; translate: 3rem 0; }
+.scene__title { position: absolute; z-index: 2; top: clamp(1.75rem, 7svh, 4.5rem); left: max(var(--gutter), calc(50vw - 35rem + var(--gutter))); color: #fff; font-size: var(--title); font-weight: 800; text-shadow: 0 2px 0 var(--ink), 0 0 26px rgb(41 40 92 / 0.55); }
+.scene__title p { margin-top: 0.35rem; } .is-playing .scene__title, .has-cg .scene__title { opacity: 0; }
+.talk { position: relative; z-index: 3; width: 100%; max-width: 70rem; margin-inline: auto; padding: 0 var(--gutter) clamp(1rem, 3svh, 2rem); }
+.choices { display: grid; gap: 0.5rem; width: min(100%, 22rem); margin-bottom: 1.75rem; }
+.choice { display: flex; align-items: center; width: 100%; min-height: 2.875rem; padding: 0.35rem 1.25rem; border: 3px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); font-weight: 800; line-height: 1.2; text-align: left; text-decoration: none; cursor: pointer; transition: translate 0.12s; }
+.choice:hover, .choice:focus-visible { background: var(--ink); color: #fff; translate: 0.6rem 0; outline: 0; }
+.choice::before { content: ''; flex: none; width: 0; height: 0.7rem; background: var(--peach); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: width 0.12s, margin 0.12s; } .choice:hover::before, .choice:focus-visible::before { width: 0.7rem; margin-right: 0.6rem; }
+.node--wide .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 36rem); }
+.box { position: relative; min-height: 8.25rem; padding: 1.75rem clamp(1.25rem, 3vw, 2.25rem) 1.25rem; border: 3px solid var(--ink); border-radius: 1.5rem; background: #fff; color: var(--ink); }
+.box__name { position: absolute; top: -1.2rem; left: 1.5rem; padding: 0.2rem 1.1rem 0.25rem; border: 3px solid var(--ink); border-radius: 99px; background: var(--peach); font-weight: 800; }
+.box__line { max-width: 52em; font-size: var(--large); line-height: 1.5; outline: 0; } .box__note { margin-top: 0.4rem; color: var(--rose); font-weight: 800; }
+.scores { width: 100%; margin-top: 0.6rem; border-collapse: collapse; font-size: var(--small); line-height: 1.35; } .scores th, .scores td { padding: 0.3rem 1rem 0.3rem 0; text-align: left; vertical-align: top; font-weight: 500; } .scores td:nth-child(2) { font-weight: 800; }
+.hud { position: absolute; z-index: 4; inset: 1rem var(--gutter) auto; display: flex; align-items: center; gap: 1rem; } .hud:has(+ *) { pointer-events: none; } .hud [data-quit] { pointer-events: auto; }
+.arena:not(.is-playing) .hud { display: none; } .is-playing ~ *, .home:has(.is-playing) .menu { visibility: visible; } .home:has(.is-playing) .menu { display: none; }
+.hud [data-clock] { min-width: 4.5rem; color: #fff; font-size: 2.25rem; font-weight: 800; line-height: 1; text-shadow: 0 2px 0 var(--ink); }
+.gauge { flex: 1; max-width: 18rem; height: 1rem; border: 3px solid var(--ink); border-radius: 99px; background: #fff; color: #ff9f9a; overflow: hidden; } .hud .pill { margin-left: auto; }
+.pill { min-height: 2.75rem; padding: 0 1.25rem; border: 3px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); font-weight: 800; cursor: pointer; } .pill:hover { background: var(--ink); color: #fff; }
+.scene > [data-slow] { position: absolute; z-index: 4; left: 1rem; bottom: 1.25rem; min-width: 8.5rem; min-height: 4.75rem; } .talk [data-quit] { visibility: visible; }
+
+.chapter { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; } .chapter > h2 { margin-bottom: 1.25rem; } .chapter--me { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); max-width: var(--width); } .chapter--me > div { max-width: 46em; } .chapter--me > div > * + * { margin-top: 1rem; }
+.gallery { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.gallery a { text-decoration: none; } .gallery__pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 3px solid var(--ink); border-radius: 1rem; } .gallery__pic img { width: 100%; height: 100%; object-fit: cover; } .gallery a:hover .gallery__pic, .gallery a:focus-visible .gallery__pic { border-color: var(--rose); box-shadow: 0 0 0 4px var(--peach); }
+.gallery strong { display: block; margin-top: 0.75rem; font-size: var(--title); line-height: 1.2; } .gallery p { margin-top: 0.3rem; } .gallery__role { color: var(--soft); font-size: var(--small); }
+
+/* the last scene, and the sky over the inner pages */
+.ending { background: #4d4283 url('../images/scene/dusk.webp') 50% 100% / cover; } .ending__in { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 26rem; padding-block: 4rem 1.5rem; } .ending .box { z-index: 1; min-height: 0; } .ending__me { position: absolute; right: 12%; bottom: 8rem; height: 17rem; width: auto; } .ending__mail { font-size: var(--title); font-weight: 800; overflow-wrap: anywhere; } .contact__links { margin-top: 0.25rem; font-weight: 800; }
+.page__sky { background: #4d4283 url('../images/scene/dusk.webp') 50% 78% / cover; } .page__talk { display: flex; align-items: flex-end; gap: 1.5rem; padding-top: 1.5rem; } .page__talk img { height: clamp(6.5rem, 14vw, 10rem); width: auto; } .page__say { position: relative; margin-bottom: clamp(1.5rem, 5vw, 3.25rem); padding: 0.75rem 1.25rem; border: 3px solid var(--ink); border-radius: 1.25rem; background: #fff; font-weight: 800; }
+.page__say::before { content: ''; position: absolute; left: -0.95rem; bottom: 0.8rem; width: 1rem; height: 1.1rem; background: var(--ink); clip-path: polygon(100% 0, 100% 100%, 0 80%); } .page__say::after { content: ''; position: absolute; left: -0.42rem; bottom: 1.02rem; width: 0.6rem; height: 0.65rem; background: #fff; clip-path: polygon(100% 0, 100% 100%, 0 80%); }
+.sheet { max-width: none; padding-inline: 0; padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.split { border-top: 3px solid var(--line); } .game__frame, .media img, .me__photo { border: 3px solid var(--ink); border-radius: var(--radius); } .media .video, .game__frame .video { border-radius: calc(var(--radius) - 3px); } .me__photo { border-radius: 50%; } .actions .button, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.875rem; padding: 0 1.5rem; border: 3px solid var(--ink); border-radius: 99px; background: var(--ink); color: #fff; font-weight: 800; text-decoration: none; cursor: pointer; } .button:hover { background: #fff; color: var(--ink); } .quiet { font-weight: 800; }
+.video__button { border: 3px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); } .loop__step { border: 3px solid var(--ink); border-radius: var(--radius); background: #fff; } .loop__index { color: var(--rose); } .loop__return { border-radius: var(--radius); background: var(--peach); } .results li::before { content: '♥ '; color: var(--rose); }
+.pager a { border: 3px solid var(--ink); border-radius: var(--radius); background: #fff; } .pager a:hover { background: var(--ink); color: #fff; }
+
+@media (max-width: 760px) {
+  .scene { background-position: 58% 100%; } .scene__me { right: 50%; translate: 50% 0; bottom: 20rem; height: 17rem; } .has-cg .scene__me, .is-playing .scene__me { translate: 60% 0; } .scene__title { top: 4rem; }
+  .choices { width: 100%; margin-bottom: 1.5rem; gap: 0.4rem; } .choice { min-height: 2.75rem; padding-inline: 1rem; } .node--wide .choices { width: 100%; } .node--wide .choice { font-size: var(--small); padding-inline: 0.875rem; } .box { padding: 1.5rem 1.125rem 1rem; min-height: 8.5rem; } .box__line { font-size: var(--body); } .menu a { padding-inline: 0.7rem; } .menu nav { margin-right: -0.7rem; } .home .menu { justify-content: flex-end; } .home .menu__name { display: none; } .ending__me { right: 1.5rem; bottom: 13.5rem; height: 13rem; } .page__talk { gap: 1.25rem; } .scores td:nth-child(3) { display: none; }
+}
