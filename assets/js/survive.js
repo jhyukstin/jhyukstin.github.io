@@ -6,6 +6,9 @@
  *
  * To tune the difficulty, change the numbers in RULES. The attack patterns are
  * in `attack()`, which receives how many seconds have been survived.
+ *
+ * How the game looks is up to the theme: assets/js/skin.js sets
+ * window.SURVIVE_SKIN = { home(w, h), draw(ctx, scene), result(scene) }.
  */
 (function () {
   'use strict';
@@ -148,6 +151,7 @@
 
   /* -------------------------------------------------------------- page -- */
 
+  var skin = window.SURVIVE_SKIN || {};
   var arena = document.querySelector('[data-arena]');
   if (!arena) return;
   var canvas = arena.querySelector('canvas');
@@ -189,14 +193,20 @@
     if (bestCell && best > 0) bestCell.textContent = seconds(best) + ' seconds';
   }
 
-  /** Tells whether a bullet would sit on the words in `panel`. */
+  /** Tells whether a bullet would sit on words: `panel`, or anything marked data-clear. */
   function behind(panel) {
     var edge = arena.getBoundingClientRect();
-    var words = panel.getBoundingClientRect();
-    var top = words.top - edge.top - 40;
-    var right = words.left - edge.left + 640;
+    var boxes = Array.prototype.slice.call(panel.children).concat(Array.prototype.slice.call(arena.querySelectorAll('[data-clear]')));
+    boxes = boxes.map(function (el) {
+      return el.getBoundingClientRect();
+    });
     return function (b) {
-      return b.x < right && b.y > top;
+      return boxes.some(function (box) {
+        return (
+          b.x > box.left - edge.left - 30 && b.x < box.right - edge.left + 30 &&
+          b.y > box.top - edge.top - 22 && b.y < box.bottom - edge.top + 22
+        );
+      });
     };
   }
 
@@ -223,6 +233,7 @@
   }
   /** Where the player waits: clear of the words. */
   function homePoint() {
+    if (skin.home) return skin.home(width, height);
     return width > 760 ? { x: width * 0.74, y: height * 0.5 } : { x: width * 0.78, y: height * 0.3 };
   }
 
@@ -269,9 +280,17 @@
     // After a run the last moment stays frozen on screen.
     var list = world ? world.bullets : idle;
     var tail = slowed ? 0.24 : playing ? 0.06 : 0.16;
+    var me = world ? world.player : homePoint();
+    if (skin.draw) {
+      skin.draw(ctx, {
+        width: width, height: height, unit: unit, slowed: slowed, playing: playing, over: Boolean(world && !playing),
+        won: Boolean(world && world.won), started: Boolean(world), bullets: list, tail: tail, player: me,
+        core: 7 * Math.max(0.85, unit), time: world ? world.time : 0, now: last || 0,
+      });
+      return;
+    }
     for (var i = 0; i < list.length; i += 1) bullet(list[i], 5.5 * Math.max(0.8, unit), tail, WHITE);
 
-    var me = world ? world.player : homePoint();
     var r = 7 * Math.max(0.85, unit);
     ctx.fillStyle = slowed ? WHITE : INK;
     ctx.beginPath();
@@ -339,7 +358,7 @@
     intro.hidden = true;
     result.hidden = true;
     canvas.focus({ preventScroll: true });
-    arena.scrollIntoView({ block: 'start', behavior: 'auto' });
+    arena.scrollIntoView({ block: 'nearest', behavior: 'auto' });
     run();
   }
 
@@ -370,6 +389,7 @@
       : record
         ? 'That is your best so far.'
         : 'Your best is ' + seconds(best) + ' seconds.';
+    if (skin.result) skin.result({ won: world.won, time: time, best: best, record: record, title: resultTitle, note: resultBest });
     result.hidden = false;
     var hidden = behind(result);
     world.bullets = world.bullets.filter(function (b) {
@@ -391,6 +411,8 @@
     var play = intro.querySelector('[data-play]');
     if (play) play.focus({ preventScroll: true });
   }
+
+  window.SURVIVE = { start: start, quit: quit, redraw: draw };
 
   /* ---------------------------------------------------------- controls -- */
 
@@ -480,7 +502,10 @@
     run();
   }).observe(arena);
   still.addEventListener('change', run);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+    if (!world) scatter();
+    draw();
+  });
   arena.classList.add('is-ready');
   showBest();
   resize();

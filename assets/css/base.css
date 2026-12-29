@@ -1,0 +1,116 @@
+/* ==========================================================================
+   What every look shares: layout of the project and About pages, videos, and
+   the moving parts of the game. Colours, type and character are in theme.css,
+   which sets the variables used here.
+   ========================================================================== */
+:root { --field: var(--ink); --on: #fff; --radius: 0; --gutter: clamp(1rem, 4vw, 3rem); --gap: 1.25rem; --width: 74rem; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 var(--body)/1.55 var(--text); overflow-x: clip; }
+img, video, canvas, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, table { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--display, var(--text)); font-weight: var(--bold, 700); text-wrap: balance; }
+h1 { font-size: var(--hero); line-height: 1; }
+h2 { font-size: var(--head); line-height: 1.1; }
+h3 { font-size: var(--title); line-height: 1.2; }
+h4 { font-size: var(--body); line-height: 1.4; }
+h4, strong, dt { font-weight: var(--bold, 700); }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; }
+button { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 3px; }
+.wrap { width: 100%; max-width: var(--width); margin-inline: auto; padding-inline: var(--gutter); }
+.lead { font-size: var(--large); line-height: 1.5; }
+.lead + .lead { margin-top: 0.9em; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 1rem; top: -6rem; z-index: 99; padding: 0.75rem 1rem; background: var(--ink); color: var(--page); }
+.skip:focus { top: 1rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
+
+/* the game */
+.arena { position: relative; overflow: hidden; isolation: isolate; }
+.arena canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: 0; }
+.arena [data-clock], .arena [data-slow], .arena [data-quit], .arena .gauge { visibility: hidden; }
+.is-playing [data-clock], .is-playing [data-slow], .is-playing [data-quit], .is-playing .gauge { visibility: visible; }
+.arena [data-clock] { font-variant-numeric: tabular-nums; }
+.gauge span { display: block; height: 100%; background: currentColor; transform-origin: left; }
+.arena [data-slow] { display: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+@media (pointer: coarse) { .arena [data-slow] { display: grid; place-items: center; } }
+.is-playing canvas { cursor: none; touch-action: none; }
+[data-result-title] { outline: 0; }
+[data-play] { cursor: pointer; }
+.js .no-js, html:not(.js) .js-only { display: none; }
+
+/* pages */
+.opening { padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem); }
+.opening h1 + .lead { margin-top: 1rem; }
+.opening .lead { max-width: 38em; }
+.opening--photo { display: grid; gap: 2rem 3rem; align-items: center; }
+@media (min-width: 860px) { .opening--photo { grid-template-columns: minmax(0, 1fr) auto; } }
+.me__photo { width: clamp(8rem, 18vw, 13rem); aspect-ratio: 1; overflow: hidden; }
+.me__photo img { width: 100%; height: 100%; object-fit: cover; }
+.split { display: grid; gap: 1rem 2.5rem; padding-block: clamp(1.5rem, 3vw, 2.25rem); }
+.split h2 { font-size: var(--title); line-height: 1.2; }
+.split__head p { margin-top: 0.25rem; color: var(--soft); }
+.split__body { display: grid; gap: 1.5rem; min-width: 0; }
+@media (min-width: 860px) { .split { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); } }
+.pairs { display: grid; gap: 0.75rem; }
+@media (min-width: 620px) { .pairs div { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 0 2rem; } }
+.papers { display: grid; gap: 0.5rem 1.5rem; }
+.papers + .papers { margin-top: 1.5rem; }
+.papers h3 { font: inherit; font-weight: var(--bold, 700); }
+.papers ul { display: grid; gap: 1.1rem; }
+.papers p { color: var(--soft); font-size: var(--small); }
+@media (min-width: 620px) { .papers { grid-template-columns: 4rem minmax(0, 1fr); } }
+.game { padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem); }
+.game__line { margin-top: 0.875rem; max-width: 36em; font-size: var(--large); line-height: 1.45; }
+.game__frame { overflow: hidden; border-radius: var(--radius); }
+.game__frame > img { width: 100%; }
+.summary { display: grid; gap: 1.5rem 2.5rem; padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+.spec { display: grid; gap: 0.875rem 1.5rem; align-content: start; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); font-size: var(--small); line-height: 1.45; }
+.summary__text { max-width: 44em; }
+.summary__text > p + p { margin-top: 0.9em; }
+@media (min-width: 860px) { .summary { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); } .spec { grid-template-columns: minmax(0, 1fr); } .summary--facts { grid-template-columns: minmax(0, 1fr); } .summary--facts .spec { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); } }
+.results { display: grid; gap: 0.35rem; margin-top: 1.1rem; font-weight: var(--bold, 700); }
+.writeup > h2 { padding-block: clamp(1rem, 3vw, 2rem) 0.75rem; }
+.prose, .aside { max-width: 44em; }
+.prose > * + * { margin-top: 0.9em; }
+.bullets { display: grid; gap: 0.55rem; }
+.bullets li { position: relative; padding-left: 1.35rem; }
+.bullets li::before { content: var(--bullet, '•'); position: absolute; left: 0; color: var(--bullet-color, var(--ink)); }
+.aside { color: var(--soft); }
+.links, .contact__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.links a, .contact__links a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+.media { display: grid; gap: 1rem; }
+.media--multi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); align-items: start; }
+.media img { width: 100%; border-radius: var(--radius); background: var(--tint, transparent); }
+.media .on-dark { background: #17171f; }
+.zoom { display: block; cursor: zoom-in; }
+figcaption { margin-top: 0.5rem; font-size: var(--small); color: var(--soft); }
+.video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #111; border-radius: var(--radius); }
+.video iframe, .video__play, .video img { width: 100%; height: 100%; border: 0; }
+.video__play { display: block; position: relative; }
+.video img { object-fit: cover; }
+.video__button { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0 1.1rem 0 0.75rem; font-weight: var(--bold, 700); }
+.video__file { width: 100%; }
+.loop__steps { display: grid; gap: 0.625rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.loop__step, .loop__return, .frame { padding: 1rem; }
+.loop__index { font-size: var(--head); font-weight: var(--bold, 700); line-height: 1; }
+.loop__title { margin-top: 0.5rem; }
+.loop__text { font-size: var(--small); }
+.loop__return { margin-top: 0.625rem; font-weight: var(--bold, 700); }
+.loop__note { margin-top: 1rem; color: var(--soft); }
+.parts, .frames { display: grid; gap: 1.5rem; }
+.part__mark { margin-right: 0.5rem; }
+.part__body, .frame__rows { display: grid; gap: 0.75em; margin-top: 0.4rem; }
+.pager { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); width: 100%; max-width: var(--width); margin: clamp(2rem, 5vw, 4rem) auto 0; padding-inline: var(--gutter); }
+.pager a { display: flex; flex-direction: column; justify-content: flex-end; min-height: 7rem; padding: 1.25rem; text-decoration: none; }
+.pager strong { font-family: var(--display, var(--text)); font-size: var(--head); line-height: 1.05; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

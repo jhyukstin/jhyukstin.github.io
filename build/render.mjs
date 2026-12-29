@@ -1,11 +1,14 @@
 /**
  * Templates. Every page is assembled here from plain strings, with no
- * framework. The only script on the site is the game on the homepage
- * (assets/js/survive.js) and a few lines that start a video when it is clicked.
+ * framework. What the site looks like is decided in build/theme.mjs and
+ * assets/css/theme.css: the menu, the homepage, the project lists and the footer.
+ * This file holds what every look shares: pictures, videos, the project pages,
+ * the About page and the data for the scoreboard.
  */
 import { esc, escUrl, join, list } from './lib/html.mjs';
 import { abbreviateThousands } from './lib/format.mjs';
 import { lettering } from './lib/color.mjs';
+import { theme } from './theme.mjs';
 
 /* ------------------------------------------------------------------ pieces */
 
@@ -114,48 +117,15 @@ document.addEventListener('click', function (event) {
 });
 </script>`;
 
-function header(profile, base, current) {
-  const link = (href, label, id) =>
-    `<a href="${escUrl(base + href)}"${current === id ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
-  return `<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="${escUrl(base + 'index.html')}">${esc(profile.name)}</a>
-    <nav aria-label="Main">
-      ${link('projects.html', 'Work', 'work')}
-      ${link('about.html', 'About', 'about')}
-      <a href="#contact">Contact</a>
-      ${profile.resumeHref ? `<a href="${escUrl(base + profile.resumeHref)}" target="_blank" rel="noopener">Résumé</a>` : ''}
-    </nav>
-  </div>
-</header>`;
-}
-
-function contact(profile, base) {
-  const links = [
-    ...(profile.resumeHref ? [{ label: 'Résumé', href: base + profile.resumeHref }] : []),
-    ...profile.social.filter((s) => s.href),
-  ];
-  const headline = [].concat(profile.contactHeadline || `Get in touch with ${profile.name}.`).join(' ');
-  return `<footer class="contact" id="contact" ${field(HOUSE)}>
-  <div class="wrap">
-    <h2>${esc(headline)}</h2>
-    <a class="contact__email" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>
-    <ul class="contact__links">
-${list(links, (l) => `      <li><a href="${escUrl(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`)}
-    </ul>
-    <p class="contact__legal">© ${new Date().getFullYear()} ${esc(profile.name)}</p>
-  </div>
-</footer>`;
-}
-
 /* ------------------------------------------------------------------ layout */
 
-export function layout({ profile, base, current, title, description, path, main, ogImage, color, home = false }) {
+export function layout({ profile, base, current, title, description, path, main, ogImage, color, home = false, project = null }) {
   const site = profile.siteUrl.replace(/\/$/, '');
   const canonical = `${site}/${path}`.replace(/\/index\.html$/, '/');
   const og = ogImage || profile.socialPreview;
   const scripts = [
     main.includes('class="video__play"') ? VIDEO_SCRIPT : '',
+    ...(theme.scripts || []).map((file) => `<script src="${escUrl(base + file)}" defer></script>`),
     main.includes('data-arena') ? `<script src="${escUrl(base + 'assets/js/survive.js')}" defer></script>` : '',
   ].filter(Boolean);
   return `<!doctype html>
@@ -165,6 +135,7 @@ export function layout({ profile, base, current, title, description, path, main,
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="canonical" href="${escUrl(canonical)}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)}">
@@ -172,17 +143,19 @@ export function layout({ profile, base, current, title, description, path, main,
   <meta property="og:url" content="${escUrl(canonical)}">
   ${og ? `<meta property="og:image" content="${escUrl(`${site}/${og}`)}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="${esc(color || '#ffffff')}">
-  <link rel="preload" href="${escUrl(base + 'assets/fonts/geist.woff2')}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${escUrl(base + 'assets/css/site.css')}">
+  <meta name="theme-color" content="${esc(theme.color)}">
+  ${theme.fonts.map((f) => `<link rel="preload" href="${escUrl(base + f)}" as="font" type="font/woff2" crossorigin>`).join('
+  ')}
+  <link rel="stylesheet" href="${escUrl(base + 'assets/css/base.css')}">
+  <link rel="stylesheet" href="${escUrl(base + 'assets/css/theme.css')}">
 </head>
-<body${home ? ' class="home"' : ''}${color ? ` ${field(color)}` : ''}>
+<body class="${home ? 'home' : 'inner'}"${color ? ` ${field(color)}` : ''}>
 <a class="skip" href="#main">Skip to content</a>
-${header(profile, base, current)}
+${theme.header({ profile, base, current }, h)}
 <main id="main">
-${main}
+${!home && theme.frame ? theme.frame({ main, title: title.split(' by ')[0], profile, base, current, project }, h) : main}
 </main>
-${contact(profile, base)}
+${theme.footer({ profile, base, home, links: contactLinks(profile, base) }, h)}
 ${scripts.join('\n')}
 </body>
 </html>
@@ -210,83 +183,7 @@ ${list(items, (item) => {
     </ul>`;
 }
 
-/**
- * A featured project on the homepage: a full-bleed block in the game's colour.
- * The link sits on the title and is stretched over the block in CSS, so the
- * whole block is clickable without nesting links. Awards are left out because
- * the scoreboard right above already lists them.
- */
-function tile(project, base, { wide = false, first = false } = {}) {
-  const media = project.cardImage || project.hero || project.thumbnail;
-  return `<article class="tile${wide ? ' tile--wide' : ''}" ${field(project.color)}>
-  <div class="tile__art">${image(media, base, {
-    lazy: !first,
-    sizes: wide ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 900px) 50vw, 100vw',
-  })}</div>
-  <div class="tile__text">
-    <h3><a href="${escUrl(base + project.url)}">${esc(project.title)}</a></h3>
-    ${project.badge ? `<p class="tile__state">${esc(project.badge)}</p>` : ''}
-    <p class="tile__line">${esc(project.subtitle || project.summary || '')}</p>
-    <dl class="tile__facts">
-      <div><dt>My role</dt><dd>${esc((project.roles || []).join(', '))}</dd></div>
-      ${madeWith(project) ? `<div><dt>Made with</dt><dd>${esc(madeWith(project))}</dd></div>` : ''}
-    </dl>
-    ${highlights(project, { linked: false, awards: false })}
-  </div>
-</article>`;
-}
-
-/** A compact row: picture, what the game is, what I did on it. */
-function row(project, base) {
-  const media = project.cardImage || project.hero || project.thumbnail;
-  // Squarer artwork is shown whole on the game's colour instead of cropped.
-  const whole = media?.width && media.width / media.height < 1.5;
-  return `<li class="row" ${field(project.color)}>
-  <div class="row__art${whole ? ' row__art--whole' : ''}">${media?.src ? image(media, base, { sizes: '(min-width: 760px) 260px, 40vw' }) : ''}</div>
-  <div class="row__text">
-    <h3><a href="${escUrl(base + project.url)}">${esc(project.title)}</a></h3>
-    <p>${esc(project.subtitle || project.summary || '')}</p>
-  </div>
-  <dl class="row__facts">
-    <div><dt>My role</dt><dd>${esc((project.roles || []).join(', '))}</dd></div>
-    ${madeWith(project) ? `<div><dt>Made with</dt><dd>${esc(madeWith(project))}</dd></div>` : ''}
-    ${project.badge ? `<div><dt>Status</dt><dd>${esc(project.badge)}</dd></div>` : ''}
-  </dl>
-</li>`;
-}
-
 /* -------------------------------------------------------------------- home */
-
-/**
- * The first screen is a playable arena. Everything a visitor needs to read is
- * plain HTML, so it is complete before (and without) the game script.
- */
-function arena(profile) {
-  const lines = profile.name.trim().split(/\s+/);
-  return `<section class="arena" data-arena aria-label="Introduction and mini-game">
-  <h1 class="arena__name">${lines.map((l) => `<span>${esc(l)}</span>`).join(' ')}</h1>
-  <canvas tabindex="-1" role="img" aria-label="Survive 20 seconds. Move with the mouse or arrow keys. Hold the mouse button or space to slow time. Press Escape to stop."></canvas>
-  <div class="wrap arena__panel" data-intro>
-    <p class="arena__title">${esc(profile.title)}</p>
-    <p class="arena__say">${esc(profile.heroLine || profile.intro)}</p>
-    <div class="actions">
-      <button class="button button--small js-only" type="button" data-play>${SMALL_PLAY}Survive 20s</button>
-    </div>
-  </div>
-  <div class="wrap arena__panel" data-result hidden>
-    <p class="arena__title" data-result-title tabindex="-1" aria-live="polite"></p>
-    <p class="arena__say" data-result-best></p>
-    <div class="actions">
-      <button class="button button--small" type="button" data-play>${SMALL_PLAY}Play again</button>
-    </div>
-    <p class="arena__how">Slowing time is borrowed from <a href="projects/overdawn.html">Overdawn</a>, our bullet-hell shooter.</p>
-  </div>
-  <p class="arena__clock" data-clock aria-hidden="true">20.0</p>
-  <div class="arena__bar" aria-hidden="true"><span data-bar></span></div>
-  <button class="arena__slow" type="button" data-slow>Slow time</button>
-  <button class="arena__quit" type="button" data-quit>Quit</button>
-</section>`;
-}
 
 /** The dot beside a result takes the colour of the medal, when there is one. */
 const MEDALS = [
@@ -296,8 +193,11 @@ const MEDALS = [
 ];
 const medal = (text) => MEDALS.find(([word]) => word.test(text))?.[1] || '#17131c';
 
-/** One slim line under the first screen: awards, Overwatch, the visitor's best run. */
-function scoreboard(profile, base) {
+/**
+ * The scoreboard as data: awards, Overwatch, then the visitor's own best run.
+ * `more` is ready-made HTML; everything else is plain text.
+ */
+function scores(profile, base) {
   const awards = (profile.awards || []).map((a) => ({
     where: [a.name, a.year].filter(Boolean).join(' '),
     result: [a.distinction, a.category].filter(Boolean).join(', '),
@@ -308,24 +208,30 @@ function scoreboard(profile, base) {
   }));
   const ow = profile.overwatch;
   const rank = ow && [ow.rank, ow.role].filter(Boolean).join(' ');
-  const overwatch = ow
-    ? [
-        {
-          where: ow.updated && rank ? `Overwatch, ${ow.updated}` : 'Overwatch',
-          result: rank || ow.note,
-          more: esc((rank ? [ow.note, ow.hours] : [ow.hours]).filter(Boolean).join(', ')),
-          dot: '#f58a07',
-        },
-      ]
-    : [];
-  return `<section class="scores" aria-labelledby="scores-heading">
-  <h2 class="visually-hidden" id="scores-heading">Scoreboard</h2>
-  <ul class="wrap">
-${list([...awards, ...overwatch], (r) => `    <li style="--dot:${r.dot}"><p class="scores__where">${esc(r.where)}</p><p class="scores__result">${esc(r.result)}</p><p class="scores__more">${r.more}</p></li>`)}
-    <li class="js-only" style="--dot:${HOUSE}"><p class="scores__where">Survive 20s</p><p class="scores__result" data-best>Your turn</p><p class="scores__more">Your best run</p></li>
-  </ul>
-</section>`;
+  return [
+    ...awards,
+    ...(ow
+      ? [
+          {
+            where: ow.updated && rank ? `Overwatch, ${ow.updated}` : 'Overwatch',
+            result: rank || ow.note,
+            more: esc((rank ? [ow.note, ow.hours] : [ow.hours]).filter(Boolean).join(', ')),
+            dot: '#f58a07',
+          },
+        ]
+      : []),
+    { where: 'Survive 20s', result: 'Your turn', more: 'Your best run', dot: HOUSE, best: true },
+  ];
 }
+
+const contactLinks = (profile, base) => [
+  ...(profile.resumeHref ? [{ label: 'Résumé', href: base + profile.resumeHref }] : []),
+  ...profile.social.filter((s) => s.href),
+];
+
+/** The canvas the game is drawn on. Goes inside an element with data-arena. */
+const GAME_CANVAS =
+  '<canvas tabindex="-1" role="img" aria-label="Survive 20 seconds. Move with the mouse or arrow keys. Hold the mouse button or space to slow time. Press Escape to stop."></canvas>';
 
 function education(profile) {
   return list(
@@ -336,43 +242,16 @@ function education(profile) {
   );
 }
 
+/** Everything a theme may need to build its own markup. */
+const h = {
+  esc, escUrl, join, list, field, image, highlights, madeWith, education, scores, SMALL_PLAY, PLAY_ICON, GAME_CANVAS,
+  role: (p) => (p.roles || []).join(', '),
+};
+
 export function homePage(ctx) {
   const { profile, projects, base = '' } = ctx;
   const featured = projects.filter((p) => p.featured && p.hasPage !== false);
   const rest = projects.filter((p) => !featured.includes(p));
-
-  const main = join([
-    arena(profile),
-    scoreboard(profile, base),
-    featured.length &&
-      `<section id="work" aria-labelledby="work-heading">
-  <h2 class="visually-hidden" id="work-heading">Selected work</h2>
-  <div class="tiles">
-${list(featured, (p, i) => tile(p, base, { wide: i < 2, first: i === 0 }))}
-  </div>
-</section>`,
-    rest.length &&
-      `<section class="band band--last" aria-labelledby="more-heading">
-  <div class="wrap">
-    <h2 id="more-heading">More projects</h2>
-    <ul class="rows">
-${list(rest, (p) => row(p, base))}
-    </ul>
-  </div>
-</section>`,
-    `<section class="band band--tint" aria-labelledby="about-heading">
-  <div class="wrap me">
-    ${profile.photo?.src ? `<div class="me__photo">${image(profile.photo, base, { sizes: '220px' })}</div>` : ''}
-    <div class="me__text">
-      <h2 id="about-heading">About me</h2>
-      <p class="lead">${esc(profile.bio || profile.intro)}</p>
-      ${education(profile)}
-      <p><a href="${escUrl(base + 'about.html')}">Experience, skills and publications</a></p>
-    </div>
-  </div>
-</section>`,
-  ]);
-
   return layout({
     profile,
     base,
@@ -380,8 +259,7 @@ ${list(rest, (p) => row(p, base))}
     title: `${profile.name}, ${profile.title}`,
     description: profile.intro,
     path: 'index.html',
-    main,
-    color: HOUSE,
+    main: theme.home({ profile, projects, featured, rest, base }, h),
     home: true,
   });
 }
@@ -403,9 +281,7 @@ export function workPage(ctx) {
     ...sections.map(
       ([label, items]) => `<section class="wrap listing" aria-labelledby="${esc(slug(label))}-heading">
   <h2${sections.length > 1 ? '' : ' class="visually-hidden"'} id="${esc(slug(label))}-heading">${esc(label)}</h2>
-  <ul class="rows">
-${list(items, (p) => row(p, base))}
-  </ul>
+${theme.list({ projects: items, base, profile }, h)}
 </section>`
     ),
   ]);
@@ -744,6 +620,7 @@ ${join(
     ogImage: (project.hero || project.thumbnail)?.src,
     main,
     color: project.color,
+    project,
   });
 }
 
@@ -775,7 +652,7 @@ export function redirectPage(target, title) {
 <head>
 <meta charset="utf-8">
 <title>${esc(title)}</title>
-<link rel="canonical" href="${escUrl(target)}">
+  <link rel="canonical" href="${escUrl(target)}">
 <meta http-equiv="refresh" content="0; url=${escUrl(target)}">
 <meta name="robots" content="noindex">
 </head>
