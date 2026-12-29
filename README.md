@@ -543,14 +543,14 @@ otherwise the published HTML won't match your content files.
 
 ## Changing the look
 
-This branch is the retro desktop edition.
+This branch is the manga desktop edition: the retro desktop drawn in manga ink.
 
-- **The desktop** (icons, windows, menu) is in `build/theme.mjs`. Dragging, opening
-  and closing windows is in `assets/js/desktop.js`.
-- **The picture behind it** is drawn by `build/draw-wallpaper.py`.
-- **Colours and type** are at the top of `assets/css/theme.css`. The one font is
-  Familjen Grotesk (licence in `assets/fonts/OFL.txt`).
-- **The game's look** (you are a file, the bullets are pointers) is `assets/js/skin.js`.
+- **The desktop** (icons, windows, the guide in the corner) is in `build/theme.mjs`.
+  What the guide says about a window is that window's `data-say`.
+- **Dragging, sound effects and the guide's voice** are in `assets/js/desktop.js`.
+- **Screentone art** is printed from the real pictures by `build/screentone.py`.
+- **Colours and type** are at the top of `assets/css/theme.css`: Dela Gothic One for
+  titles, Shantell Sans for everything else (licences in `assets/fonts/OFL.txt`).
 
 ## Repository layout
 
@@ -569,6 +569,7 @@ assets/
   images/web/               light copies made by `npm run images`
   js/survive.js             the 20-second game
   js/skin.js                how the game is drawn in this look
+  js/skin.js                how the game is drawn in this look
   fonts/                    the typeface
   resume/                   put your resume PDF here
 
@@ -576,6 +577,7 @@ build/                    ← the generator; you rarely need to touch it
   optimize-images.mjs       makes the light picture copies
   build.mjs                 reads content/, writes the HTML
   render.mjs                the page templates
+  theme.mjs                 this look's menu, homepage, lists and footer
   theme.mjs                 this look's menu, homepage, lists and footer
   serve.mjs                 local preview server
   lib/                      helpers

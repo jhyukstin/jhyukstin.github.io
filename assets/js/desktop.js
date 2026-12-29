@@ -12,6 +12,22 @@
   var wide = matchMedia('(min-width: 1000px)');
   var top = 10;
   var step = 0;
+  // The character in the corner, and a sound effect where you click.
+  var guide = document.querySelector('[data-guide-text]');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function say(text) {
+    if (!guide || !text) return;
+    guide.textContent = text;
+    guide.classList.remove('is-new'); void guide.offsetWidth; guide.classList.add('is-new');
+  }
+  function sound(word, x, y) {
+    if (calm.matches) return;
+    var fx = document.createElement('span');
+    fx.className = 'pop'; fx.textContent = word; fx.setAttribute('aria-hidden', 'true');
+    fx.style.left = x + 'px'; fx.style.top = y + 'px';
+    document.body.appendChild(fx);
+    setTimeout(function () { fx.remove(); }, 600);
+  }
   function front(win) { top += 1; win.style.zIndex = top; }
 
   function open(id, from) {
@@ -20,6 +36,7 @@
     var hidden = win.hidden;
     win.hidden = false;
     front(win);
+    say(win.dataset.say);
     if (wide.matches && hidden && !win.style.left && win.classList.contains('win--look')) {
       var room = desktop.getBoundingClientRect();
       win.style.left = Math.max(120, Math.min(room.width - win.offsetWidth - 130, room.width * 0.28 + step * 34)) + 'px';
@@ -34,12 +51,13 @@
   }
   document.addEventListener('click', function (event) {
     var link = event.target.closest('[data-open]');
-    if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && open(link.dataset.open, link)) { event.preventDefault(); return; }
+    if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && open(link.dataset.open, link)) { if (event.clientX) sound('POP', event.clientX, event.clientY); event.preventDefault(); return; }
     var close = event.target.closest('[data-close]');
     if (close) {
       var win = close.closest('.win');
       if (window.SURVIVE && win.id === 'w-game') window.SURVIVE.quit();
       win.hidden = true;
+      if (event.clientX) sound('SLAM', event.clientX, event.clientY);
       if (win.opener) win.opener.focus({ preventScroll: true });
     }
   });
