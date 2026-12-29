@@ -61,7 +61,7 @@ export const theme = {
   },
 
   frame({ main, title, current, project, projects, base }, h) {
-    const name = project ? project.title : current === 'work' ? 'Work' : current === 'about' ? 'About me' : title;
+    const name = project ? project.title : current === 'work' ? 'Work' : current === 'about' ? 'About me' : title.split(',')[0];
     return `<div class="page editor-page">
   <aside class="panel page__tree" aria-label="All pages"><p class="tab">Hierarchy</p>${tree(projects, base, h, project ? project.slug : current === 'about' ? 'me' : '')}</aside>
   <div class="panel page__doc"${project ? ` ${h.field(project.color)}` : ''}><p class="tab">${h.esc(name)}</p><div class="doc">${main}</div></div>
