@@ -106,10 +106,11 @@ a:hover { text-decoration-thickness: 2px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.75rem; }
 
 /* ------------------------------------------------------------- 3. header */
-.top { background: var(--field); color: var(--on); }
+/* The -1px overlaps stop a hairline showing between bands at fractional zoom. */
+.top { margin-bottom: -1px; background: var(--field); color: var(--on); }
 .top__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
 /* The homepage already says the name, very large. */
-.home .top { position: relative; z-index: 3; background: none; pointer-events: none; }
+.home .top { position: relative; z-index: 3; margin-bottom: 0; background: none; pointer-events: none; }
 .home .top nav { pointer-events: auto; }
 .home .top__name { visibility: hidden; }
 .home:has(.is-playing) .top nav { visibility: hidden; }
@@ -270,7 +271,7 @@ dt { font-weight: 600; }
 @media (min-width: 620px) { .papers { grid-template-columns: 5rem minmax(0, 1fr); } }
 
 /* ------------------------------------------------------ 9. a game's page */
-.game { background: var(--field); color: var(--on); padding-block: clamp(1.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem); }
+.game { margin-bottom: -1px; background: var(--field); color: var(--on); padding-block: clamp(1.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem); }
 .game__line { margin-top: 1rem; max-width: 34em; font-size: var(--large); line-height: 1.5; }
 /* The picture hangs from the coloured band down onto the white page. */
 .game__media { background: linear-gradient(var(--field) 50%, transparent 50%); }
