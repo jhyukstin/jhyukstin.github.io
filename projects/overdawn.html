@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Overdawn by Jaehyuk Choi</title>
   <meta name="description" content="A 2.5D bullet-time, bullet-hell shooter set in the dying city of Andrean.">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="canonical" href="https://jhyukstin.github.io/projects/overdawn.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Overdawn by Jaehyuk Choi">
@@ -12,25 +13,19 @@
   <meta property="og:url" content="https://jhyukstin.github.io/projects/overdawn.html">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/Overdawn-cover-project.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#c8102e">
-  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css">
+  <meta name="theme-color" content="#14122b">
+  <link rel="preload" href="../assets/fonts/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
 </head>
-<body style="--field:#c8102e;--on:#ffffff">
+<body class="inner" style="--field:#c8102e;--on:#ffffff">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="../index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="../projects.html">Work</a>
-      <a href="../about.html">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
+<header class="hud">
+  <a class="hud__name" href="../index.html">Jaehyuk Choi</a>
+  <nav aria-label="Main"><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main">
-<div class="game">
+<div class="page" style="--field:#c8102e;--on:#ffffff"><div class="game">
   <div class="wrap">
     <h1>Overdawn</h1>
     <p class="game__line">A 2.5D bullet-time, bullet-hell shooter set in the dying city of Andrean.</p>
@@ -176,18 +171,16 @@
 </div>
 <nav class="pager" aria-label="More projects">
   <a href="../projects/thang.html" style="--field:#9adcf7;--on:#17131c"><span>Next game</span><strong>THANG!</strong></a>
-</nav>
+</nav></div>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
-  <div class="wrap">
+<footer class="continue" id="contact">
+  <div class="wrap"><div class="box">
+    <p class="continue__hearts"><svg viewBox="0 0 9 8" width="27" height="24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ff4d5e" d="M1 1h3v1h1V1h3v1h1v3H8v1H7v1H6v1H3V7H2V6H1V5H0V2h1z"/><path fill="#fff" d="M2 2h1v1H2z"/></svg><svg viewBox="0 0 9 8" width="27" height="24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ff4d5e" d="M1 1h3v1h1V1h3v1h1v3H8v1H7v1H6v1H3V7H2V6H1V5H0V2h1z"/><path fill="#fff" d="M2 2h1v1H2z"/></svg><svg viewBox="0 0 9 8" width="27" height="24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ff4d5e" d="M1 1h3v1h1V1h3v1h1v3H8v1H7v1H6v1H3V7H2V6H1V5H0V2h1z"/><path fill="#fff" d="M2 2h1v1H2z"/></svg></p>
     <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
-    <ul class="contact__links">
-      <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-    <p class="contact__legal">© 2026 Jaehyuk Choi</p>
-  </div>
+    <p><a class="button" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></p>
+    <ul class="contact__links"><li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li></ul>
+  </div></div>
 </footer>
 <script>
 document.addEventListener('click', function (event) {
@@ -202,5 +195,6 @@ document.addEventListener('click', function (event) {
   link.replaceWith(frame);
 });
 </script>
+<script src="../assets/js/skin.js" defer></script>
 </body>
 </html>
