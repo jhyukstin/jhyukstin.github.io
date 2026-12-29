@@ -254,18 +254,6 @@ This writes small WebP copies to `assets/images/web/` and the pages use them
 automatically. Your originals are never changed. If you skip this step the page
 still works, it just loads the original.
 
-### 5c. Say where the AI is
-
-A project with an `ai` entry appears in "Games and tools with AI inside" on the
-homepage:
-
-```js
-ai: {
-  what: 'What the AI does in the game, in one sentence.',
-  mine: 'What you did on it, in one sentence.',
-},
-```
-
 ### 6. Add gameplay videos
 
 **No project is required to have a video.** A project without one shows its hero
@@ -432,7 +420,7 @@ featured: true,
 
 Featured projects are the large colour blocks on the homepage. The first two are
 full width and the rest sit side by side. Set it to `false` and the project moves
-to the More games list.
+to the More projects list.
 
 ### 7b. Add an award or achievement to a project
 

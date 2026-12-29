@@ -7,12 +7,6 @@ export default {
   title: 'Aria',
   // The game's own colour: fills its block on the homepage and the top of its page.
   color: '#1556e0',
-
-  // Shown in "Games and tools with AI inside" on the homepage.
-  ai: {
-    what: 'An AI assistant for Meta Quest 3 that guides you through DIY projects in AR.',
-    mine: 'I designed the flow after a project ends, and generated the character and icons with ChatGPT and Gemini.',
-  },
   subtitle: 'An AR AI assistant for Meta Quest 3 that guides people through DIY projects in real time.',
 
   summary: 'AR AI assistant for Meta Quest 3, built with Aria Spark in collaboration with Meta.',

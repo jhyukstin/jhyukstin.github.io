@@ -235,7 +235,7 @@ function tile(project, base, { wide = false, first = false } = {}) {
 }
 
 /** A compact row: picture, what the game is, what I did on it. */
-function row(project, base, { ai = false } = {}) {
+function row(project, base) {
   const media = project.cardImage || project.hero || project.thumbnail;
   // Squarer artwork is shown whole on the game's colour instead of cropped.
   const whole = media?.width && media.width / media.height < 1.5;
@@ -243,8 +243,7 @@ function row(project, base, { ai = false } = {}) {
   <div class="row__art${whole ? ' row__art--whole' : ''}">${media?.src ? image(media, base, { sizes: '(min-width: 760px) 260px, 40vw' }) : ''}</div>
   <div class="row__text">
     <h3><a href="${escUrl(base + project.url)}">${esc(project.title)}</a></h3>
-    <p>${esc((ai && project.ai?.what) || project.subtitle || project.summary || '')}</p>
-    ${ai && project.ai?.mine ? `<p class="row__mine">${esc(project.ai.mine)}</p>` : ''}
+    <p>${esc(project.subtitle || project.summary || '')}</p>
   </div>
   <dl class="row__facts">
     <div><dt>My role</dt><dd>${esc((project.roles || []).join(', '))}</dd></div>
@@ -269,7 +268,7 @@ function arena(profile) {
     <p class="arena__title">${esc(profile.title)}</p>
     <p class="arena__say">${esc(profile.heroLine || profile.intro)}</p>
     <div class="actions">
-      <button class="button js-only" type="button" data-play>Play: survive 20 seconds</button>
+      <button class="button button--small js-only" type="button" data-play>Play: survive 20s</button>
       <a class="quiet" href="#work">See my work</a>
     </div>
     <p class="arena__how js-only"><span class="for-mouse">Move with the mouse. Hold the mouse button to slow time.</span><span class="for-touch">Drag to move. Hold “Slow time” when it gets tight.</span></p>
@@ -278,7 +277,7 @@ function arena(profile) {
     <p class="arena__title" data-result-title tabindex="-1" aria-live="polite"></p>
     <p class="arena__say" data-result-best></p>
     <div class="actions">
-      <button class="button" type="button" data-play>Play again</button>
+      <button class="button button--small" type="button" data-play>Play again</button>
       <a class="quiet" href="#work">See my work</a>
     </div>
     <p class="arena__how">Slowing time is borrowed from <a href="projects/overdawn.html">Overdawn</a>, our bullet-hell shooter.</p>
@@ -326,20 +325,6 @@ ${list([...awards, ...rank], (r) => `        <tr><th scope="row">${esc(r.what)}<
 </section>`;
 }
 
-/** Where AI comes into the games, and what I did on each. From `ai` in the project files. */
-function aiWork(projects, base) {
-  const items = projects.filter((p) => p.ai && p.hasPage !== false);
-  if (!items.length) return '';
-  return `<section class="band" aria-labelledby="ai-heading">
-  <div class="wrap">
-    <h2 id="ai-heading">Games and tools with AI inside</h2>
-    <ul class="rows">
-${list(items, (p) => row(p, base, { ai: true }))}
-    </ul>
-  </div>
-</section>`;
-}
-
 function education(profile) {
   return list(
     profile.education,
@@ -352,7 +337,7 @@ function education(profile) {
 export function homePage(ctx) {
   const { profile, projects, base = '' } = ctx;
   const featured = projects.filter((p) => p.featured && p.hasPage !== false);
-  const rest = projects.filter((p) => !featured.includes(p) && !p.ai);
+  const rest = projects.filter((p) => !featured.includes(p));
 
   const main = join([
     arena(profile),
@@ -364,11 +349,10 @@ export function homePage(ctx) {
 ${list(featured, (p, i) => tile(p, base, { wide: i < 2, first: i === 0 }))}
   </div>
 </section>`,
-    aiWork(projects, base),
     rest.length &&
       `<section class="band band--last" aria-labelledby="more-heading">
   <div class="wrap">
-    <h2 id="more-heading">More games</h2>
+    <h2 id="more-heading">More projects</h2>
     <ul class="rows">
 ${list(rest, (p) => row(p, base))}
     </ul>

@@ -93,6 +93,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .button:hover { text-decoration: underline; }
 .button:active { transform: translateY(1px); }
+.button--small { min-height: 2.25rem; padding: 0.25rem 0.875rem; font-size: 0.9375rem; }
+@media (pointer: coarse) { .button--small { min-height: 2.75rem; } }
 .quiet { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.75rem; }
 
@@ -219,7 +221,6 @@ dt { font-weight: 600; }
 .row__art img { width: 100%; height: 100%; object-fit: cover; }
 .row__art--whole img { object-fit: contain; }
 .row__text p { margin-top: 0.5rem; max-width: 36em; color: var(--soft); }
-.row__text .row__mine { color: var(--ink); }
 .row__facts { grid-column: 2; font-size: 1rem; line-height: 1.5; }
 .row__facts div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.75rem; }
 @media (min-width: 900px) {
