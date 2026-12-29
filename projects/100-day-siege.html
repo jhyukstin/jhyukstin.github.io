@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>100 Day Siege by Jaehyuk Choi</title>
   <meta name="description" content="A VR medieval fantasy defense game — hold the castle for 100 days.">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="canonical" href="https://jhyukstin.github.io/projects/100-day-siege.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="100 Day Siege by Jaehyuk Choi">
@@ -12,25 +13,20 @@
   <meta property="og:url" content="https://jhyukstin.github.io/projects/100-day-siege.html">
   <meta property="og:image" content="https://jhyukstin.github.io/assets/images/100DS-cover-project.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#174a63">
-  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="../assets/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
 </head>
-<body style="--field:#174a63;--on:#ffffff">
+<body class="inner" style="--field:#174a63;--on:#ffffff">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <div class="wrap top__row">
-    <a class="top__name" href="../index.html">Jaehyuk Choi</a>
-    <nav aria-label="Main">
-      <a href="../projects.html">Work</a>
-      <a href="../about.html">About</a>
-      <a href="#contact">Contact</a>
-      
-    </nav>
-  </div>
+  <a class="top__name" href="../index.html">Jaehyuk Choi</a>
+  <nav aria-label="Main"><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main">
-<div class="game">
+<div class="leaf" style="--field:#174a63;--on:#ffffff"><div class="game">
   <div class="wrap">
     <h1>100 Day Siege</h1>
     <p class="game__line">A VR medieval fantasy defense game — hold the castle for 100 days.</p>
@@ -139,19 +135,15 @@
 <nav class="pager" aria-label="More projects">
   <a href="../projects/thang.html" style="--field:#9adcf7;--on:#17131c"><span>Previous game</span><strong>THANG!</strong></a>
   <a href="../projects/7th-patient.html" style="--field:#e2b04a;--on:#17131c"><span>Next game</span><strong>The 7th Patient</strong></a>
-</nav>
+</nav></div>
 </main>
-<footer class="contact" id="contact" style="--field:#e5233f;--on:#ffffff">
-  <div class="wrap">
-    <h2>Have something in mind? Let’s talk.</h2>
-    <a class="contact__email" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a>
-    <ul class="contact__links">
-      <li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-    <p class="contact__legal">© 2026 Jaehyuk Choi</p>
-  </div>
-</footer>
+<footer class="wrap last" id="contact"><div class="panel last__panel" style="--cut:polygon(0 0,100% 0,100% 100%,0 100%)"><div class="panel__in">
+    <img class="tone" src="../assets/images/tone/me.png" alt="" loading="lazy">
+    <div class="balloon balloon--left"><h2>Have something in mind? Let’s talk.</h2>
+      <p><a class="mail" href="mailto:jaehyuk@usc.edu">jaehyuk@usc.edu</a></p>
+      <ul class="contact__links"><li><a href="https://www.linkedin.com/in/jaehyuk-choi-583a85289/" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><a href="https://github.com/jhyukstin" target="_blank" rel="noopener">GitHub</a></li></ul></div></div></div>
+  </footer>
 <script>
 document.addEventListener('click', function (event) {
   var link = event.target.closest('.video__play');
@@ -165,5 +157,6 @@ document.addEventListener('click', function (event) {
   link.replaceWith(frame);
 });
 </script>
+<script src="../assets/js/skin.js" defer></script>
 </body>
 </html>

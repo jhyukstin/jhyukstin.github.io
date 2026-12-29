@@ -543,14 +543,15 @@ otherwise the published HTML won't match your content files.
 
 ## Changing the look
 
-- **The house colours** are at the top of `assets/css/site.css`: `--red`, `--ink`,
-  `--soft` (supporting text), `--line` and `--tint`. The red is also `HOUSE` in
-  `build/render.mjs`, which paints the first screen and the contact band.
-- **Each game's colour** is `color` in its content file. The build picks black or
-  white lettering for it and warns you if neither is easy to read.
-- **Type** is one font, Geist, served from `assets/fonts/` (open source, licence in
-  `OFL.txt`). There are six sizes, `--small` to `--hero`, at the top of
-  `site.css`. Reuse them instead of adding a new size.
+This branch is the manga edition.
+
+- **Panels, balloons and captions** are in `build/theme.mjs`. The slant of each
+  panel comes from the list of cuts at the top.
+- **Screentone art** is printed from the real pictures by `build/screentone.py`.
+  Run it after changing a project's `hero` picture.
+- **The game's look** (focus lines, ink blots) is `assets/js/skin.js`.
+- **Colours and type** are at the top of `assets/css/theme.css`: Dela Gothic One for
+  titles, Shantell Sans for everything else (licences in `assets/fonts/OFL.txt`).
 
 ## Repository layout
 
@@ -563,10 +564,12 @@ content/                  ← EDIT THESE
     ...
 
 assets/
-  css/site.css            ← the design system (colors, type, layout)
+  css/theme.css           ← this look: colours, type, character
+  css/base.css              layout shared by every look
   images/                   all screenshots and key art (originals)
   images/web/               light copies made by `npm run images`
   js/survive.js             the 20-second game
+  js/skin.js                how the game is drawn in this look
   fonts/                    the typeface
   resume/                   put your resume PDF here
 
@@ -574,6 +577,7 @@ build/                    ← the generator; you rarely need to touch it
   optimize-images.mjs       makes the light picture copies
   build.mjs                 reads content/, writes the HTML
   render.mjs                the page templates
+  theme.mjs                 this look's menu, homepage, lists and footer
   serve.mjs                 local preview server
   lib/                      helpers
 
